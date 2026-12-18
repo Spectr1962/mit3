@@ -1,5 +1,6 @@
 import { leadRouter } from "~/server/api/routers/lead";
 import { serviceRouter } from "~/server/api/routers/service";
+import { taxonomyRouter } from "~/server/api/routers/taxonomy";
 import { createCallerFactory, createTRPCRouter } from "~/server/api/trpc";
 
 /**
@@ -10,6 +11,7 @@ import { createCallerFactory, createTRPCRouter } from "~/server/api/trpc";
 export const appRouter = createTRPCRouter({
   service: serviceRouter,
   lead: leadRouter,
+  taxonomy: taxonomyRouter,
 });
 
 // export type definition of API

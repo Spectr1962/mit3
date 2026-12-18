@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowRight, TrendingUp, Layers, Smartphone, CheckCircle2 } from "lucide-react";
+/* eslint-disable @next/next/no-html-link-for-pages -- Native anchors keep the landing route's client bundle small. */
 import { api } from "~/trpc/server";
 import { buttonVariants } from "~/components/ui/button";
 import { Badge } from "~/components/ui/badge";
@@ -11,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from "~/components/ui/card";
+import { isFeatureEnabled } from "~/config/site.config";
 
 export default async function HomePage() {
   const services = await api.service.getAll();
@@ -35,27 +35,26 @@ export default async function HomePage() {
         </p>
 
         <div className="flex flex-wrap gap-3 pt-2">
-          <Link
+          <a
             href="/contacts"
             className={buttonVariants({ size: "lg", className: "gap-2" })}
           >
             Обсудить задачи бизнеса
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
-            href="/services"
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/solutions"
             className={buttonVariants({ variant: "outline", size: "lg" })}
           >
             Направления и форматы работы
-          </Link>
+          </a>
         </div>
       </section>
 
       {/* Ключевые опоры агентства */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      {isFeatureEnabled("seo") && <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
-            <Layers className="mb-2 h-6 w-6 text-primary" />
             <CardTitle className="text-lg">Системный подход</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
@@ -66,7 +65,6 @@ export default async function HomePage() {
 
         <Card>
           <CardHeader className="pb-2">
-            <Smartphone className="mb-2 h-6 w-6 text-primary" />
             <CardTitle className="text-lg">Технологичная упаковка</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
@@ -77,7 +75,6 @@ export default async function HomePage() {
 
         <Card>
           <CardHeader className="pb-2">
-            <TrendingUp className="mb-2 h-6 w-6 text-primary" />
             <CardTitle className="text-lg">Фокус на окупаемость</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
@@ -85,10 +82,10 @@ export default async function HomePage() {
             отчитываясь за каждый этап продвижения.
           </CardContent>
         </Card>
-      </section>
+      </section>}
 
       {/* Популярные форматы из базы данных */}
-      {featuredServices.length > 0 && (
+      {isFeatureEnabled("catalog") && featuredServices.length > 0 && (
         <section className="space-y-6">
           <div className="flex items-end justify-between gap-4">
             <div className="space-y-1">
@@ -99,12 +96,12 @@ export default async function HomePage() {
                 Комплексные решения под цели и масштаб вашего проекта
               </p>
             </div>
-            <Link
+            <a
               href="/pricing"
               className="hidden text-sm font-medium text-primary hover:underline sm:inline-block"
             >
               Весь прайс-лист →
-            </Link>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -124,13 +121,13 @@ export default async function HomePage() {
                     от {service.priceFrom.toLocaleString("ru-RU")} ₽
                   </div>
                   <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
+                    <span aria-hidden="true" className="text-primary">✓</span>
                     Срок запуска: {service.duration}
                   </div>
                 </CardContent>
 
                 <CardFooter>
-                  <Link
+                  <a
                     href={`/contacts?service=${service.slug}`}
                     className={buttonVariants({
                       variant: service.isPopular ? "default" : "secondary",
@@ -138,7 +135,7 @@ export default async function HomePage() {
                     })}
                   >
                     Обсудить формат
-                  </Link>
+                  </a>
                 </CardFooter>
               </Card>
             ))}
