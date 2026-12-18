@@ -158,9 +158,136 @@ exports.Prisma.VerificationTokenScalarFieldEnum = {
   expires: 'expires'
 };
 
+exports.Prisma.TaxonomyNodeScalarFieldEnum = {
+  uid: 'uid',
+  primaryParentUid: 'primaryParentUid',
+  secondaryParentUids: 'secondaryParentUids',
+  treePath: 'treePath',
+  level: 'level',
+  nodeType: 'nodeType',
+  slug: 'slug',
+  title: 'title',
+  semanticSummary: 'semanticSummary',
+  synonyms: 'synonyms',
+  negativeKeywords: 'negativeKeywords',
+  artifact: 'artifact',
+  kpi: 'kpi',
+  pricingModel: 'pricingModel',
+  tier: 'tier',
+  startPriceRub: 'startPriceRub',
+  allowedFacets: 'allowedFacets',
+  prerequisiteUids: 'prerequisiteUids',
+  upsellUids: 'upsellUids',
+  versionAdded: 'versionAdded',
+  lifecycleStage: 'lifecycleStage',
+  replacedByUid: 'replacedByUid',
+  reviewDate: 'reviewDate',
+  seoContentJson: 'seoContentJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.BundleScalarFieldEnum = {
+  uid: 'uid',
+  primaryParentUid: 'primaryParentUid',
+  secondaryParentUids: 'secondaryParentUids',
+  treePath: 'treePath',
+  slug: 'slug',
+  title: 'title',
+  semanticSummary: 'semanticSummary',
+  synonyms: 'synonyms',
+  negativeKeywords: 'negativeKeywords',
+  artifact: 'artifact',
+  kpi: 'kpi',
+  pricingModel: 'pricingModel',
+  tier: 'tier',
+  passThroughCost: 'passThroughCost',
+  aiValueBase: 'aiValueBase',
+  requiredPrerequisiteUid: 'requiredPrerequisiteUid',
+  includesUids: 'includesUids',
+  prerequisiteUids: 'prerequisiteUids',
+  upsellUids: 'upsellUids',
+  allowedFacets: 'allowedFacets',
+  clientPrecondition: 'clientPrecondition',
+  externalCosts: 'externalCosts',
+  retainerUpsellUid: 'retainerUpsellUid',
+  pwaRetentionHook: 'pwaRetentionHook',
+  lifecycleStage: 'lifecycleStage',
+  replacedByUid: 'replacedByUid',
+  versionAdded: 'versionAdded',
+  reviewDate: 'reviewDate',
+  seoContentJson: 'seoContentJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.IndustryNodeScalarFieldEnum = {
+  uid: 'uid',
+  parentUid: 'parentUid',
+  level: 'level',
+  slug: 'slug',
+  title: 'title',
+  facetCode: 'facetCode',
+  complexityMultiplier: 'complexityMultiplier',
+  checkRange: 'checkRange',
+  marginRange: 'marginRange',
+  peakSeason: 'peakSeason',
+  complianceRules: 'complianceRules',
+  mainPain: 'mainPain',
+  scopeOut: 'scopeOut',
+  routingRule: 'routingRule',
+  entryBundles: 'entryBundles',
+  aiHookTitle: 'aiHookTitle',
+  qualifierQuestions: 'qualifierQuestions',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.NicheSolutionBridgeScalarFieldEnum = {
+  id: 'id',
+  industryUid: 'industryUid',
+  bundleUid: 'bundleUid',
+  serviceUid: 'serviceUid',
+  staticH1: 'staticH1',
+  directAnswerBlock: 'directAnswerBlock',
+  faqJson: 'faqJson',
+  complianceChecked: 'complianceChecked',
+  indexStatus: 'indexStatus',
+  rolloutBatch: 'rolloutBatch',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OrderScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  clientName: 'clientName',
+  clientPhone: 'clientPhone',
+  clientEmail: 'clientEmail',
+  scaleTier: 'scaleTier',
+  infraStage: 'infraStage',
+  industryUid: 'industryUid',
+  itemsJson: 'itemsJson',
+  totalAmountRub: 'totalAmountRub',
+  attributionJson: 'attributionJson',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
 };
 
 exports.Prisma.QueryMode = {
@@ -173,12 +300,56 @@ exports.Prisma.NullsOrder = {
   last: 'last'
 };
 
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
+};
+exports.NodeType = exports.$Enums.NodeType = {
+  domain: 'domain',
+  category: 'category',
+  class: 'class',
+  atom: 'atom',
+  bundle: 'bundle'
+};
+
+exports.LifecycleStage = exports.$Enums.LifecycleStage = {
+  draft: 'draft',
+  beta: 'beta',
+  active: 'active',
+  legacy: 'legacy',
+  deprecated: 'deprecated'
+};
+
+exports.IndexStatus = exports.$Enums.IndexStatus = {
+  NOINDEX: 'NOINDEX',
+  INDEX: 'INDEX'
+};
+
+exports.ScaleTier = exports.$Enums.ScaleTier = {
+  T1_Solo: 'T1_Solo',
+  T2_Small: 'T2_Small',
+  T3_Mid: 'T3_Mid',
+  T4_Enterprise: 'T4_Enterprise'
+};
+
+exports.InfraStage = exports.$Enums.InfraStage = {
+  I0_Zero: 'I0_Zero',
+  I1_Basic: 'I1_Basic',
+  I2_CRM: 'I2_CRM',
+  I3_Enterprise: 'I3_Enterprise'
+};
 
 exports.Prisma.ModelName = {
   Account: 'Account',
   Session: 'Session',
   User: 'User',
-  VerificationToken: 'VerificationToken'
+  VerificationToken: 'VerificationToken',
+  TaxonomyNode: 'TaxonomyNode',
+  Bundle: 'Bundle',
+  IndustryNode: 'IndustryNode',
+  NicheSolutionBridge: 'NicheSolutionBridge',
+  Order: 'Order'
 };
 
 /**

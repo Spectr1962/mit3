@@ -3,9 +3,15 @@ import {
   createTRPCRouter,
   publicProcedure,
 } from "~/server/api/trpc";
+import { bundlesRouter } from "~/server/api/routers/bundles";
+import { industriesRouter } from "~/server/api/routers/industries";
+import { taxonomyRouter } from "~/server/api/routers/taxonomy";
 
 export const appRouter = createTRPCRouter({
   health: publicProcedure.query(() => ({ status: "ok" })),
+  bundles: bundlesRouter,
+  industries: industriesRouter,
+  taxonomy: taxonomyRouter,
 });
 
 export type AppRouter = typeof appRouter;

@@ -8,6 +8,41 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum NodeType {
+  domain
+  category
+  class
+  atom
+  bundle
+}
+
+enum LifecycleStage {
+  draft
+  beta
+  active
+  legacy
+  deprecated
+}
+
+enum ScaleTier {
+  T1_Solo
+  T2_Small
+  T3_Mid
+  T4_Enterprise
+}
+
+enum InfraStage {
+  I0_Zero
+  I1_Basic
+  I2_CRM
+  I3_Enterprise
+}
+
+enum IndexStatus {
+  NOINDEX
+  INDEX
+}
+
 model Account {
   id                       String  @id @default(cuid())
   userId                   String
@@ -43,6 +78,7 @@ model User {
   image         String?
   accounts      Account[]
   sessions      Session[]
+  orders        Order[]
 }
 
 model VerificationToken {
@@ -51,4 +87,147 @@ model VerificationToken {
   expires    DateTime
 
   @@unique([identifier, token])
+}
+
+model TaxonomyNode {
+  uid                 String         @id
+  primaryParentUid    String?
+  secondaryParentUids String[]       @default([])
+  treePath            String         @unique
+  level               Int
+  nodeType            NodeType
+  slug                String         @unique
+  title               String
+  semanticSummary     String         @db.Text
+  synonyms            String[]       @default([])
+  negativeKeywords    String[]       @default([])
+  artifact            String?
+  kpi                 String?
+  pricingModel        String         @default("фикс")
+  tier                String         @default("M")
+  startPriceRub       Int            @default(25000)
+  allowedFacets       String[]       @default([])
+  prerequisiteUids    String[]       @default([])
+  upsellUids          String[]       @default([])
+  versionAdded        String         @default("2026.12")
+  lifecycleStage      LifecycleStage @default(active)
+  replacedByUid       String?
+  reviewDate          String?
+  seoContentJson      Json?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  bridges             NicheSolutionBridge[]
+
+  @@index([level, lifecycleStage])
+  @@index([primaryParentUid])
+}
+
+model Bundle {
+  uid                     String         @id
+  primaryParentUid        String
+  secondaryParentUids     String[]       @default([])
+  treePath                String         @unique
+  slug                    String         @unique
+  title                   String
+  semanticSummary         String         @db.Text
+  synonyms                String[]       @default([])
+  negativeKeywords        String[]       @default([])
+  artifact                String
+  kpi                     String
+  pricingModel            String         @default("фикс")
+  tier                    String         @default("M")
+  passThroughCost         Int            @default(0)
+  aiValueBase             Int            @default(25000)
+  requiredPrerequisiteUid String?
+  includesUids            String[]       @default([])
+  prerequisiteUids        String[]       @default([])
+  upsellUids              String[]       @default([])
+  allowedFacets           String[]       @default([])
+  clientPrecondition      String         @db.Text
+  externalCosts           String
+  retainerUpsellUid       String?
+  pwaRetentionHook        String
+  lifecycleStage          LifecycleStage @default(active)
+  replacedByUid           String?
+  versionAdded            String         @default("2026.12")
+  reviewDate              String?
+  seoContentJson          Json?
+  createdAt               DateTime       @default(now())
+  updatedAt               DateTime       @updatedAt
+
+  bridges                 NicheSolutionBridge[]
+
+  @@index([lifecycleStage])
+}
+
+model IndustryNode {
+  uid                  String   @id
+  parentUid            String?
+  level                Int      @default(1)
+  slug                 String   @unique
+  title                String
+  facetCode            String
+  complexityMultiplier Float    @default(1.15)
+  checkRange           String?
+  marginRange          String?
+  peakSeason           String?
+  complianceRules      String   @db.Text
+  mainPain             String   @db.Text
+  scopeOut             String?  @db.Text
+  routingRule          String?  @db.Text
+  entryBundles         String[] @default([])
+  aiHookTitle          String?
+  qualifierQuestions   Json?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  bridges              NicheSolutionBridge[]
+
+  @@index([level, facetCode])
+}
+
+model NicheSolutionBridge {
+  id                String      @id @default(cuid())
+  industryUid       String
+  bundleUid         String?
+  serviceUid        String?
+  staticH1          String
+  directAnswerBlock String      @db.Text
+  faqJson           Json?
+  complianceChecked Boolean     @default(false)
+  indexStatus       IndexStatus @default(NOINDEX)
+  rolloutBatch      Int         @default(1)
+  publishedAt       DateTime?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  industry          IndustryNode  @relation(fields: [industryUid], references: [uid], onDelete: Cascade)
+  bundle            Bundle?       @relation(fields: [bundleUid], references: [uid], onDelete: SetNull)
+  service           TaxonomyNode? @relation(fields: [serviceUid], references: [uid], onDelete: SetNull)
+
+  @@unique([industryUid, bundleUid])
+  @@unique([industryUid, serviceUid])
+  @@index([complianceChecked, indexStatus, rolloutBatch, publishedAt])
+}
+
+model Order {
+  id              String     @id @default(cuid())
+  userId          String?
+  clientName      String?
+  clientPhone     String
+  clientEmail     String?
+  scaleTier       ScaleTier  @default(T1_Solo)
+  infraStage      InfraStage @default(I0_Zero)
+  industryUid     String?
+  itemsJson       Json
+  totalAmountRub  Int
+  attributionJson Json?
+  status          String     @default("new")
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  user            User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
 }
