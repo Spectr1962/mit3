@@ -63,7 +63,7 @@ jobs:
             npx prisma db push --accept-data-loss
             npx tsx prisma/seed.ts
             pm2 delete pwa-app || true
-            pkill -f next-server || true
+            fuser -k 3000/tcp || true
             sleep 1
             pm2 delete pwa-outbox || true
             pm2 start npm --name "pwa-app" -- start
