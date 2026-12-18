@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { Suspense } from "react";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { db } from "~/server/db";

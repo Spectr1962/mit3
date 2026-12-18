@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 /* eslint-disable @next/next/no-html-link-for-pages -- Native anchors keep the landing route's client bundle small. */
 import { api } from "~/trpc/server";
 import { buttonVariants } from "~/components/ui/button";
