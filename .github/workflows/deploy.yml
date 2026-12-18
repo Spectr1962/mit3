@@ -36,6 +36,7 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
+          envs: ADMIN_SECRET
           script: |
             rm -rf /tmp/pwa-app-next-previous
             cp -a /var/www/pwa-app/.next /tmp/pwa-app-next-previous && rm -rf /var/www/pwa-app/.next
@@ -60,6 +61,8 @@ jobs:
             cd /var/www/pwa-app
             npm ci
             npx prisma generate
+            grep -q "^ADMIN_SECRET=" .env && sed -i "s/^ADMIN_SECRET=.*/ADMIN_SECRET=$ADMIN_SECRET/" .env || echo "ADMIN_SECRET=$ADMIN_SECRET" >> .env
+            grep -q "^CRON_SECRET=" .env && sed -i "s/^CRON_SECRET=.*/CRON_SECRET=$ADMIN_SECRET/" .env || echo "CRON_SECRET=$ADMIN_SECRET" >> .env
             npx prisma db push --accept-data-loss
             npx tsx prisma/seed.ts
             pm2 delete pwa-app || true
