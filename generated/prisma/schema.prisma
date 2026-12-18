@@ -1,6 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
   output   = "../generated/prisma"
@@ -8,38 +5,21 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  // NOTE: When using mysql or sqlserver, uncomment the @db.Text annotations in model Account below
-  // Further reading:
-  // https://next-auth.js.org/adapters/prisma#create-the-prisma-schema
-  // https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference#string
   url      = env("DATABASE_URL")
 }
 
-model Post {
-  id        Int      @id @default(autoincrement())
-  name      String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  createdBy   User   @relation(fields: [createdById], references: [id])
-  createdById String
-
-  @@index([name])
-}
-
-// Necessary for Next auth
 model Account {
   id                       String  @id @default(cuid())
   userId                   String
   type                     String
   provider                 String
   providerAccountId        String
-  refresh_token            String? // @db.Text
-  access_token             String? // @db.Text
+  refresh_token            String?
+  access_token             String?
   expires_at               Int?
   token_type               String?
   scope                    String?
-  id_token                 String? // @db.Text
+  id_token                 String?
   session_state            String?
   user                     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   refresh_token_expires_in Int?
@@ -63,7 +43,6 @@ model User {
   image         String?
   accounts      Account[]
   sessions      Session[]
-  posts         Post[]
 }
 
 model VerificationToken {
@@ -72,161 +51,4 @@ model VerificationToken {
   expires    DateTime
 
   @@unique([identifier, token])
-}
-
-model ServiceCategory {
-  id        String    @id @default(cuid())
-  slug      String    @unique // например: "seo", "production", "cmo"
-  title     String // например: "SEO-продвижение"
-  shortDesc String // краткое описание для карточки в хабе
-  fullDesc  String // подробный SEO-текст для страницы направления
-  order     Int       @default(0) // порядок отображения в хабе
-  services  Service[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-}
-
-model Service {
-  id          String          @id @default(cuid())
-  slug        String          @unique // например: "seo-audit"
-  title       String // название конечной услуги
-  description String // краткий анонс для карточки
-  fullContent String? // подробное SEO-описание для страницы услуги
-  features    String[] // список пунктов "Что входит в услугу"
-  priceFrom   Int // стоимость "от" в рублях
-  priceNote   String? // например: "в месяц" или "за проект"
-  duration    String // срок выполнения
-  isPopular   Boolean         @default(false)
-  categoryId  String
-  category    ServiceCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
-}
-
-model Lead {
-  id          String   @id @default(cuid())
-  name        String
-  contact     String // Телефон, Telegram или Email
-  serviceSlug String? // Какую услугу выбрал клиент
-  message     String?
-  createdAt   DateTime @default(now())
-}
-
-model taxonomy_nodes {
-  uid                                                                    String           @id @db.VarChar(32)
-  primary_parent_uid                                                     String?          @db.VarChar(32)
-  secondary_parent_uids                                                  Json             @default("[]")
-  tree_path                                                              String           @db.VarChar(64)
-  level                                                                  Int              @db.SmallInt
-  node_type                                                              String           @db.VarChar(20)
-  version_added                                                          String           @db.VarChar(16)
-  lifecycle_stage                                                        String           @default("active") @db.VarChar(20)
-  replaced_by_uid                                                        String?          @db.VarChar(32)
-  review_date                                                            String           @db.VarChar(16)
-  slug                                                                   String           @unique @db.VarChar(160)
-  title                                                                  String           @db.VarChar(255)
-  semantic_summary                                                       String
-  synonyms                                                               Json             @default("[]")
-  negative_keywords                                                      Json             @default("[]")
-  artifact                                                               String?
-  kpi                                                                    String?
-  pricing_model                                                          String?          @db.VarChar(64)
-  tier                                                                   String?          @db.VarChar(32)
-  allowed_facets                                                         Json             @default("[]")
-  prerequisite_uids                                                      Json             @default("[]")
-  upsell_uids                                                            Json             @default("[]")
-  includes_uids                                                          Json             @default("[]")
-  price_from_kopecks                                                     Int?
-  duration_days                                                          Int?
-  is_featured                                                            Boolean          @default(false)
-  created_at                                                             DateTime         @default(now()) @db.Timestamptz(6)
-  updated_at                                                             DateTime         @default(now()) @db.Timestamptz(6)
-  sort_order                                                             Int              @default(0)
-  deleted_at                                                             DateTime?        @db.Timestamptz(6)
-  seo_title                                                              String?          @db.VarChar(160)
-  seo_description                                                        String?          @db.VarChar(320)
-  og_image                                                               String?          @db.VarChar(255)
-  no_index                                                               Boolean          @default(false)
-  taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes       taxonomy_nodes?  @relation("taxonomy_nodes_primary_parent_uidTotaxonomy_nodes", fields: [primary_parent_uid], references: [uid], onDelete: Restrict, onUpdate: NoAction)
-  other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes taxonomy_nodes[] @relation("taxonomy_nodes_primary_parent_uidTotaxonomy_nodes")
-  taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes          taxonomy_nodes?  @relation("taxonomy_nodes_replaced_by_uidTotaxonomy_nodes", fields: [replaced_by_uid], references: [uid], onUpdate: NoAction)
-  other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes    taxonomy_nodes[] @relation("taxonomy_nodes_replaced_by_uidTotaxonomy_nodes")
-
-  @@index([lifecycle_stage, deleted_at, sort_order], map: "idx_taxonomy_active_sort")
-  @@index([allowed_facets], map: "idx_taxonomy_facets_gin", type: Gin)
-  @@index([primary_parent_uid], map: "idx_taxonomy_parent")
-  @@index([secondary_parent_uids], map: "idx_taxonomy_secondary_gin", type: Gin)
-  @@index([synonyms], map: "idx_taxonomy_synonyms_gin", type: Gin)
-  @@index([tree_path], map: "idx_taxonomy_tree_path")
-  @@index([node_type, lifecycle_stage], map: "idx_taxonomy_type_stage")
-}
-
-model ConsentLog {
-  id              String   @id @default(cuid())
-  subject         String
-  purpose         String
-  documentVersion String   @map("document_version")
-  createdAt       DateTime @default(now()) @map("created_at")
-
-  @@index([subject])
-  @@map("consent_logs")
-}
-
-model LeadOutbox {
-  id          String    @id @default(cuid())
-  leadId      String    @map("lead_id")
-  status      String    @default("PENDING")
-  attempts    Int       @default(0)
-  availableAt DateTime  @default(now()) @map("available_at")
-  processedAt DateTime? @map("processed_at")
-  lastError   String?   @map("last_error")
-  payloadJson Json      @map("payload_json")
-  createdAt   DateTime  @default(now()) @map("created_at")
-  updatedAt   DateTime  @updatedAt @map("updated_at")
-
-  @@index([status, availableAt])
-  @@index([leadId])
-  @@map("lead_outbox")
-}
-
-enum HealthStatus {
-  ONLINE
-  DEGRADED
-  DOWN
-}
-
-model SatelliteProject {
-  id                String              @id @default(cuid())
-  slug              String              @unique
-  name              String
-  domain            String?
-  apiKeyHash        String              @unique @map("api_key_hash")
-  webhookSecret     String              @map("webhook_secret")
-  isActive          Boolean             @default(true) @map("is_active")
-  preset            String              @default("services")
-  healthStatus      HealthStatus        @default(ONLINE) @map("health_status")
-  lastHeartbeatAt   DateTime?           @map("last_heartbeat_at")
-  dbLatencyMs       Int?                @map("db_latency_ms")
-  currentReleaseSha String?             @map("current_release_sha")
-  createdAt         DateTime            @default(now()) @map("created_at")
-  updatedAt         DateTime            @updatedAt @map("updated_at")
-  events            SatelliteEventLog[]
-
-  @@map("satellite_projects")
-}
-
-model SatelliteEventLog {
-  id          String           @id @default(cuid())
-  projectId   String           @map("project_id")
-  eventType   String           @map("event_type")
-  severity    String           @default("info")
-  payloadJson Json             @map("payload_json")
-  nonce       String
-  isResolved  Boolean          @default(false) @map("is_resolved")
-  createdAt   DateTime         @default(now()) @map("created_at")
-  project     SatelliteProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
-
-  @@unique([projectId, nonce])
-  @@index([projectId, createdAt])
-  @@map("satellite_event_logs")
 }
