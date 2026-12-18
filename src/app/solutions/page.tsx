@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { type Metadata } from "next";
 import { api } from "~/trpc/server";
 import { Breadcrumbs } from "~/components/shared/Breadcrumbs";

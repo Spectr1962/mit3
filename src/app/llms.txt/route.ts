@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { db } from "~/server/db";
 
 export const runtime = "nodejs";
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export async function GET() {
     const baseUrl = process.env.NEXTAUTH_URL ?? "https://mit3.ru";
