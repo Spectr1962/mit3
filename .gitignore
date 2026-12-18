@@ -46,3 +46,6 @@ yarn-error.log*
 .idea
 
 public/sw.js*
+/generated
+/public/sw.js
+/public/swe-worker-*.js

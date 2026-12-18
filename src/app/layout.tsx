@@ -2,7 +2,7 @@ import "~/styles/globals.css";
 
 import { type Metadata, type Viewport } from "next";
 import { Inter, Unbounded } from "next/font/google";
-import { Navbar } from "~/components/Navbar";
+import { TRPCReactProvider } from "~/trpc/react";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
@@ -30,15 +30,6 @@ export const metadata: Metadata = {
   description:
     "Системное привлечение клиентов и рост выручки: маркетинговая стратегия, SEO, SMM, контент-продакшн и быстрые PWA-сайты под ключ.",
   metadataBase: new URL("https://mit3.ru"),
-  openGraph: {
-    title: "mit3 — Агентство комплексного цифрового маркетинга",
-    description:
-      "Комплексное продвижение бизнеса и разработка конверсионных PWA-платформ.",
-    url: "https://mit3.ru",
-    siteName: "mit3",
-    locale: "ru_RU",
-    type: "website",
-  },
   icons: {
     icon: [
       { url: "/icon-192x192.png?v=2", sizes: "192x192", type: "image/png" },
@@ -56,23 +47,7 @@ export default function RootLayout({
   return (
     <html lang="ru" className={`${inter.variable} ${unbounded.variable}`}>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        <a
-          href="#main-content"
-          className="fixed left-3 top-3 z-50 -translate-y-20 rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-950 shadow focus:translate-y-0"
-        >
-          Перейти к содержимому
-        </a>
-        <div className="flex min-h-screen flex-col pb-16 md:pb-0">
-          <Navbar />
-          <main id="main-content" className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6">
-            {children}
-          </main>
-          <footer className="border-t py-6 text-center text-sm text-muted-foreground">
-            <div className="mx-auto max-w-5xl px-4 sm:px-6">
-              © 2026 mit3. Агентство комплексного цифрового маркетинга.
-            </div>
-          </footer>
-        </div>
+        <TRPCReactProvider>{children}</TRPCReactProvider>
       </body>
     </html>
   );

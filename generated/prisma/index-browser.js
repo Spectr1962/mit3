@@ -121,14 +121,6 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
-exports.Prisma.PostScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  createdById: 'createdById'
-};
-
 exports.Prisma.AccountScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -166,135 +158,9 @@ exports.Prisma.VerificationTokenScalarFieldEnum = {
   expires: 'expires'
 };
 
-exports.Prisma.ServiceCategoryScalarFieldEnum = {
-  id: 'id',
-  slug: 'slug',
-  title: 'title',
-  shortDesc: 'shortDesc',
-  fullDesc: 'fullDesc',
-  order: 'order',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-};
-
-exports.Prisma.ServiceScalarFieldEnum = {
-  id: 'id',
-  slug: 'slug',
-  title: 'title',
-  description: 'description',
-  fullContent: 'fullContent',
-  features: 'features',
-  priceFrom: 'priceFrom',
-  priceNote: 'priceNote',
-  duration: 'duration',
-  isPopular: 'isPopular',
-  categoryId: 'categoryId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-};
-
-exports.Prisma.LeadScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  contact: 'contact',
-  serviceSlug: 'serviceSlug',
-  message: 'message',
-  createdAt: 'createdAt'
-};
-
-exports.Prisma.Taxonomy_nodesScalarFieldEnum = {
-  uid: 'uid',
-  primary_parent_uid: 'primary_parent_uid',
-  secondary_parent_uids: 'secondary_parent_uids',
-  tree_path: 'tree_path',
-  level: 'level',
-  node_type: 'node_type',
-  version_added: 'version_added',
-  lifecycle_stage: 'lifecycle_stage',
-  replaced_by_uid: 'replaced_by_uid',
-  review_date: 'review_date',
-  slug: 'slug',
-  title: 'title',
-  semantic_summary: 'semantic_summary',
-  synonyms: 'synonyms',
-  negative_keywords: 'negative_keywords',
-  artifact: 'artifact',
-  kpi: 'kpi',
-  pricing_model: 'pricing_model',
-  tier: 'tier',
-  allowed_facets: 'allowed_facets',
-  prerequisite_uids: 'prerequisite_uids',
-  upsell_uids: 'upsell_uids',
-  includes_uids: 'includes_uids',
-  price_from_kopecks: 'price_from_kopecks',
-  duration_days: 'duration_days',
-  is_featured: 'is_featured',
-  created_at: 'created_at',
-  updated_at: 'updated_at',
-  sort_order: 'sort_order',
-  deleted_at: 'deleted_at',
-  seo_title: 'seo_title',
-  seo_description: 'seo_description',
-  og_image: 'og_image',
-  no_index: 'no_index'
-};
-
-exports.Prisma.ConsentLogScalarFieldEnum = {
-  id: 'id',
-  subject: 'subject',
-  purpose: 'purpose',
-  documentVersion: 'documentVersion',
-  createdAt: 'createdAt'
-};
-
-exports.Prisma.LeadOutboxScalarFieldEnum = {
-  id: 'id',
-  leadId: 'leadId',
-  status: 'status',
-  attempts: 'attempts',
-  availableAt: 'availableAt',
-  processedAt: 'processedAt',
-  lastError: 'lastError',
-  payloadJson: 'payloadJson',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-};
-
-exports.Prisma.SatelliteProjectScalarFieldEnum = {
-  id: 'id',
-  slug: 'slug',
-  name: 'name',
-  domain: 'domain',
-  apiKeyHash: 'apiKeyHash',
-  webhookSecret: 'webhookSecret',
-  isActive: 'isActive',
-  preset: 'preset',
-  healthStatus: 'healthStatus',
-  lastHeartbeatAt: 'lastHeartbeatAt',
-  dbLatencyMs: 'dbLatencyMs',
-  currentReleaseSha: 'currentReleaseSha',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-};
-
-exports.Prisma.SatelliteEventLogScalarFieldEnum = {
-  id: 'id',
-  projectId: 'projectId',
-  eventType: 'eventType',
-  severity: 'severity',
-  payloadJson: 'payloadJson',
-  nonce: 'nonce',
-  isResolved: 'isResolved',
-  createdAt: 'createdAt'
-};
-
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
-};
-
-exports.Prisma.JsonNullValueInput = {
-  JsonNull: Prisma.JsonNull
 };
 
 exports.Prisma.QueryMode = {
@@ -307,31 +173,12 @@ exports.Prisma.NullsOrder = {
   last: 'last'
 };
 
-exports.Prisma.JsonNullValueFilter = {
-  DbNull: Prisma.DbNull,
-  JsonNull: Prisma.JsonNull,
-  AnyNull: Prisma.AnyNull
-};
-exports.HealthStatus = exports.$Enums.HealthStatus = {
-  ONLINE: 'ONLINE',
-  DEGRADED: 'DEGRADED',
-  DOWN: 'DOWN'
-};
 
 exports.Prisma.ModelName = {
-  Post: 'Post',
   Account: 'Account',
   Session: 'Session',
   User: 'User',
-  VerificationToken: 'VerificationToken',
-  ServiceCategory: 'ServiceCategory',
-  Service: 'Service',
-  Lead: 'Lead',
-  taxonomy_nodes: 'taxonomy_nodes',
-  ConsentLog: 'ConsentLog',
-  LeadOutbox: 'LeadOutbox',
-  SatelliteProject: 'SatelliteProject',
-  SatelliteEventLog: 'SatelliteEventLog'
+  VerificationToken: 'VerificationToken'
 };
 
 /**
