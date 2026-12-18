@@ -53,6 +53,49 @@ export type Service = $Result.DefaultSelection<Prisma.$ServicePayload>
  * 
  */
 export type Lead = $Result.DefaultSelection<Prisma.$LeadPayload>
+/**
+ * Model taxonomy_nodes
+ * 
+ */
+export type taxonomy_nodes = $Result.DefaultSelection<Prisma.$taxonomy_nodesPayload>
+/**
+ * Model ConsentLog
+ * 
+ */
+export type ConsentLog = $Result.DefaultSelection<Prisma.$ConsentLogPayload>
+/**
+ * Model LeadOutbox
+ * 
+ */
+export type LeadOutbox = $Result.DefaultSelection<Prisma.$LeadOutboxPayload>
+/**
+ * Model SatelliteProject
+ * 
+ */
+export type SatelliteProject = $Result.DefaultSelection<Prisma.$SatelliteProjectPayload>
+/**
+ * Model SatelliteEventLog
+ * 
+ */
+export type SatelliteEventLog = $Result.DefaultSelection<Prisma.$SatelliteEventLogPayload>
+
+/**
+ * Enums
+ */
+export namespace $Enums {
+  export const HealthStatus: {
+  ONLINE: 'ONLINE',
+  DEGRADED: 'DEGRADED',
+  DOWN: 'DOWN'
+};
+
+export type HealthStatus = (typeof HealthStatus)[keyof typeof HealthStatus]
+
+}
+
+export type HealthStatus = $Enums.HealthStatus
+
+export const HealthStatus: typeof $Enums.HealthStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -251,6 +294,56 @@ export class PrismaClient<
     * ```
     */
   get lead(): Prisma.LeadDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.taxonomy_nodes`: Exposes CRUD operations for the **taxonomy_nodes** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Taxonomy_nodes
+    * const taxonomy_nodes = await prisma.taxonomy_nodes.findMany()
+    * ```
+    */
+  get taxonomy_nodes(): Prisma.taxonomy_nodesDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.consentLog`: Exposes CRUD operations for the **ConsentLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ConsentLogs
+    * const consentLogs = await prisma.consentLog.findMany()
+    * ```
+    */
+  get consentLog(): Prisma.ConsentLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.leadOutbox`: Exposes CRUD operations for the **LeadOutbox** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeadOutboxes
+    * const leadOutboxes = await prisma.leadOutbox.findMany()
+    * ```
+    */
+  get leadOutbox(): Prisma.LeadOutboxDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.satelliteProject`: Exposes CRUD operations for the **SatelliteProject** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SatelliteProjects
+    * const satelliteProjects = await prisma.satelliteProject.findMany()
+    * ```
+    */
+  get satelliteProject(): Prisma.SatelliteProjectDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.satelliteEventLog`: Exposes CRUD operations for the **SatelliteEventLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SatelliteEventLogs
+    * const satelliteEventLogs = await prisma.satelliteEventLog.findMany()
+    * ```
+    */
+  get satelliteEventLog(): Prisma.SatelliteEventLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -699,7 +792,12 @@ export namespace Prisma {
     VerificationToken: 'VerificationToken',
     ServiceCategory: 'ServiceCategory',
     Service: 'Service',
-    Lead: 'Lead'
+    Lead: 'Lead',
+    taxonomy_nodes: 'taxonomy_nodes',
+    ConsentLog: 'ConsentLog',
+    LeadOutbox: 'LeadOutbox',
+    SatelliteProject: 'SatelliteProject',
+    SatelliteEventLog: 'SatelliteEventLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -718,7 +816,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "post" | "account" | "session" | "user" | "verificationToken" | "serviceCategory" | "service" | "lead"
+      modelProps: "post" | "account" | "session" | "user" | "verificationToken" | "serviceCategory" | "service" | "lead" | "taxonomy_nodes" | "consentLog" | "leadOutbox" | "satelliteProject" | "satelliteEventLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1314,6 +1412,376 @@ export namespace Prisma {
           }
         }
       }
+      taxonomy_nodes: {
+        payload: Prisma.$taxonomy_nodesPayload<ExtArgs>
+        fields: Prisma.taxonomy_nodesFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.taxonomy_nodesFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$taxonomy_nodesPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.taxonomy_nodesFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$taxonomy_nodesPayload>
+          }
+          findFirst: {
+            args: Prisma.taxonomy_nodesFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$taxonomy_nodesPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.taxonomy_nodesFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$taxonomy_nodesPayload>
+          }
+          findMany: {
+            args: Prisma.taxonomy_nodesFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$taxonomy_nodesPayload>[]
+          }
+          create: {
+            args: Prisma.taxonomy_nodesCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$taxonomy_nodesPayload>
+          }
+          createMany: {
+            args: Prisma.taxonomy_nodesCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.taxonomy_nodesCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$taxonomy_nodesPayload>[]
+          }
+          delete: {
+            args: Prisma.taxonomy_nodesDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$taxonomy_nodesPayload>
+          }
+          update: {
+            args: Prisma.taxonomy_nodesUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$taxonomy_nodesPayload>
+          }
+          deleteMany: {
+            args: Prisma.taxonomy_nodesDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.taxonomy_nodesUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.taxonomy_nodesUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$taxonomy_nodesPayload>[]
+          }
+          upsert: {
+            args: Prisma.taxonomy_nodesUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$taxonomy_nodesPayload>
+          }
+          aggregate: {
+            args: Prisma.Taxonomy_nodesAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTaxonomy_nodes>
+          }
+          groupBy: {
+            args: Prisma.taxonomy_nodesGroupByArgs<ExtArgs>
+            result: $Utils.Optional<Taxonomy_nodesGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.taxonomy_nodesCountArgs<ExtArgs>
+            result: $Utils.Optional<Taxonomy_nodesCountAggregateOutputType> | number
+          }
+        }
+      }
+      ConsentLog: {
+        payload: Prisma.$ConsentLogPayload<ExtArgs>
+        fields: Prisma.ConsentLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ConsentLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ConsentLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentLogPayload>
+          }
+          findFirst: {
+            args: Prisma.ConsentLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ConsentLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentLogPayload>
+          }
+          findMany: {
+            args: Prisma.ConsentLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentLogPayload>[]
+          }
+          create: {
+            args: Prisma.ConsentLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentLogPayload>
+          }
+          createMany: {
+            args: Prisma.ConsentLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ConsentLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentLogPayload>[]
+          }
+          delete: {
+            args: Prisma.ConsentLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentLogPayload>
+          }
+          update: {
+            args: Prisma.ConsentLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.ConsentLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ConsentLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ConsentLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.ConsentLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentLogPayload>
+          }
+          aggregate: {
+            args: Prisma.ConsentLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateConsentLog>
+          }
+          groupBy: {
+            args: Prisma.ConsentLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ConsentLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ConsentLogCountArgs<ExtArgs>
+            result: $Utils.Optional<ConsentLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      LeadOutbox: {
+        payload: Prisma.$LeadOutboxPayload<ExtArgs>
+        fields: Prisma.LeadOutboxFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeadOutboxFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadOutboxPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeadOutboxFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadOutboxPayload>
+          }
+          findFirst: {
+            args: Prisma.LeadOutboxFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadOutboxPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeadOutboxFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadOutboxPayload>
+          }
+          findMany: {
+            args: Prisma.LeadOutboxFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadOutboxPayload>[]
+          }
+          create: {
+            args: Prisma.LeadOutboxCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadOutboxPayload>
+          }
+          createMany: {
+            args: Prisma.LeadOutboxCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeadOutboxCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadOutboxPayload>[]
+          }
+          delete: {
+            args: Prisma.LeadOutboxDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadOutboxPayload>
+          }
+          update: {
+            args: Prisma.LeadOutboxUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadOutboxPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeadOutboxDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeadOutboxUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LeadOutboxUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadOutboxPayload>[]
+          }
+          upsert: {
+            args: Prisma.LeadOutboxUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadOutboxPayload>
+          }
+          aggregate: {
+            args: Prisma.LeadOutboxAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeadOutbox>
+          }
+          groupBy: {
+            args: Prisma.LeadOutboxGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeadOutboxGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeadOutboxCountArgs<ExtArgs>
+            result: $Utils.Optional<LeadOutboxCountAggregateOutputType> | number
+          }
+        }
+      }
+      SatelliteProject: {
+        payload: Prisma.$SatelliteProjectPayload<ExtArgs>
+        fields: Prisma.SatelliteProjectFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SatelliteProjectFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteProjectPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SatelliteProjectFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteProjectPayload>
+          }
+          findFirst: {
+            args: Prisma.SatelliteProjectFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteProjectPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SatelliteProjectFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteProjectPayload>
+          }
+          findMany: {
+            args: Prisma.SatelliteProjectFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteProjectPayload>[]
+          }
+          create: {
+            args: Prisma.SatelliteProjectCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteProjectPayload>
+          }
+          createMany: {
+            args: Prisma.SatelliteProjectCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SatelliteProjectCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteProjectPayload>[]
+          }
+          delete: {
+            args: Prisma.SatelliteProjectDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteProjectPayload>
+          }
+          update: {
+            args: Prisma.SatelliteProjectUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteProjectPayload>
+          }
+          deleteMany: {
+            args: Prisma.SatelliteProjectDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SatelliteProjectUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SatelliteProjectUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteProjectPayload>[]
+          }
+          upsert: {
+            args: Prisma.SatelliteProjectUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteProjectPayload>
+          }
+          aggregate: {
+            args: Prisma.SatelliteProjectAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSatelliteProject>
+          }
+          groupBy: {
+            args: Prisma.SatelliteProjectGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SatelliteProjectGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SatelliteProjectCountArgs<ExtArgs>
+            result: $Utils.Optional<SatelliteProjectCountAggregateOutputType> | number
+          }
+        }
+      }
+      SatelliteEventLog: {
+        payload: Prisma.$SatelliteEventLogPayload<ExtArgs>
+        fields: Prisma.SatelliteEventLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SatelliteEventLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteEventLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SatelliteEventLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteEventLogPayload>
+          }
+          findFirst: {
+            args: Prisma.SatelliteEventLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteEventLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SatelliteEventLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteEventLogPayload>
+          }
+          findMany: {
+            args: Prisma.SatelliteEventLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteEventLogPayload>[]
+          }
+          create: {
+            args: Prisma.SatelliteEventLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteEventLogPayload>
+          }
+          createMany: {
+            args: Prisma.SatelliteEventLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SatelliteEventLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteEventLogPayload>[]
+          }
+          delete: {
+            args: Prisma.SatelliteEventLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteEventLogPayload>
+          }
+          update: {
+            args: Prisma.SatelliteEventLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteEventLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.SatelliteEventLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SatelliteEventLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SatelliteEventLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteEventLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.SatelliteEventLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SatelliteEventLogPayload>
+          }
+          aggregate: {
+            args: Prisma.SatelliteEventLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSatelliteEventLog>
+          }
+          groupBy: {
+            args: Prisma.SatelliteEventLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SatelliteEventLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SatelliteEventLogCountArgs<ExtArgs>
+            result: $Utils.Optional<SatelliteEventLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1418,6 +1886,11 @@ export namespace Prisma {
     serviceCategory?: ServiceCategoryOmit
     service?: ServiceOmit
     lead?: LeadOmit
+    taxonomy_nodes?: taxonomy_nodesOmit
+    consentLog?: ConsentLogOmit
+    leadOutbox?: LeadOutboxOmit
+    satelliteProject?: SatelliteProjectOmit
+    satelliteEventLog?: SatelliteEventLogOmit
   }
 
   /* Types for Logging */
@@ -1570,6 +2043,77 @@ export namespace Prisma {
    */
   export type ServiceCategoryCountOutputTypeCountServicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ServiceWhereInput
+  }
+
+
+  /**
+   * Count Type Taxonomy_nodesCountOutputType
+   */
+
+  export type Taxonomy_nodesCountOutputType = {
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes: number
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes: number
+  }
+
+  export type Taxonomy_nodesCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: boolean | Taxonomy_nodesCountOutputTypeCountOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: boolean | Taxonomy_nodesCountOutputTypeCountOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * Taxonomy_nodesCountOutputType without action
+   */
+  export type Taxonomy_nodesCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Taxonomy_nodesCountOutputType
+     */
+    select?: Taxonomy_nodesCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * Taxonomy_nodesCountOutputType without action
+   */
+  export type Taxonomy_nodesCountOutputTypeCountOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: taxonomy_nodesWhereInput
+  }
+
+  /**
+   * Taxonomy_nodesCountOutputType without action
+   */
+  export type Taxonomy_nodesCountOutputTypeCountOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: taxonomy_nodesWhereInput
+  }
+
+
+  /**
+   * Count Type SatelliteProjectCountOutputType
+   */
+
+  export type SatelliteProjectCountOutputType = {
+    events: number
+  }
+
+  export type SatelliteProjectCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    events?: boolean | SatelliteProjectCountOutputTypeCountEventsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SatelliteProjectCountOutputType without action
+   */
+  export type SatelliteProjectCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteProjectCountOutputType
+     */
+    select?: SatelliteProjectCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SatelliteProjectCountOutputType without action
+   */
+  export type SatelliteProjectCountOutputTypeCountEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SatelliteEventLogWhereInput
   }
 
 
@@ -10353,6 +10897,5962 @@ export namespace Prisma {
 
 
   /**
+   * Model taxonomy_nodes
+   */
+
+  export type AggregateTaxonomy_nodes = {
+    _count: Taxonomy_nodesCountAggregateOutputType | null
+    _avg: Taxonomy_nodesAvgAggregateOutputType | null
+    _sum: Taxonomy_nodesSumAggregateOutputType | null
+    _min: Taxonomy_nodesMinAggregateOutputType | null
+    _max: Taxonomy_nodesMaxAggregateOutputType | null
+  }
+
+  export type Taxonomy_nodesAvgAggregateOutputType = {
+    level: number | null
+    price_from_kopecks: number | null
+    duration_days: number | null
+    sort_order: number | null
+  }
+
+  export type Taxonomy_nodesSumAggregateOutputType = {
+    level: number | null
+    price_from_kopecks: number | null
+    duration_days: number | null
+    sort_order: number | null
+  }
+
+  export type Taxonomy_nodesMinAggregateOutputType = {
+    uid: string | null
+    primary_parent_uid: string | null
+    tree_path: string | null
+    level: number | null
+    node_type: string | null
+    version_added: string | null
+    lifecycle_stage: string | null
+    replaced_by_uid: string | null
+    review_date: string | null
+    slug: string | null
+    title: string | null
+    semantic_summary: string | null
+    artifact: string | null
+    kpi: string | null
+    pricing_model: string | null
+    tier: string | null
+    price_from_kopecks: number | null
+    duration_days: number | null
+    is_featured: boolean | null
+    created_at: Date | null
+    updated_at: Date | null
+    sort_order: number | null
+    deleted_at: Date | null
+    seo_title: string | null
+    seo_description: string | null
+    og_image: string | null
+    no_index: boolean | null
+  }
+
+  export type Taxonomy_nodesMaxAggregateOutputType = {
+    uid: string | null
+    primary_parent_uid: string | null
+    tree_path: string | null
+    level: number | null
+    node_type: string | null
+    version_added: string | null
+    lifecycle_stage: string | null
+    replaced_by_uid: string | null
+    review_date: string | null
+    slug: string | null
+    title: string | null
+    semantic_summary: string | null
+    artifact: string | null
+    kpi: string | null
+    pricing_model: string | null
+    tier: string | null
+    price_from_kopecks: number | null
+    duration_days: number | null
+    is_featured: boolean | null
+    created_at: Date | null
+    updated_at: Date | null
+    sort_order: number | null
+    deleted_at: Date | null
+    seo_title: string | null
+    seo_description: string | null
+    og_image: string | null
+    no_index: boolean | null
+  }
+
+  export type Taxonomy_nodesCountAggregateOutputType = {
+    uid: number
+    primary_parent_uid: number
+    secondary_parent_uids: number
+    tree_path: number
+    level: number
+    node_type: number
+    version_added: number
+    lifecycle_stage: number
+    replaced_by_uid: number
+    review_date: number
+    slug: number
+    title: number
+    semantic_summary: number
+    synonyms: number
+    negative_keywords: number
+    artifact: number
+    kpi: number
+    pricing_model: number
+    tier: number
+    allowed_facets: number
+    prerequisite_uids: number
+    upsell_uids: number
+    includes_uids: number
+    price_from_kopecks: number
+    duration_days: number
+    is_featured: number
+    created_at: number
+    updated_at: number
+    sort_order: number
+    deleted_at: number
+    seo_title: number
+    seo_description: number
+    og_image: number
+    no_index: number
+    _all: number
+  }
+
+
+  export type Taxonomy_nodesAvgAggregateInputType = {
+    level?: true
+    price_from_kopecks?: true
+    duration_days?: true
+    sort_order?: true
+  }
+
+  export type Taxonomy_nodesSumAggregateInputType = {
+    level?: true
+    price_from_kopecks?: true
+    duration_days?: true
+    sort_order?: true
+  }
+
+  export type Taxonomy_nodesMinAggregateInputType = {
+    uid?: true
+    primary_parent_uid?: true
+    tree_path?: true
+    level?: true
+    node_type?: true
+    version_added?: true
+    lifecycle_stage?: true
+    replaced_by_uid?: true
+    review_date?: true
+    slug?: true
+    title?: true
+    semantic_summary?: true
+    artifact?: true
+    kpi?: true
+    pricing_model?: true
+    tier?: true
+    price_from_kopecks?: true
+    duration_days?: true
+    is_featured?: true
+    created_at?: true
+    updated_at?: true
+    sort_order?: true
+    deleted_at?: true
+    seo_title?: true
+    seo_description?: true
+    og_image?: true
+    no_index?: true
+  }
+
+  export type Taxonomy_nodesMaxAggregateInputType = {
+    uid?: true
+    primary_parent_uid?: true
+    tree_path?: true
+    level?: true
+    node_type?: true
+    version_added?: true
+    lifecycle_stage?: true
+    replaced_by_uid?: true
+    review_date?: true
+    slug?: true
+    title?: true
+    semantic_summary?: true
+    artifact?: true
+    kpi?: true
+    pricing_model?: true
+    tier?: true
+    price_from_kopecks?: true
+    duration_days?: true
+    is_featured?: true
+    created_at?: true
+    updated_at?: true
+    sort_order?: true
+    deleted_at?: true
+    seo_title?: true
+    seo_description?: true
+    og_image?: true
+    no_index?: true
+  }
+
+  export type Taxonomy_nodesCountAggregateInputType = {
+    uid?: true
+    primary_parent_uid?: true
+    secondary_parent_uids?: true
+    tree_path?: true
+    level?: true
+    node_type?: true
+    version_added?: true
+    lifecycle_stage?: true
+    replaced_by_uid?: true
+    review_date?: true
+    slug?: true
+    title?: true
+    semantic_summary?: true
+    synonyms?: true
+    negative_keywords?: true
+    artifact?: true
+    kpi?: true
+    pricing_model?: true
+    tier?: true
+    allowed_facets?: true
+    prerequisite_uids?: true
+    upsell_uids?: true
+    includes_uids?: true
+    price_from_kopecks?: true
+    duration_days?: true
+    is_featured?: true
+    created_at?: true
+    updated_at?: true
+    sort_order?: true
+    deleted_at?: true
+    seo_title?: true
+    seo_description?: true
+    og_image?: true
+    no_index?: true
+    _all?: true
+  }
+
+  export type Taxonomy_nodesAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which taxonomy_nodes to aggregate.
+     */
+    where?: taxonomy_nodesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of taxonomy_nodes to fetch.
+     */
+    orderBy?: taxonomy_nodesOrderByWithRelationInput | taxonomy_nodesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: taxonomy_nodesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` taxonomy_nodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` taxonomy_nodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned taxonomy_nodes
+    **/
+    _count?: true | Taxonomy_nodesCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: Taxonomy_nodesAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: Taxonomy_nodesSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: Taxonomy_nodesMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: Taxonomy_nodesMaxAggregateInputType
+  }
+
+  export type GetTaxonomy_nodesAggregateType<T extends Taxonomy_nodesAggregateArgs> = {
+        [P in keyof T & keyof AggregateTaxonomy_nodes]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTaxonomy_nodes[P]>
+      : GetScalarType<T[P], AggregateTaxonomy_nodes[P]>
+  }
+
+
+
+
+  export type taxonomy_nodesGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: taxonomy_nodesWhereInput
+    orderBy?: taxonomy_nodesOrderByWithAggregationInput | taxonomy_nodesOrderByWithAggregationInput[]
+    by: Taxonomy_nodesScalarFieldEnum[] | Taxonomy_nodesScalarFieldEnum
+    having?: taxonomy_nodesScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: Taxonomy_nodesCountAggregateInputType | true
+    _avg?: Taxonomy_nodesAvgAggregateInputType
+    _sum?: Taxonomy_nodesSumAggregateInputType
+    _min?: Taxonomy_nodesMinAggregateInputType
+    _max?: Taxonomy_nodesMaxAggregateInputType
+  }
+
+  export type Taxonomy_nodesGroupByOutputType = {
+    uid: string
+    primary_parent_uid: string | null
+    secondary_parent_uids: JsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage: string
+    replaced_by_uid: string | null
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms: JsonValue
+    negative_keywords: JsonValue
+    artifact: string | null
+    kpi: string | null
+    pricing_model: string | null
+    tier: string | null
+    allowed_facets: JsonValue
+    prerequisite_uids: JsonValue
+    upsell_uids: JsonValue
+    includes_uids: JsonValue
+    price_from_kopecks: number | null
+    duration_days: number | null
+    is_featured: boolean
+    created_at: Date
+    updated_at: Date
+    sort_order: number
+    deleted_at: Date | null
+    seo_title: string | null
+    seo_description: string | null
+    og_image: string | null
+    no_index: boolean
+    _count: Taxonomy_nodesCountAggregateOutputType | null
+    _avg: Taxonomy_nodesAvgAggregateOutputType | null
+    _sum: Taxonomy_nodesSumAggregateOutputType | null
+    _min: Taxonomy_nodesMinAggregateOutputType | null
+    _max: Taxonomy_nodesMaxAggregateOutputType | null
+  }
+
+  type GetTaxonomy_nodesGroupByPayload<T extends taxonomy_nodesGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<Taxonomy_nodesGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof Taxonomy_nodesGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], Taxonomy_nodesGroupByOutputType[P]>
+            : GetScalarType<T[P], Taxonomy_nodesGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type taxonomy_nodesSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    uid?: boolean
+    primary_parent_uid?: boolean
+    secondary_parent_uids?: boolean
+    tree_path?: boolean
+    level?: boolean
+    node_type?: boolean
+    version_added?: boolean
+    lifecycle_stage?: boolean
+    replaced_by_uid?: boolean
+    review_date?: boolean
+    slug?: boolean
+    title?: boolean
+    semantic_summary?: boolean
+    synonyms?: boolean
+    negative_keywords?: boolean
+    artifact?: boolean
+    kpi?: boolean
+    pricing_model?: boolean
+    tier?: boolean
+    allowed_facets?: boolean
+    prerequisite_uids?: boolean
+    upsell_uids?: boolean
+    includes_uids?: boolean
+    price_from_kopecks?: boolean
+    duration_days?: boolean
+    is_featured?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    sort_order?: boolean
+    deleted_at?: boolean
+    seo_title?: boolean
+    seo_description?: boolean
+    og_image?: boolean
+    no_index?: boolean
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs>
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs>
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs>
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs>
+    _count?: boolean | Taxonomy_nodesCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["taxonomy_nodes"]>
+
+  export type taxonomy_nodesSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    uid?: boolean
+    primary_parent_uid?: boolean
+    secondary_parent_uids?: boolean
+    tree_path?: boolean
+    level?: boolean
+    node_type?: boolean
+    version_added?: boolean
+    lifecycle_stage?: boolean
+    replaced_by_uid?: boolean
+    review_date?: boolean
+    slug?: boolean
+    title?: boolean
+    semantic_summary?: boolean
+    synonyms?: boolean
+    negative_keywords?: boolean
+    artifact?: boolean
+    kpi?: boolean
+    pricing_model?: boolean
+    tier?: boolean
+    allowed_facets?: boolean
+    prerequisite_uids?: boolean
+    upsell_uids?: boolean
+    includes_uids?: boolean
+    price_from_kopecks?: boolean
+    duration_days?: boolean
+    is_featured?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    sort_order?: boolean
+    deleted_at?: boolean
+    seo_title?: boolean
+    seo_description?: boolean
+    og_image?: boolean
+    no_index?: boolean
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs>
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs>
+  }, ExtArgs["result"]["taxonomy_nodes"]>
+
+  export type taxonomy_nodesSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    uid?: boolean
+    primary_parent_uid?: boolean
+    secondary_parent_uids?: boolean
+    tree_path?: boolean
+    level?: boolean
+    node_type?: boolean
+    version_added?: boolean
+    lifecycle_stage?: boolean
+    replaced_by_uid?: boolean
+    review_date?: boolean
+    slug?: boolean
+    title?: boolean
+    semantic_summary?: boolean
+    synonyms?: boolean
+    negative_keywords?: boolean
+    artifact?: boolean
+    kpi?: boolean
+    pricing_model?: boolean
+    tier?: boolean
+    allowed_facets?: boolean
+    prerequisite_uids?: boolean
+    upsell_uids?: boolean
+    includes_uids?: boolean
+    price_from_kopecks?: boolean
+    duration_days?: boolean
+    is_featured?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    sort_order?: boolean
+    deleted_at?: boolean
+    seo_title?: boolean
+    seo_description?: boolean
+    og_image?: boolean
+    no_index?: boolean
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs>
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs>
+  }, ExtArgs["result"]["taxonomy_nodes"]>
+
+  export type taxonomy_nodesSelectScalar = {
+    uid?: boolean
+    primary_parent_uid?: boolean
+    secondary_parent_uids?: boolean
+    tree_path?: boolean
+    level?: boolean
+    node_type?: boolean
+    version_added?: boolean
+    lifecycle_stage?: boolean
+    replaced_by_uid?: boolean
+    review_date?: boolean
+    slug?: boolean
+    title?: boolean
+    semantic_summary?: boolean
+    synonyms?: boolean
+    negative_keywords?: boolean
+    artifact?: boolean
+    kpi?: boolean
+    pricing_model?: boolean
+    tier?: boolean
+    allowed_facets?: boolean
+    prerequisite_uids?: boolean
+    upsell_uids?: boolean
+    includes_uids?: boolean
+    price_from_kopecks?: boolean
+    duration_days?: boolean
+    is_featured?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    sort_order?: boolean
+    deleted_at?: boolean
+    seo_title?: boolean
+    seo_description?: boolean
+    og_image?: boolean
+    no_index?: boolean
+  }
+
+  export type taxonomy_nodesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"uid" | "primary_parent_uid" | "secondary_parent_uids" | "tree_path" | "level" | "node_type" | "version_added" | "lifecycle_stage" | "replaced_by_uid" | "review_date" | "slug" | "title" | "semantic_summary" | "synonyms" | "negative_keywords" | "artifact" | "kpi" | "pricing_model" | "tier" | "allowed_facets" | "prerequisite_uids" | "upsell_uids" | "includes_uids" | "price_from_kopecks" | "duration_days" | "is_featured" | "created_at" | "updated_at" | "sort_order" | "deleted_at" | "seo_title" | "seo_description" | "og_image" | "no_index", ExtArgs["result"]["taxonomy_nodes"]>
+  export type taxonomy_nodesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs>
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs>
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs>
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs>
+    _count?: boolean | Taxonomy_nodesCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type taxonomy_nodesIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs>
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs>
+  }
+  export type taxonomy_nodesIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs>
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: boolean | taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs>
+  }
+
+  export type $taxonomy_nodesPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "taxonomy_nodes"
+    objects: {
+      taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes: Prisma.$taxonomy_nodesPayload<ExtArgs> | null
+      other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes: Prisma.$taxonomy_nodesPayload<ExtArgs>[]
+      taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes: Prisma.$taxonomy_nodesPayload<ExtArgs> | null
+      other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes: Prisma.$taxonomy_nodesPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      uid: string
+      primary_parent_uid: string | null
+      secondary_parent_uids: Prisma.JsonValue
+      tree_path: string
+      level: number
+      node_type: string
+      version_added: string
+      lifecycle_stage: string
+      replaced_by_uid: string | null
+      review_date: string
+      slug: string
+      title: string
+      semantic_summary: string
+      synonyms: Prisma.JsonValue
+      negative_keywords: Prisma.JsonValue
+      artifact: string | null
+      kpi: string | null
+      pricing_model: string | null
+      tier: string | null
+      allowed_facets: Prisma.JsonValue
+      prerequisite_uids: Prisma.JsonValue
+      upsell_uids: Prisma.JsonValue
+      includes_uids: Prisma.JsonValue
+      price_from_kopecks: number | null
+      duration_days: number | null
+      is_featured: boolean
+      created_at: Date
+      updated_at: Date
+      sort_order: number
+      deleted_at: Date | null
+      seo_title: string | null
+      seo_description: string | null
+      og_image: string | null
+      no_index: boolean
+    }, ExtArgs["result"]["taxonomy_nodes"]>
+    composites: {}
+  }
+
+  type taxonomy_nodesGetPayload<S extends boolean | null | undefined | taxonomy_nodesDefaultArgs> = $Result.GetResult<Prisma.$taxonomy_nodesPayload, S>
+
+  type taxonomy_nodesCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<taxonomy_nodesFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: Taxonomy_nodesCountAggregateInputType | true
+    }
+
+  export interface taxonomy_nodesDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['taxonomy_nodes'], meta: { name: 'taxonomy_nodes' } }
+    /**
+     * Find zero or one Taxonomy_nodes that matches the filter.
+     * @param {taxonomy_nodesFindUniqueArgs} args - Arguments to find a Taxonomy_nodes
+     * @example
+     * // Get one Taxonomy_nodes
+     * const taxonomy_nodes = await prisma.taxonomy_nodes.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends taxonomy_nodesFindUniqueArgs>(args: SelectSubset<T, taxonomy_nodesFindUniqueArgs<ExtArgs>>): Prisma__taxonomy_nodesClient<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Taxonomy_nodes that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {taxonomy_nodesFindUniqueOrThrowArgs} args - Arguments to find a Taxonomy_nodes
+     * @example
+     * // Get one Taxonomy_nodes
+     * const taxonomy_nodes = await prisma.taxonomy_nodes.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends taxonomy_nodesFindUniqueOrThrowArgs>(args: SelectSubset<T, taxonomy_nodesFindUniqueOrThrowArgs<ExtArgs>>): Prisma__taxonomy_nodesClient<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Taxonomy_nodes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {taxonomy_nodesFindFirstArgs} args - Arguments to find a Taxonomy_nodes
+     * @example
+     * // Get one Taxonomy_nodes
+     * const taxonomy_nodes = await prisma.taxonomy_nodes.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends taxonomy_nodesFindFirstArgs>(args?: SelectSubset<T, taxonomy_nodesFindFirstArgs<ExtArgs>>): Prisma__taxonomy_nodesClient<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Taxonomy_nodes that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {taxonomy_nodesFindFirstOrThrowArgs} args - Arguments to find a Taxonomy_nodes
+     * @example
+     * // Get one Taxonomy_nodes
+     * const taxonomy_nodes = await prisma.taxonomy_nodes.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends taxonomy_nodesFindFirstOrThrowArgs>(args?: SelectSubset<T, taxonomy_nodesFindFirstOrThrowArgs<ExtArgs>>): Prisma__taxonomy_nodesClient<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Taxonomy_nodes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {taxonomy_nodesFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Taxonomy_nodes
+     * const taxonomy_nodes = await prisma.taxonomy_nodes.findMany()
+     * 
+     * // Get first 10 Taxonomy_nodes
+     * const taxonomy_nodes = await prisma.taxonomy_nodes.findMany({ take: 10 })
+     * 
+     * // Only select the `uid`
+     * const taxonomy_nodesWithUidOnly = await prisma.taxonomy_nodes.findMany({ select: { uid: true } })
+     * 
+     */
+    findMany<T extends taxonomy_nodesFindManyArgs>(args?: SelectSubset<T, taxonomy_nodesFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Taxonomy_nodes.
+     * @param {taxonomy_nodesCreateArgs} args - Arguments to create a Taxonomy_nodes.
+     * @example
+     * // Create one Taxonomy_nodes
+     * const Taxonomy_nodes = await prisma.taxonomy_nodes.create({
+     *   data: {
+     *     // ... data to create a Taxonomy_nodes
+     *   }
+     * })
+     * 
+     */
+    create<T extends taxonomy_nodesCreateArgs>(args: SelectSubset<T, taxonomy_nodesCreateArgs<ExtArgs>>): Prisma__taxonomy_nodesClient<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Taxonomy_nodes.
+     * @param {taxonomy_nodesCreateManyArgs} args - Arguments to create many Taxonomy_nodes.
+     * @example
+     * // Create many Taxonomy_nodes
+     * const taxonomy_nodes = await prisma.taxonomy_nodes.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends taxonomy_nodesCreateManyArgs>(args?: SelectSubset<T, taxonomy_nodesCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Taxonomy_nodes and returns the data saved in the database.
+     * @param {taxonomy_nodesCreateManyAndReturnArgs} args - Arguments to create many Taxonomy_nodes.
+     * @example
+     * // Create many Taxonomy_nodes
+     * const taxonomy_nodes = await prisma.taxonomy_nodes.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Taxonomy_nodes and only return the `uid`
+     * const taxonomy_nodesWithUidOnly = await prisma.taxonomy_nodes.createManyAndReturn({
+     *   select: { uid: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends taxonomy_nodesCreateManyAndReturnArgs>(args?: SelectSubset<T, taxonomy_nodesCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Taxonomy_nodes.
+     * @param {taxonomy_nodesDeleteArgs} args - Arguments to delete one Taxonomy_nodes.
+     * @example
+     * // Delete one Taxonomy_nodes
+     * const Taxonomy_nodes = await prisma.taxonomy_nodes.delete({
+     *   where: {
+     *     // ... filter to delete one Taxonomy_nodes
+     *   }
+     * })
+     * 
+     */
+    delete<T extends taxonomy_nodesDeleteArgs>(args: SelectSubset<T, taxonomy_nodesDeleteArgs<ExtArgs>>): Prisma__taxonomy_nodesClient<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Taxonomy_nodes.
+     * @param {taxonomy_nodesUpdateArgs} args - Arguments to update one Taxonomy_nodes.
+     * @example
+     * // Update one Taxonomy_nodes
+     * const taxonomy_nodes = await prisma.taxonomy_nodes.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends taxonomy_nodesUpdateArgs>(args: SelectSubset<T, taxonomy_nodesUpdateArgs<ExtArgs>>): Prisma__taxonomy_nodesClient<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Taxonomy_nodes.
+     * @param {taxonomy_nodesDeleteManyArgs} args - Arguments to filter Taxonomy_nodes to delete.
+     * @example
+     * // Delete a few Taxonomy_nodes
+     * const { count } = await prisma.taxonomy_nodes.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends taxonomy_nodesDeleteManyArgs>(args?: SelectSubset<T, taxonomy_nodesDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Taxonomy_nodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {taxonomy_nodesUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Taxonomy_nodes
+     * const taxonomy_nodes = await prisma.taxonomy_nodes.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends taxonomy_nodesUpdateManyArgs>(args: SelectSubset<T, taxonomy_nodesUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Taxonomy_nodes and returns the data updated in the database.
+     * @param {taxonomy_nodesUpdateManyAndReturnArgs} args - Arguments to update many Taxonomy_nodes.
+     * @example
+     * // Update many Taxonomy_nodes
+     * const taxonomy_nodes = await prisma.taxonomy_nodes.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Taxonomy_nodes and only return the `uid`
+     * const taxonomy_nodesWithUidOnly = await prisma.taxonomy_nodes.updateManyAndReturn({
+     *   select: { uid: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends taxonomy_nodesUpdateManyAndReturnArgs>(args: SelectSubset<T, taxonomy_nodesUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Taxonomy_nodes.
+     * @param {taxonomy_nodesUpsertArgs} args - Arguments to update or create a Taxonomy_nodes.
+     * @example
+     * // Update or create a Taxonomy_nodes
+     * const taxonomy_nodes = await prisma.taxonomy_nodes.upsert({
+     *   create: {
+     *     // ... data to create a Taxonomy_nodes
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Taxonomy_nodes we want to update
+     *   }
+     * })
+     */
+    upsert<T extends taxonomy_nodesUpsertArgs>(args: SelectSubset<T, taxonomy_nodesUpsertArgs<ExtArgs>>): Prisma__taxonomy_nodesClient<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Taxonomy_nodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {taxonomy_nodesCountArgs} args - Arguments to filter Taxonomy_nodes to count.
+     * @example
+     * // Count the number of Taxonomy_nodes
+     * const count = await prisma.taxonomy_nodes.count({
+     *   where: {
+     *     // ... the filter for the Taxonomy_nodes we want to count
+     *   }
+     * })
+    **/
+    count<T extends taxonomy_nodesCountArgs>(
+      args?: Subset<T, taxonomy_nodesCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], Taxonomy_nodesCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Taxonomy_nodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Taxonomy_nodesAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends Taxonomy_nodesAggregateArgs>(args: Subset<T, Taxonomy_nodesAggregateArgs>): Prisma.PrismaPromise<GetTaxonomy_nodesAggregateType<T>>
+
+    /**
+     * Group by Taxonomy_nodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {taxonomy_nodesGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends taxonomy_nodesGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: taxonomy_nodesGroupByArgs['orderBy'] }
+        : { orderBy?: taxonomy_nodesGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, taxonomy_nodesGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTaxonomy_nodesGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the taxonomy_nodes model
+   */
+  readonly fields: taxonomy_nodesFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for taxonomy_nodes.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__taxonomy_nodesClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes<T extends taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs> = {}>(args?: Subset<T, taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs>>): Prisma__taxonomy_nodesClient<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes<T extends taxonomy_nodes$other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs> = {}>(args?: Subset<T, taxonomy_nodes$other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes<T extends taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs> = {}>(args?: Subset<T, taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs>>): Prisma__taxonomy_nodesClient<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes<T extends taxonomy_nodes$other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs> = {}>(args?: Subset<T, taxonomy_nodes$other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$taxonomy_nodesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the taxonomy_nodes model
+   */
+  interface taxonomy_nodesFieldRefs {
+    readonly uid: FieldRef<"taxonomy_nodes", 'String'>
+    readonly primary_parent_uid: FieldRef<"taxonomy_nodes", 'String'>
+    readonly secondary_parent_uids: FieldRef<"taxonomy_nodes", 'Json'>
+    readonly tree_path: FieldRef<"taxonomy_nodes", 'String'>
+    readonly level: FieldRef<"taxonomy_nodes", 'Int'>
+    readonly node_type: FieldRef<"taxonomy_nodes", 'String'>
+    readonly version_added: FieldRef<"taxonomy_nodes", 'String'>
+    readonly lifecycle_stage: FieldRef<"taxonomy_nodes", 'String'>
+    readonly replaced_by_uid: FieldRef<"taxonomy_nodes", 'String'>
+    readonly review_date: FieldRef<"taxonomy_nodes", 'String'>
+    readonly slug: FieldRef<"taxonomy_nodes", 'String'>
+    readonly title: FieldRef<"taxonomy_nodes", 'String'>
+    readonly semantic_summary: FieldRef<"taxonomy_nodes", 'String'>
+    readonly synonyms: FieldRef<"taxonomy_nodes", 'Json'>
+    readonly negative_keywords: FieldRef<"taxonomy_nodes", 'Json'>
+    readonly artifact: FieldRef<"taxonomy_nodes", 'String'>
+    readonly kpi: FieldRef<"taxonomy_nodes", 'String'>
+    readonly pricing_model: FieldRef<"taxonomy_nodes", 'String'>
+    readonly tier: FieldRef<"taxonomy_nodes", 'String'>
+    readonly allowed_facets: FieldRef<"taxonomy_nodes", 'Json'>
+    readonly prerequisite_uids: FieldRef<"taxonomy_nodes", 'Json'>
+    readonly upsell_uids: FieldRef<"taxonomy_nodes", 'Json'>
+    readonly includes_uids: FieldRef<"taxonomy_nodes", 'Json'>
+    readonly price_from_kopecks: FieldRef<"taxonomy_nodes", 'Int'>
+    readonly duration_days: FieldRef<"taxonomy_nodes", 'Int'>
+    readonly is_featured: FieldRef<"taxonomy_nodes", 'Boolean'>
+    readonly created_at: FieldRef<"taxonomy_nodes", 'DateTime'>
+    readonly updated_at: FieldRef<"taxonomy_nodes", 'DateTime'>
+    readonly sort_order: FieldRef<"taxonomy_nodes", 'Int'>
+    readonly deleted_at: FieldRef<"taxonomy_nodes", 'DateTime'>
+    readonly seo_title: FieldRef<"taxonomy_nodes", 'String'>
+    readonly seo_description: FieldRef<"taxonomy_nodes", 'String'>
+    readonly og_image: FieldRef<"taxonomy_nodes", 'String'>
+    readonly no_index: FieldRef<"taxonomy_nodes", 'Boolean'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * taxonomy_nodes findUnique
+   */
+  export type taxonomy_nodesFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+    /**
+     * Filter, which taxonomy_nodes to fetch.
+     */
+    where: taxonomy_nodesWhereUniqueInput
+  }
+
+  /**
+   * taxonomy_nodes findUniqueOrThrow
+   */
+  export type taxonomy_nodesFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+    /**
+     * Filter, which taxonomy_nodes to fetch.
+     */
+    where: taxonomy_nodesWhereUniqueInput
+  }
+
+  /**
+   * taxonomy_nodes findFirst
+   */
+  export type taxonomy_nodesFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+    /**
+     * Filter, which taxonomy_nodes to fetch.
+     */
+    where?: taxonomy_nodesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of taxonomy_nodes to fetch.
+     */
+    orderBy?: taxonomy_nodesOrderByWithRelationInput | taxonomy_nodesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for taxonomy_nodes.
+     */
+    cursor?: taxonomy_nodesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` taxonomy_nodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` taxonomy_nodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of taxonomy_nodes.
+     */
+    distinct?: Taxonomy_nodesScalarFieldEnum | Taxonomy_nodesScalarFieldEnum[]
+  }
+
+  /**
+   * taxonomy_nodes findFirstOrThrow
+   */
+  export type taxonomy_nodesFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+    /**
+     * Filter, which taxonomy_nodes to fetch.
+     */
+    where?: taxonomy_nodesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of taxonomy_nodes to fetch.
+     */
+    orderBy?: taxonomy_nodesOrderByWithRelationInput | taxonomy_nodesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for taxonomy_nodes.
+     */
+    cursor?: taxonomy_nodesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` taxonomy_nodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` taxonomy_nodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of taxonomy_nodes.
+     */
+    distinct?: Taxonomy_nodesScalarFieldEnum | Taxonomy_nodesScalarFieldEnum[]
+  }
+
+  /**
+   * taxonomy_nodes findMany
+   */
+  export type taxonomy_nodesFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+    /**
+     * Filter, which taxonomy_nodes to fetch.
+     */
+    where?: taxonomy_nodesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of taxonomy_nodes to fetch.
+     */
+    orderBy?: taxonomy_nodesOrderByWithRelationInput | taxonomy_nodesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing taxonomy_nodes.
+     */
+    cursor?: taxonomy_nodesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` taxonomy_nodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` taxonomy_nodes.
+     */
+    skip?: number
+    distinct?: Taxonomy_nodesScalarFieldEnum | Taxonomy_nodesScalarFieldEnum[]
+  }
+
+  /**
+   * taxonomy_nodes create
+   */
+  export type taxonomy_nodesCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+    /**
+     * The data needed to create a taxonomy_nodes.
+     */
+    data: XOR<taxonomy_nodesCreateInput, taxonomy_nodesUncheckedCreateInput>
+  }
+
+  /**
+   * taxonomy_nodes createMany
+   */
+  export type taxonomy_nodesCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many taxonomy_nodes.
+     */
+    data: taxonomy_nodesCreateManyInput | taxonomy_nodesCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * taxonomy_nodes createManyAndReturn
+   */
+  export type taxonomy_nodesCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * The data used to create many taxonomy_nodes.
+     */
+    data: taxonomy_nodesCreateManyInput | taxonomy_nodesCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * taxonomy_nodes update
+   */
+  export type taxonomy_nodesUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+    /**
+     * The data needed to update a taxonomy_nodes.
+     */
+    data: XOR<taxonomy_nodesUpdateInput, taxonomy_nodesUncheckedUpdateInput>
+    /**
+     * Choose, which taxonomy_nodes to update.
+     */
+    where: taxonomy_nodesWhereUniqueInput
+  }
+
+  /**
+   * taxonomy_nodes updateMany
+   */
+  export type taxonomy_nodesUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update taxonomy_nodes.
+     */
+    data: XOR<taxonomy_nodesUpdateManyMutationInput, taxonomy_nodesUncheckedUpdateManyInput>
+    /**
+     * Filter which taxonomy_nodes to update
+     */
+    where?: taxonomy_nodesWhereInput
+    /**
+     * Limit how many taxonomy_nodes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * taxonomy_nodes updateManyAndReturn
+   */
+  export type taxonomy_nodesUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * The data used to update taxonomy_nodes.
+     */
+    data: XOR<taxonomy_nodesUpdateManyMutationInput, taxonomy_nodesUncheckedUpdateManyInput>
+    /**
+     * Filter which taxonomy_nodes to update
+     */
+    where?: taxonomy_nodesWhereInput
+    /**
+     * Limit how many taxonomy_nodes to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * taxonomy_nodes upsert
+   */
+  export type taxonomy_nodesUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+    /**
+     * The filter to search for the taxonomy_nodes to update in case it exists.
+     */
+    where: taxonomy_nodesWhereUniqueInput
+    /**
+     * In case the taxonomy_nodes found by the `where` argument doesn't exist, create a new taxonomy_nodes with this data.
+     */
+    create: XOR<taxonomy_nodesCreateInput, taxonomy_nodesUncheckedCreateInput>
+    /**
+     * In case the taxonomy_nodes was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<taxonomy_nodesUpdateInput, taxonomy_nodesUncheckedUpdateInput>
+  }
+
+  /**
+   * taxonomy_nodes delete
+   */
+  export type taxonomy_nodesDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+    /**
+     * Filter which taxonomy_nodes to delete.
+     */
+    where: taxonomy_nodesWhereUniqueInput
+  }
+
+  /**
+   * taxonomy_nodes deleteMany
+   */
+  export type taxonomy_nodesDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which taxonomy_nodes to delete
+     */
+    where?: taxonomy_nodesWhereInput
+    /**
+     * Limit how many taxonomy_nodes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * taxonomy_nodes.taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes
+   */
+  export type taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+    where?: taxonomy_nodesWhereInput
+  }
+
+  /**
+   * taxonomy_nodes.other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes
+   */
+  export type taxonomy_nodes$other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+    where?: taxonomy_nodesWhereInput
+    orderBy?: taxonomy_nodesOrderByWithRelationInput | taxonomy_nodesOrderByWithRelationInput[]
+    cursor?: taxonomy_nodesWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: Taxonomy_nodesScalarFieldEnum | Taxonomy_nodesScalarFieldEnum[]
+  }
+
+  /**
+   * taxonomy_nodes.taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes
+   */
+  export type taxonomy_nodes$taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+    where?: taxonomy_nodesWhereInput
+  }
+
+  /**
+   * taxonomy_nodes.other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes
+   */
+  export type taxonomy_nodes$other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+    where?: taxonomy_nodesWhereInput
+    orderBy?: taxonomy_nodesOrderByWithRelationInput | taxonomy_nodesOrderByWithRelationInput[]
+    cursor?: taxonomy_nodesWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: Taxonomy_nodesScalarFieldEnum | Taxonomy_nodesScalarFieldEnum[]
+  }
+
+  /**
+   * taxonomy_nodes without action
+   */
+  export type taxonomy_nodesDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the taxonomy_nodes
+     */
+    select?: taxonomy_nodesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the taxonomy_nodes
+     */
+    omit?: taxonomy_nodesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: taxonomy_nodesInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ConsentLog
+   */
+
+  export type AggregateConsentLog = {
+    _count: ConsentLogCountAggregateOutputType | null
+    _min: ConsentLogMinAggregateOutputType | null
+    _max: ConsentLogMaxAggregateOutputType | null
+  }
+
+  export type ConsentLogMinAggregateOutputType = {
+    id: string | null
+    subject: string | null
+    purpose: string | null
+    documentVersion: string | null
+    createdAt: Date | null
+  }
+
+  export type ConsentLogMaxAggregateOutputType = {
+    id: string | null
+    subject: string | null
+    purpose: string | null
+    documentVersion: string | null
+    createdAt: Date | null
+  }
+
+  export type ConsentLogCountAggregateOutputType = {
+    id: number
+    subject: number
+    purpose: number
+    documentVersion: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ConsentLogMinAggregateInputType = {
+    id?: true
+    subject?: true
+    purpose?: true
+    documentVersion?: true
+    createdAt?: true
+  }
+
+  export type ConsentLogMaxAggregateInputType = {
+    id?: true
+    subject?: true
+    purpose?: true
+    documentVersion?: true
+    createdAt?: true
+  }
+
+  export type ConsentLogCountAggregateInputType = {
+    id?: true
+    subject?: true
+    purpose?: true
+    documentVersion?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ConsentLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConsentLog to aggregate.
+     */
+    where?: ConsentLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConsentLogs to fetch.
+     */
+    orderBy?: ConsentLogOrderByWithRelationInput | ConsentLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ConsentLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConsentLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConsentLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ConsentLogs
+    **/
+    _count?: true | ConsentLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ConsentLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ConsentLogMaxAggregateInputType
+  }
+
+  export type GetConsentLogAggregateType<T extends ConsentLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateConsentLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateConsentLog[P]>
+      : GetScalarType<T[P], AggregateConsentLog[P]>
+  }
+
+
+
+
+  export type ConsentLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConsentLogWhereInput
+    orderBy?: ConsentLogOrderByWithAggregationInput | ConsentLogOrderByWithAggregationInput[]
+    by: ConsentLogScalarFieldEnum[] | ConsentLogScalarFieldEnum
+    having?: ConsentLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ConsentLogCountAggregateInputType | true
+    _min?: ConsentLogMinAggregateInputType
+    _max?: ConsentLogMaxAggregateInputType
+  }
+
+  export type ConsentLogGroupByOutputType = {
+    id: string
+    subject: string
+    purpose: string
+    documentVersion: string
+    createdAt: Date
+    _count: ConsentLogCountAggregateOutputType | null
+    _min: ConsentLogMinAggregateOutputType | null
+    _max: ConsentLogMaxAggregateOutputType | null
+  }
+
+  type GetConsentLogGroupByPayload<T extends ConsentLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ConsentLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ConsentLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ConsentLogGroupByOutputType[P]>
+            : GetScalarType<T[P], ConsentLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ConsentLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    subject?: boolean
+    purpose?: boolean
+    documentVersion?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["consentLog"]>
+
+  export type ConsentLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    subject?: boolean
+    purpose?: boolean
+    documentVersion?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["consentLog"]>
+
+  export type ConsentLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    subject?: boolean
+    purpose?: boolean
+    documentVersion?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["consentLog"]>
+
+  export type ConsentLogSelectScalar = {
+    id?: boolean
+    subject?: boolean
+    purpose?: boolean
+    documentVersion?: boolean
+    createdAt?: boolean
+  }
+
+  export type ConsentLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "subject" | "purpose" | "documentVersion" | "createdAt", ExtArgs["result"]["consentLog"]>
+
+  export type $ConsentLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ConsentLog"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      subject: string
+      purpose: string
+      documentVersion: string
+      createdAt: Date
+    }, ExtArgs["result"]["consentLog"]>
+    composites: {}
+  }
+
+  type ConsentLogGetPayload<S extends boolean | null | undefined | ConsentLogDefaultArgs> = $Result.GetResult<Prisma.$ConsentLogPayload, S>
+
+  type ConsentLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ConsentLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ConsentLogCountAggregateInputType | true
+    }
+
+  export interface ConsentLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ConsentLog'], meta: { name: 'ConsentLog' } }
+    /**
+     * Find zero or one ConsentLog that matches the filter.
+     * @param {ConsentLogFindUniqueArgs} args - Arguments to find a ConsentLog
+     * @example
+     * // Get one ConsentLog
+     * const consentLog = await prisma.consentLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ConsentLogFindUniqueArgs>(args: SelectSubset<T, ConsentLogFindUniqueArgs<ExtArgs>>): Prisma__ConsentLogClient<$Result.GetResult<Prisma.$ConsentLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ConsentLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ConsentLogFindUniqueOrThrowArgs} args - Arguments to find a ConsentLog
+     * @example
+     * // Get one ConsentLog
+     * const consentLog = await prisma.consentLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ConsentLogFindUniqueOrThrowArgs>(args: SelectSubset<T, ConsentLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConsentLogClient<$Result.GetResult<Prisma.$ConsentLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConsentLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentLogFindFirstArgs} args - Arguments to find a ConsentLog
+     * @example
+     * // Get one ConsentLog
+     * const consentLog = await prisma.consentLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ConsentLogFindFirstArgs>(args?: SelectSubset<T, ConsentLogFindFirstArgs<ExtArgs>>): Prisma__ConsentLogClient<$Result.GetResult<Prisma.$ConsentLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConsentLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentLogFindFirstOrThrowArgs} args - Arguments to find a ConsentLog
+     * @example
+     * // Get one ConsentLog
+     * const consentLog = await prisma.consentLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ConsentLogFindFirstOrThrowArgs>(args?: SelectSubset<T, ConsentLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConsentLogClient<$Result.GetResult<Prisma.$ConsentLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ConsentLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ConsentLogs
+     * const consentLogs = await prisma.consentLog.findMany()
+     * 
+     * // Get first 10 ConsentLogs
+     * const consentLogs = await prisma.consentLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const consentLogWithIdOnly = await prisma.consentLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ConsentLogFindManyArgs>(args?: SelectSubset<T, ConsentLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ConsentLog.
+     * @param {ConsentLogCreateArgs} args - Arguments to create a ConsentLog.
+     * @example
+     * // Create one ConsentLog
+     * const ConsentLog = await prisma.consentLog.create({
+     *   data: {
+     *     // ... data to create a ConsentLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends ConsentLogCreateArgs>(args: SelectSubset<T, ConsentLogCreateArgs<ExtArgs>>): Prisma__ConsentLogClient<$Result.GetResult<Prisma.$ConsentLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ConsentLogs.
+     * @param {ConsentLogCreateManyArgs} args - Arguments to create many ConsentLogs.
+     * @example
+     * // Create many ConsentLogs
+     * const consentLog = await prisma.consentLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ConsentLogCreateManyArgs>(args?: SelectSubset<T, ConsentLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ConsentLogs and returns the data saved in the database.
+     * @param {ConsentLogCreateManyAndReturnArgs} args - Arguments to create many ConsentLogs.
+     * @example
+     * // Create many ConsentLogs
+     * const consentLog = await prisma.consentLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ConsentLogs and only return the `id`
+     * const consentLogWithIdOnly = await prisma.consentLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ConsentLogCreateManyAndReturnArgs>(args?: SelectSubset<T, ConsentLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ConsentLog.
+     * @param {ConsentLogDeleteArgs} args - Arguments to delete one ConsentLog.
+     * @example
+     * // Delete one ConsentLog
+     * const ConsentLog = await prisma.consentLog.delete({
+     *   where: {
+     *     // ... filter to delete one ConsentLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ConsentLogDeleteArgs>(args: SelectSubset<T, ConsentLogDeleteArgs<ExtArgs>>): Prisma__ConsentLogClient<$Result.GetResult<Prisma.$ConsentLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ConsentLog.
+     * @param {ConsentLogUpdateArgs} args - Arguments to update one ConsentLog.
+     * @example
+     * // Update one ConsentLog
+     * const consentLog = await prisma.consentLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ConsentLogUpdateArgs>(args: SelectSubset<T, ConsentLogUpdateArgs<ExtArgs>>): Prisma__ConsentLogClient<$Result.GetResult<Prisma.$ConsentLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ConsentLogs.
+     * @param {ConsentLogDeleteManyArgs} args - Arguments to filter ConsentLogs to delete.
+     * @example
+     * // Delete a few ConsentLogs
+     * const { count } = await prisma.consentLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ConsentLogDeleteManyArgs>(args?: SelectSubset<T, ConsentLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ConsentLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ConsentLogs
+     * const consentLog = await prisma.consentLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ConsentLogUpdateManyArgs>(args: SelectSubset<T, ConsentLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ConsentLogs and returns the data updated in the database.
+     * @param {ConsentLogUpdateManyAndReturnArgs} args - Arguments to update many ConsentLogs.
+     * @example
+     * // Update many ConsentLogs
+     * const consentLog = await prisma.consentLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ConsentLogs and only return the `id`
+     * const consentLogWithIdOnly = await prisma.consentLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ConsentLogUpdateManyAndReturnArgs>(args: SelectSubset<T, ConsentLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ConsentLog.
+     * @param {ConsentLogUpsertArgs} args - Arguments to update or create a ConsentLog.
+     * @example
+     * // Update or create a ConsentLog
+     * const consentLog = await prisma.consentLog.upsert({
+     *   create: {
+     *     // ... data to create a ConsentLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ConsentLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ConsentLogUpsertArgs>(args: SelectSubset<T, ConsentLogUpsertArgs<ExtArgs>>): Prisma__ConsentLogClient<$Result.GetResult<Prisma.$ConsentLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ConsentLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentLogCountArgs} args - Arguments to filter ConsentLogs to count.
+     * @example
+     * // Count the number of ConsentLogs
+     * const count = await prisma.consentLog.count({
+     *   where: {
+     *     // ... the filter for the ConsentLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends ConsentLogCountArgs>(
+      args?: Subset<T, ConsentLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ConsentLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ConsentLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ConsentLogAggregateArgs>(args: Subset<T, ConsentLogAggregateArgs>): Prisma.PrismaPromise<GetConsentLogAggregateType<T>>
+
+    /**
+     * Group by ConsentLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ConsentLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ConsentLogGroupByArgs['orderBy'] }
+        : { orderBy?: ConsentLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ConsentLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConsentLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ConsentLog model
+   */
+  readonly fields: ConsentLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ConsentLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ConsentLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ConsentLog model
+   */
+  interface ConsentLogFieldRefs {
+    readonly id: FieldRef<"ConsentLog", 'String'>
+    readonly subject: FieldRef<"ConsentLog", 'String'>
+    readonly purpose: FieldRef<"ConsentLog", 'String'>
+    readonly documentVersion: FieldRef<"ConsentLog", 'String'>
+    readonly createdAt: FieldRef<"ConsentLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ConsentLog findUnique
+   */
+  export type ConsentLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentLog
+     */
+    select?: ConsentLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentLog
+     */
+    omit?: ConsentLogOmit<ExtArgs> | null
+    /**
+     * Filter, which ConsentLog to fetch.
+     */
+    where: ConsentLogWhereUniqueInput
+  }
+
+  /**
+   * ConsentLog findUniqueOrThrow
+   */
+  export type ConsentLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentLog
+     */
+    select?: ConsentLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentLog
+     */
+    omit?: ConsentLogOmit<ExtArgs> | null
+    /**
+     * Filter, which ConsentLog to fetch.
+     */
+    where: ConsentLogWhereUniqueInput
+  }
+
+  /**
+   * ConsentLog findFirst
+   */
+  export type ConsentLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentLog
+     */
+    select?: ConsentLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentLog
+     */
+    omit?: ConsentLogOmit<ExtArgs> | null
+    /**
+     * Filter, which ConsentLog to fetch.
+     */
+    where?: ConsentLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConsentLogs to fetch.
+     */
+    orderBy?: ConsentLogOrderByWithRelationInput | ConsentLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConsentLogs.
+     */
+    cursor?: ConsentLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConsentLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConsentLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConsentLogs.
+     */
+    distinct?: ConsentLogScalarFieldEnum | ConsentLogScalarFieldEnum[]
+  }
+
+  /**
+   * ConsentLog findFirstOrThrow
+   */
+  export type ConsentLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentLog
+     */
+    select?: ConsentLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentLog
+     */
+    omit?: ConsentLogOmit<ExtArgs> | null
+    /**
+     * Filter, which ConsentLog to fetch.
+     */
+    where?: ConsentLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConsentLogs to fetch.
+     */
+    orderBy?: ConsentLogOrderByWithRelationInput | ConsentLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConsentLogs.
+     */
+    cursor?: ConsentLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConsentLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConsentLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConsentLogs.
+     */
+    distinct?: ConsentLogScalarFieldEnum | ConsentLogScalarFieldEnum[]
+  }
+
+  /**
+   * ConsentLog findMany
+   */
+  export type ConsentLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentLog
+     */
+    select?: ConsentLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentLog
+     */
+    omit?: ConsentLogOmit<ExtArgs> | null
+    /**
+     * Filter, which ConsentLogs to fetch.
+     */
+    where?: ConsentLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConsentLogs to fetch.
+     */
+    orderBy?: ConsentLogOrderByWithRelationInput | ConsentLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ConsentLogs.
+     */
+    cursor?: ConsentLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConsentLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConsentLogs.
+     */
+    skip?: number
+    distinct?: ConsentLogScalarFieldEnum | ConsentLogScalarFieldEnum[]
+  }
+
+  /**
+   * ConsentLog create
+   */
+  export type ConsentLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentLog
+     */
+    select?: ConsentLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentLog
+     */
+    omit?: ConsentLogOmit<ExtArgs> | null
+    /**
+     * The data needed to create a ConsentLog.
+     */
+    data: XOR<ConsentLogCreateInput, ConsentLogUncheckedCreateInput>
+  }
+
+  /**
+   * ConsentLog createMany
+   */
+  export type ConsentLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ConsentLogs.
+     */
+    data: ConsentLogCreateManyInput | ConsentLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ConsentLog createManyAndReturn
+   */
+  export type ConsentLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentLog
+     */
+    select?: ConsentLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentLog
+     */
+    omit?: ConsentLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many ConsentLogs.
+     */
+    data: ConsentLogCreateManyInput | ConsentLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ConsentLog update
+   */
+  export type ConsentLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentLog
+     */
+    select?: ConsentLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentLog
+     */
+    omit?: ConsentLogOmit<ExtArgs> | null
+    /**
+     * The data needed to update a ConsentLog.
+     */
+    data: XOR<ConsentLogUpdateInput, ConsentLogUncheckedUpdateInput>
+    /**
+     * Choose, which ConsentLog to update.
+     */
+    where: ConsentLogWhereUniqueInput
+  }
+
+  /**
+   * ConsentLog updateMany
+   */
+  export type ConsentLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ConsentLogs.
+     */
+    data: XOR<ConsentLogUpdateManyMutationInput, ConsentLogUncheckedUpdateManyInput>
+    /**
+     * Filter which ConsentLogs to update
+     */
+    where?: ConsentLogWhereInput
+    /**
+     * Limit how many ConsentLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConsentLog updateManyAndReturn
+   */
+  export type ConsentLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentLog
+     */
+    select?: ConsentLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentLog
+     */
+    omit?: ConsentLogOmit<ExtArgs> | null
+    /**
+     * The data used to update ConsentLogs.
+     */
+    data: XOR<ConsentLogUpdateManyMutationInput, ConsentLogUncheckedUpdateManyInput>
+    /**
+     * Filter which ConsentLogs to update
+     */
+    where?: ConsentLogWhereInput
+    /**
+     * Limit how many ConsentLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConsentLog upsert
+   */
+  export type ConsentLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentLog
+     */
+    select?: ConsentLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentLog
+     */
+    omit?: ConsentLogOmit<ExtArgs> | null
+    /**
+     * The filter to search for the ConsentLog to update in case it exists.
+     */
+    where: ConsentLogWhereUniqueInput
+    /**
+     * In case the ConsentLog found by the `where` argument doesn't exist, create a new ConsentLog with this data.
+     */
+    create: XOR<ConsentLogCreateInput, ConsentLogUncheckedCreateInput>
+    /**
+     * In case the ConsentLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ConsentLogUpdateInput, ConsentLogUncheckedUpdateInput>
+  }
+
+  /**
+   * ConsentLog delete
+   */
+  export type ConsentLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentLog
+     */
+    select?: ConsentLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentLog
+     */
+    omit?: ConsentLogOmit<ExtArgs> | null
+    /**
+     * Filter which ConsentLog to delete.
+     */
+    where: ConsentLogWhereUniqueInput
+  }
+
+  /**
+   * ConsentLog deleteMany
+   */
+  export type ConsentLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConsentLogs to delete
+     */
+    where?: ConsentLogWhereInput
+    /**
+     * Limit how many ConsentLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConsentLog without action
+   */
+  export type ConsentLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentLog
+     */
+    select?: ConsentLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentLog
+     */
+    omit?: ConsentLogOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LeadOutbox
+   */
+
+  export type AggregateLeadOutbox = {
+    _count: LeadOutboxCountAggregateOutputType | null
+    _avg: LeadOutboxAvgAggregateOutputType | null
+    _sum: LeadOutboxSumAggregateOutputType | null
+    _min: LeadOutboxMinAggregateOutputType | null
+    _max: LeadOutboxMaxAggregateOutputType | null
+  }
+
+  export type LeadOutboxAvgAggregateOutputType = {
+    attempts: number | null
+  }
+
+  export type LeadOutboxSumAggregateOutputType = {
+    attempts: number | null
+  }
+
+  export type LeadOutboxMinAggregateOutputType = {
+    id: string | null
+    leadId: string | null
+    status: string | null
+    attempts: number | null
+    availableAt: Date | null
+    processedAt: Date | null
+    lastError: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeadOutboxMaxAggregateOutputType = {
+    id: string | null
+    leadId: string | null
+    status: string | null
+    attempts: number | null
+    availableAt: Date | null
+    processedAt: Date | null
+    lastError: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeadOutboxCountAggregateOutputType = {
+    id: number
+    leadId: number
+    status: number
+    attempts: number
+    availableAt: number
+    processedAt: number
+    lastError: number
+    payloadJson: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type LeadOutboxAvgAggregateInputType = {
+    attempts?: true
+  }
+
+  export type LeadOutboxSumAggregateInputType = {
+    attempts?: true
+  }
+
+  export type LeadOutboxMinAggregateInputType = {
+    id?: true
+    leadId?: true
+    status?: true
+    attempts?: true
+    availableAt?: true
+    processedAt?: true
+    lastError?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeadOutboxMaxAggregateInputType = {
+    id?: true
+    leadId?: true
+    status?: true
+    attempts?: true
+    availableAt?: true
+    processedAt?: true
+    lastError?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeadOutboxCountAggregateInputType = {
+    id?: true
+    leadId?: true
+    status?: true
+    attempts?: true
+    availableAt?: true
+    processedAt?: true
+    lastError?: true
+    payloadJson?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type LeadOutboxAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadOutbox to aggregate.
+     */
+    where?: LeadOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadOutboxes to fetch.
+     */
+    orderBy?: LeadOutboxOrderByWithRelationInput | LeadOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LeadOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadOutboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LeadOutboxes
+    **/
+    _count?: true | LeadOutboxCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LeadOutboxAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LeadOutboxSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeadOutboxMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeadOutboxMaxAggregateInputType
+  }
+
+  export type GetLeadOutboxAggregateType<T extends LeadOutboxAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeadOutbox]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeadOutbox[P]>
+      : GetScalarType<T[P], AggregateLeadOutbox[P]>
+  }
+
+
+
+
+  export type LeadOutboxGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeadOutboxWhereInput
+    orderBy?: LeadOutboxOrderByWithAggregationInput | LeadOutboxOrderByWithAggregationInput[]
+    by: LeadOutboxScalarFieldEnum[] | LeadOutboxScalarFieldEnum
+    having?: LeadOutboxScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeadOutboxCountAggregateInputType | true
+    _avg?: LeadOutboxAvgAggregateInputType
+    _sum?: LeadOutboxSumAggregateInputType
+    _min?: LeadOutboxMinAggregateInputType
+    _max?: LeadOutboxMaxAggregateInputType
+  }
+
+  export type LeadOutboxGroupByOutputType = {
+    id: string
+    leadId: string
+    status: string
+    attempts: number
+    availableAt: Date
+    processedAt: Date | null
+    lastError: string | null
+    payloadJson: JsonValue
+    createdAt: Date
+    updatedAt: Date
+    _count: LeadOutboxCountAggregateOutputType | null
+    _avg: LeadOutboxAvgAggregateOutputType | null
+    _sum: LeadOutboxSumAggregateOutputType | null
+    _min: LeadOutboxMinAggregateOutputType | null
+    _max: LeadOutboxMaxAggregateOutputType | null
+  }
+
+  type GetLeadOutboxGroupByPayload<T extends LeadOutboxGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeadOutboxGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeadOutboxGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeadOutboxGroupByOutputType[P]>
+            : GetScalarType<T[P], LeadOutboxGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeadOutboxSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    leadId?: boolean
+    status?: boolean
+    attempts?: boolean
+    availableAt?: boolean
+    processedAt?: boolean
+    lastError?: boolean
+    payloadJson?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["leadOutbox"]>
+
+  export type LeadOutboxSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    leadId?: boolean
+    status?: boolean
+    attempts?: boolean
+    availableAt?: boolean
+    processedAt?: boolean
+    lastError?: boolean
+    payloadJson?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["leadOutbox"]>
+
+  export type LeadOutboxSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    leadId?: boolean
+    status?: boolean
+    attempts?: boolean
+    availableAt?: boolean
+    processedAt?: boolean
+    lastError?: boolean
+    payloadJson?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["leadOutbox"]>
+
+  export type LeadOutboxSelectScalar = {
+    id?: boolean
+    leadId?: boolean
+    status?: boolean
+    attempts?: boolean
+    availableAt?: boolean
+    processedAt?: boolean
+    lastError?: boolean
+    payloadJson?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type LeadOutboxOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "leadId" | "status" | "attempts" | "availableAt" | "processedAt" | "lastError" | "payloadJson" | "createdAt" | "updatedAt", ExtArgs["result"]["leadOutbox"]>
+
+  export type $LeadOutboxPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeadOutbox"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      leadId: string
+      status: string
+      attempts: number
+      availableAt: Date
+      processedAt: Date | null
+      lastError: string | null
+      payloadJson: Prisma.JsonValue
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["leadOutbox"]>
+    composites: {}
+  }
+
+  type LeadOutboxGetPayload<S extends boolean | null | undefined | LeadOutboxDefaultArgs> = $Result.GetResult<Prisma.$LeadOutboxPayload, S>
+
+  type LeadOutboxCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeadOutboxFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeadOutboxCountAggregateInputType | true
+    }
+
+  export interface LeadOutboxDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeadOutbox'], meta: { name: 'LeadOutbox' } }
+    /**
+     * Find zero or one LeadOutbox that matches the filter.
+     * @param {LeadOutboxFindUniqueArgs} args - Arguments to find a LeadOutbox
+     * @example
+     * // Get one LeadOutbox
+     * const leadOutbox = await prisma.leadOutbox.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeadOutboxFindUniqueArgs>(args: SelectSubset<T, LeadOutboxFindUniqueArgs<ExtArgs>>): Prisma__LeadOutboxClient<$Result.GetResult<Prisma.$LeadOutboxPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeadOutbox that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeadOutboxFindUniqueOrThrowArgs} args - Arguments to find a LeadOutbox
+     * @example
+     * // Get one LeadOutbox
+     * const leadOutbox = await prisma.leadOutbox.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeadOutboxFindUniqueOrThrowArgs>(args: SelectSubset<T, LeadOutboxFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeadOutboxClient<$Result.GetResult<Prisma.$LeadOutboxPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadOutbox that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadOutboxFindFirstArgs} args - Arguments to find a LeadOutbox
+     * @example
+     * // Get one LeadOutbox
+     * const leadOutbox = await prisma.leadOutbox.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeadOutboxFindFirstArgs>(args?: SelectSubset<T, LeadOutboxFindFirstArgs<ExtArgs>>): Prisma__LeadOutboxClient<$Result.GetResult<Prisma.$LeadOutboxPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadOutbox that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadOutboxFindFirstOrThrowArgs} args - Arguments to find a LeadOutbox
+     * @example
+     * // Get one LeadOutbox
+     * const leadOutbox = await prisma.leadOutbox.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeadOutboxFindFirstOrThrowArgs>(args?: SelectSubset<T, LeadOutboxFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeadOutboxClient<$Result.GetResult<Prisma.$LeadOutboxPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeadOutboxes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadOutboxFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeadOutboxes
+     * const leadOutboxes = await prisma.leadOutbox.findMany()
+     * 
+     * // Get first 10 LeadOutboxes
+     * const leadOutboxes = await prisma.leadOutbox.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const leadOutboxWithIdOnly = await prisma.leadOutbox.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LeadOutboxFindManyArgs>(args?: SelectSubset<T, LeadOutboxFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadOutboxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeadOutbox.
+     * @param {LeadOutboxCreateArgs} args - Arguments to create a LeadOutbox.
+     * @example
+     * // Create one LeadOutbox
+     * const LeadOutbox = await prisma.leadOutbox.create({
+     *   data: {
+     *     // ... data to create a LeadOutbox
+     *   }
+     * })
+     * 
+     */
+    create<T extends LeadOutboxCreateArgs>(args: SelectSubset<T, LeadOutboxCreateArgs<ExtArgs>>): Prisma__LeadOutboxClient<$Result.GetResult<Prisma.$LeadOutboxPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeadOutboxes.
+     * @param {LeadOutboxCreateManyArgs} args - Arguments to create many LeadOutboxes.
+     * @example
+     * // Create many LeadOutboxes
+     * const leadOutbox = await prisma.leadOutbox.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LeadOutboxCreateManyArgs>(args?: SelectSubset<T, LeadOutboxCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LeadOutboxes and returns the data saved in the database.
+     * @param {LeadOutboxCreateManyAndReturnArgs} args - Arguments to create many LeadOutboxes.
+     * @example
+     * // Create many LeadOutboxes
+     * const leadOutbox = await prisma.leadOutbox.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LeadOutboxes and only return the `id`
+     * const leadOutboxWithIdOnly = await prisma.leadOutbox.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LeadOutboxCreateManyAndReturnArgs>(args?: SelectSubset<T, LeadOutboxCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadOutboxPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LeadOutbox.
+     * @param {LeadOutboxDeleteArgs} args - Arguments to delete one LeadOutbox.
+     * @example
+     * // Delete one LeadOutbox
+     * const LeadOutbox = await prisma.leadOutbox.delete({
+     *   where: {
+     *     // ... filter to delete one LeadOutbox
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LeadOutboxDeleteArgs>(args: SelectSubset<T, LeadOutboxDeleteArgs<ExtArgs>>): Prisma__LeadOutboxClient<$Result.GetResult<Prisma.$LeadOutboxPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeadOutbox.
+     * @param {LeadOutboxUpdateArgs} args - Arguments to update one LeadOutbox.
+     * @example
+     * // Update one LeadOutbox
+     * const leadOutbox = await prisma.leadOutbox.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LeadOutboxUpdateArgs>(args: SelectSubset<T, LeadOutboxUpdateArgs<ExtArgs>>): Prisma__LeadOutboxClient<$Result.GetResult<Prisma.$LeadOutboxPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeadOutboxes.
+     * @param {LeadOutboxDeleteManyArgs} args - Arguments to filter LeadOutboxes to delete.
+     * @example
+     * // Delete a few LeadOutboxes
+     * const { count } = await prisma.leadOutbox.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LeadOutboxDeleteManyArgs>(args?: SelectSubset<T, LeadOutboxDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadOutboxes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadOutboxUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeadOutboxes
+     * const leadOutbox = await prisma.leadOutbox.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LeadOutboxUpdateManyArgs>(args: SelectSubset<T, LeadOutboxUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadOutboxes and returns the data updated in the database.
+     * @param {LeadOutboxUpdateManyAndReturnArgs} args - Arguments to update many LeadOutboxes.
+     * @example
+     * // Update many LeadOutboxes
+     * const leadOutbox = await prisma.leadOutbox.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LeadOutboxes and only return the `id`
+     * const leadOutboxWithIdOnly = await prisma.leadOutbox.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LeadOutboxUpdateManyAndReturnArgs>(args: SelectSubset<T, LeadOutboxUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadOutboxPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LeadOutbox.
+     * @param {LeadOutboxUpsertArgs} args - Arguments to update or create a LeadOutbox.
+     * @example
+     * // Update or create a LeadOutbox
+     * const leadOutbox = await prisma.leadOutbox.upsert({
+     *   create: {
+     *     // ... data to create a LeadOutbox
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeadOutbox we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeadOutboxUpsertArgs>(args: SelectSubset<T, LeadOutboxUpsertArgs<ExtArgs>>): Prisma__LeadOutboxClient<$Result.GetResult<Prisma.$LeadOutboxPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeadOutboxes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadOutboxCountArgs} args - Arguments to filter LeadOutboxes to count.
+     * @example
+     * // Count the number of LeadOutboxes
+     * const count = await prisma.leadOutbox.count({
+     *   where: {
+     *     // ... the filter for the LeadOutboxes we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeadOutboxCountArgs>(
+      args?: Subset<T, LeadOutboxCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeadOutboxCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeadOutbox.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadOutboxAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeadOutboxAggregateArgs>(args: Subset<T, LeadOutboxAggregateArgs>): Prisma.PrismaPromise<GetLeadOutboxAggregateType<T>>
+
+    /**
+     * Group by LeadOutbox.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadOutboxGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LeadOutboxGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeadOutboxGroupByArgs['orderBy'] }
+        : { orderBy?: LeadOutboxGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeadOutboxGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeadOutboxGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeadOutbox model
+   */
+  readonly fields: LeadOutboxFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeadOutbox.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeadOutboxClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeadOutbox model
+   */
+  interface LeadOutboxFieldRefs {
+    readonly id: FieldRef<"LeadOutbox", 'String'>
+    readonly leadId: FieldRef<"LeadOutbox", 'String'>
+    readonly status: FieldRef<"LeadOutbox", 'String'>
+    readonly attempts: FieldRef<"LeadOutbox", 'Int'>
+    readonly availableAt: FieldRef<"LeadOutbox", 'DateTime'>
+    readonly processedAt: FieldRef<"LeadOutbox", 'DateTime'>
+    readonly lastError: FieldRef<"LeadOutbox", 'String'>
+    readonly payloadJson: FieldRef<"LeadOutbox", 'Json'>
+    readonly createdAt: FieldRef<"LeadOutbox", 'DateTime'>
+    readonly updatedAt: FieldRef<"LeadOutbox", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeadOutbox findUnique
+   */
+  export type LeadOutboxFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadOutbox
+     */
+    select?: LeadOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadOutbox
+     */
+    omit?: LeadOutboxOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadOutbox to fetch.
+     */
+    where: LeadOutboxWhereUniqueInput
+  }
+
+  /**
+   * LeadOutbox findUniqueOrThrow
+   */
+  export type LeadOutboxFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadOutbox
+     */
+    select?: LeadOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadOutbox
+     */
+    omit?: LeadOutboxOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadOutbox to fetch.
+     */
+    where: LeadOutboxWhereUniqueInput
+  }
+
+  /**
+   * LeadOutbox findFirst
+   */
+  export type LeadOutboxFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadOutbox
+     */
+    select?: LeadOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadOutbox
+     */
+    omit?: LeadOutboxOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadOutbox to fetch.
+     */
+    where?: LeadOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadOutboxes to fetch.
+     */
+    orderBy?: LeadOutboxOrderByWithRelationInput | LeadOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeadOutboxes.
+     */
+    cursor?: LeadOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadOutboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadOutboxes.
+     */
+    distinct?: LeadOutboxScalarFieldEnum | LeadOutboxScalarFieldEnum[]
+  }
+
+  /**
+   * LeadOutbox findFirstOrThrow
+   */
+  export type LeadOutboxFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadOutbox
+     */
+    select?: LeadOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadOutbox
+     */
+    omit?: LeadOutboxOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadOutbox to fetch.
+     */
+    where?: LeadOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadOutboxes to fetch.
+     */
+    orderBy?: LeadOutboxOrderByWithRelationInput | LeadOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeadOutboxes.
+     */
+    cursor?: LeadOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadOutboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadOutboxes.
+     */
+    distinct?: LeadOutboxScalarFieldEnum | LeadOutboxScalarFieldEnum[]
+  }
+
+  /**
+   * LeadOutbox findMany
+   */
+  export type LeadOutboxFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadOutbox
+     */
+    select?: LeadOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadOutbox
+     */
+    omit?: LeadOutboxOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadOutboxes to fetch.
+     */
+    where?: LeadOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadOutboxes to fetch.
+     */
+    orderBy?: LeadOutboxOrderByWithRelationInput | LeadOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeadOutboxes.
+     */
+    cursor?: LeadOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadOutboxes.
+     */
+    skip?: number
+    distinct?: LeadOutboxScalarFieldEnum | LeadOutboxScalarFieldEnum[]
+  }
+
+  /**
+   * LeadOutbox create
+   */
+  export type LeadOutboxCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadOutbox
+     */
+    select?: LeadOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadOutbox
+     */
+    omit?: LeadOutboxOmit<ExtArgs> | null
+    /**
+     * The data needed to create a LeadOutbox.
+     */
+    data: XOR<LeadOutboxCreateInput, LeadOutboxUncheckedCreateInput>
+  }
+
+  /**
+   * LeadOutbox createMany
+   */
+  export type LeadOutboxCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeadOutboxes.
+     */
+    data: LeadOutboxCreateManyInput | LeadOutboxCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadOutbox createManyAndReturn
+   */
+  export type LeadOutboxCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadOutbox
+     */
+    select?: LeadOutboxSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadOutbox
+     */
+    omit?: LeadOutboxOmit<ExtArgs> | null
+    /**
+     * The data used to create many LeadOutboxes.
+     */
+    data: LeadOutboxCreateManyInput | LeadOutboxCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadOutbox update
+   */
+  export type LeadOutboxUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadOutbox
+     */
+    select?: LeadOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadOutbox
+     */
+    omit?: LeadOutboxOmit<ExtArgs> | null
+    /**
+     * The data needed to update a LeadOutbox.
+     */
+    data: XOR<LeadOutboxUpdateInput, LeadOutboxUncheckedUpdateInput>
+    /**
+     * Choose, which LeadOutbox to update.
+     */
+    where: LeadOutboxWhereUniqueInput
+  }
+
+  /**
+   * LeadOutbox updateMany
+   */
+  export type LeadOutboxUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeadOutboxes.
+     */
+    data: XOR<LeadOutboxUpdateManyMutationInput, LeadOutboxUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadOutboxes to update
+     */
+    where?: LeadOutboxWhereInput
+    /**
+     * Limit how many LeadOutboxes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadOutbox updateManyAndReturn
+   */
+  export type LeadOutboxUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadOutbox
+     */
+    select?: LeadOutboxSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadOutbox
+     */
+    omit?: LeadOutboxOmit<ExtArgs> | null
+    /**
+     * The data used to update LeadOutboxes.
+     */
+    data: XOR<LeadOutboxUpdateManyMutationInput, LeadOutboxUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadOutboxes to update
+     */
+    where?: LeadOutboxWhereInput
+    /**
+     * Limit how many LeadOutboxes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadOutbox upsert
+   */
+  export type LeadOutboxUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadOutbox
+     */
+    select?: LeadOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadOutbox
+     */
+    omit?: LeadOutboxOmit<ExtArgs> | null
+    /**
+     * The filter to search for the LeadOutbox to update in case it exists.
+     */
+    where: LeadOutboxWhereUniqueInput
+    /**
+     * In case the LeadOutbox found by the `where` argument doesn't exist, create a new LeadOutbox with this data.
+     */
+    create: XOR<LeadOutboxCreateInput, LeadOutboxUncheckedCreateInput>
+    /**
+     * In case the LeadOutbox was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeadOutboxUpdateInput, LeadOutboxUncheckedUpdateInput>
+  }
+
+  /**
+   * LeadOutbox delete
+   */
+  export type LeadOutboxDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadOutbox
+     */
+    select?: LeadOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadOutbox
+     */
+    omit?: LeadOutboxOmit<ExtArgs> | null
+    /**
+     * Filter which LeadOutbox to delete.
+     */
+    where: LeadOutboxWhereUniqueInput
+  }
+
+  /**
+   * LeadOutbox deleteMany
+   */
+  export type LeadOutboxDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadOutboxes to delete
+     */
+    where?: LeadOutboxWhereInput
+    /**
+     * Limit how many LeadOutboxes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadOutbox without action
+   */
+  export type LeadOutboxDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadOutbox
+     */
+    select?: LeadOutboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadOutbox
+     */
+    omit?: LeadOutboxOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SatelliteProject
+   */
+
+  export type AggregateSatelliteProject = {
+    _count: SatelliteProjectCountAggregateOutputType | null
+    _avg: SatelliteProjectAvgAggregateOutputType | null
+    _sum: SatelliteProjectSumAggregateOutputType | null
+    _min: SatelliteProjectMinAggregateOutputType | null
+    _max: SatelliteProjectMaxAggregateOutputType | null
+  }
+
+  export type SatelliteProjectAvgAggregateOutputType = {
+    dbLatencyMs: number | null
+  }
+
+  export type SatelliteProjectSumAggregateOutputType = {
+    dbLatencyMs: number | null
+  }
+
+  export type SatelliteProjectMinAggregateOutputType = {
+    id: string | null
+    slug: string | null
+    name: string | null
+    domain: string | null
+    apiKeyHash: string | null
+    webhookSecret: string | null
+    isActive: boolean | null
+    preset: string | null
+    healthStatus: $Enums.HealthStatus | null
+    lastHeartbeatAt: Date | null
+    dbLatencyMs: number | null
+    currentReleaseSha: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SatelliteProjectMaxAggregateOutputType = {
+    id: string | null
+    slug: string | null
+    name: string | null
+    domain: string | null
+    apiKeyHash: string | null
+    webhookSecret: string | null
+    isActive: boolean | null
+    preset: string | null
+    healthStatus: $Enums.HealthStatus | null
+    lastHeartbeatAt: Date | null
+    dbLatencyMs: number | null
+    currentReleaseSha: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SatelliteProjectCountAggregateOutputType = {
+    id: number
+    slug: number
+    name: number
+    domain: number
+    apiKeyHash: number
+    webhookSecret: number
+    isActive: number
+    preset: number
+    healthStatus: number
+    lastHeartbeatAt: number
+    dbLatencyMs: number
+    currentReleaseSha: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SatelliteProjectAvgAggregateInputType = {
+    dbLatencyMs?: true
+  }
+
+  export type SatelliteProjectSumAggregateInputType = {
+    dbLatencyMs?: true
+  }
+
+  export type SatelliteProjectMinAggregateInputType = {
+    id?: true
+    slug?: true
+    name?: true
+    domain?: true
+    apiKeyHash?: true
+    webhookSecret?: true
+    isActive?: true
+    preset?: true
+    healthStatus?: true
+    lastHeartbeatAt?: true
+    dbLatencyMs?: true
+    currentReleaseSha?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SatelliteProjectMaxAggregateInputType = {
+    id?: true
+    slug?: true
+    name?: true
+    domain?: true
+    apiKeyHash?: true
+    webhookSecret?: true
+    isActive?: true
+    preset?: true
+    healthStatus?: true
+    lastHeartbeatAt?: true
+    dbLatencyMs?: true
+    currentReleaseSha?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SatelliteProjectCountAggregateInputType = {
+    id?: true
+    slug?: true
+    name?: true
+    domain?: true
+    apiKeyHash?: true
+    webhookSecret?: true
+    isActive?: true
+    preset?: true
+    healthStatus?: true
+    lastHeartbeatAt?: true
+    dbLatencyMs?: true
+    currentReleaseSha?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SatelliteProjectAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SatelliteProject to aggregate.
+     */
+    where?: SatelliteProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SatelliteProjects to fetch.
+     */
+    orderBy?: SatelliteProjectOrderByWithRelationInput | SatelliteProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SatelliteProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SatelliteProjects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SatelliteProjects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SatelliteProjects
+    **/
+    _count?: true | SatelliteProjectCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SatelliteProjectAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SatelliteProjectSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SatelliteProjectMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SatelliteProjectMaxAggregateInputType
+  }
+
+  export type GetSatelliteProjectAggregateType<T extends SatelliteProjectAggregateArgs> = {
+        [P in keyof T & keyof AggregateSatelliteProject]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSatelliteProject[P]>
+      : GetScalarType<T[P], AggregateSatelliteProject[P]>
+  }
+
+
+
+
+  export type SatelliteProjectGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SatelliteProjectWhereInput
+    orderBy?: SatelliteProjectOrderByWithAggregationInput | SatelliteProjectOrderByWithAggregationInput[]
+    by: SatelliteProjectScalarFieldEnum[] | SatelliteProjectScalarFieldEnum
+    having?: SatelliteProjectScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SatelliteProjectCountAggregateInputType | true
+    _avg?: SatelliteProjectAvgAggregateInputType
+    _sum?: SatelliteProjectSumAggregateInputType
+    _min?: SatelliteProjectMinAggregateInputType
+    _max?: SatelliteProjectMaxAggregateInputType
+  }
+
+  export type SatelliteProjectGroupByOutputType = {
+    id: string
+    slug: string
+    name: string
+    domain: string | null
+    apiKeyHash: string
+    webhookSecret: string
+    isActive: boolean
+    preset: string
+    healthStatus: $Enums.HealthStatus
+    lastHeartbeatAt: Date | null
+    dbLatencyMs: number | null
+    currentReleaseSha: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: SatelliteProjectCountAggregateOutputType | null
+    _avg: SatelliteProjectAvgAggregateOutputType | null
+    _sum: SatelliteProjectSumAggregateOutputType | null
+    _min: SatelliteProjectMinAggregateOutputType | null
+    _max: SatelliteProjectMaxAggregateOutputType | null
+  }
+
+  type GetSatelliteProjectGroupByPayload<T extends SatelliteProjectGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SatelliteProjectGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SatelliteProjectGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SatelliteProjectGroupByOutputType[P]>
+            : GetScalarType<T[P], SatelliteProjectGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SatelliteProjectSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    name?: boolean
+    domain?: boolean
+    apiKeyHash?: boolean
+    webhookSecret?: boolean
+    isActive?: boolean
+    preset?: boolean
+    healthStatus?: boolean
+    lastHeartbeatAt?: boolean
+    dbLatencyMs?: boolean
+    currentReleaseSha?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    events?: boolean | SatelliteProject$eventsArgs<ExtArgs>
+    _count?: boolean | SatelliteProjectCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["satelliteProject"]>
+
+  export type SatelliteProjectSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    name?: boolean
+    domain?: boolean
+    apiKeyHash?: boolean
+    webhookSecret?: boolean
+    isActive?: boolean
+    preset?: boolean
+    healthStatus?: boolean
+    lastHeartbeatAt?: boolean
+    dbLatencyMs?: boolean
+    currentReleaseSha?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["satelliteProject"]>
+
+  export type SatelliteProjectSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    name?: boolean
+    domain?: boolean
+    apiKeyHash?: boolean
+    webhookSecret?: boolean
+    isActive?: boolean
+    preset?: boolean
+    healthStatus?: boolean
+    lastHeartbeatAt?: boolean
+    dbLatencyMs?: boolean
+    currentReleaseSha?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["satelliteProject"]>
+
+  export type SatelliteProjectSelectScalar = {
+    id?: boolean
+    slug?: boolean
+    name?: boolean
+    domain?: boolean
+    apiKeyHash?: boolean
+    webhookSecret?: boolean
+    isActive?: boolean
+    preset?: boolean
+    healthStatus?: boolean
+    lastHeartbeatAt?: boolean
+    dbLatencyMs?: boolean
+    currentReleaseSha?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SatelliteProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "domain" | "apiKeyHash" | "webhookSecret" | "isActive" | "preset" | "healthStatus" | "lastHeartbeatAt" | "dbLatencyMs" | "currentReleaseSha" | "createdAt" | "updatedAt", ExtArgs["result"]["satelliteProject"]>
+  export type SatelliteProjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    events?: boolean | SatelliteProject$eventsArgs<ExtArgs>
+    _count?: boolean | SatelliteProjectCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SatelliteProjectIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type SatelliteProjectIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $SatelliteProjectPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SatelliteProject"
+    objects: {
+      events: Prisma.$SatelliteEventLogPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      slug: string
+      name: string
+      domain: string | null
+      apiKeyHash: string
+      webhookSecret: string
+      isActive: boolean
+      preset: string
+      healthStatus: $Enums.HealthStatus
+      lastHeartbeatAt: Date | null
+      dbLatencyMs: number | null
+      currentReleaseSha: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["satelliteProject"]>
+    composites: {}
+  }
+
+  type SatelliteProjectGetPayload<S extends boolean | null | undefined | SatelliteProjectDefaultArgs> = $Result.GetResult<Prisma.$SatelliteProjectPayload, S>
+
+  type SatelliteProjectCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SatelliteProjectFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SatelliteProjectCountAggregateInputType | true
+    }
+
+  export interface SatelliteProjectDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SatelliteProject'], meta: { name: 'SatelliteProject' } }
+    /**
+     * Find zero or one SatelliteProject that matches the filter.
+     * @param {SatelliteProjectFindUniqueArgs} args - Arguments to find a SatelliteProject
+     * @example
+     * // Get one SatelliteProject
+     * const satelliteProject = await prisma.satelliteProject.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SatelliteProjectFindUniqueArgs>(args: SelectSubset<T, SatelliteProjectFindUniqueArgs<ExtArgs>>): Prisma__SatelliteProjectClient<$Result.GetResult<Prisma.$SatelliteProjectPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SatelliteProject that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SatelliteProjectFindUniqueOrThrowArgs} args - Arguments to find a SatelliteProject
+     * @example
+     * // Get one SatelliteProject
+     * const satelliteProject = await prisma.satelliteProject.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SatelliteProjectFindUniqueOrThrowArgs>(args: SelectSubset<T, SatelliteProjectFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SatelliteProjectClient<$Result.GetResult<Prisma.$SatelliteProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SatelliteProject that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteProjectFindFirstArgs} args - Arguments to find a SatelliteProject
+     * @example
+     * // Get one SatelliteProject
+     * const satelliteProject = await prisma.satelliteProject.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SatelliteProjectFindFirstArgs>(args?: SelectSubset<T, SatelliteProjectFindFirstArgs<ExtArgs>>): Prisma__SatelliteProjectClient<$Result.GetResult<Prisma.$SatelliteProjectPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SatelliteProject that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteProjectFindFirstOrThrowArgs} args - Arguments to find a SatelliteProject
+     * @example
+     * // Get one SatelliteProject
+     * const satelliteProject = await prisma.satelliteProject.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SatelliteProjectFindFirstOrThrowArgs>(args?: SelectSubset<T, SatelliteProjectFindFirstOrThrowArgs<ExtArgs>>): Prisma__SatelliteProjectClient<$Result.GetResult<Prisma.$SatelliteProjectPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SatelliteProjects that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteProjectFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SatelliteProjects
+     * const satelliteProjects = await prisma.satelliteProject.findMany()
+     * 
+     * // Get first 10 SatelliteProjects
+     * const satelliteProjects = await prisma.satelliteProject.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const satelliteProjectWithIdOnly = await prisma.satelliteProject.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SatelliteProjectFindManyArgs>(args?: SelectSubset<T, SatelliteProjectFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SatelliteProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SatelliteProject.
+     * @param {SatelliteProjectCreateArgs} args - Arguments to create a SatelliteProject.
+     * @example
+     * // Create one SatelliteProject
+     * const SatelliteProject = await prisma.satelliteProject.create({
+     *   data: {
+     *     // ... data to create a SatelliteProject
+     *   }
+     * })
+     * 
+     */
+    create<T extends SatelliteProjectCreateArgs>(args: SelectSubset<T, SatelliteProjectCreateArgs<ExtArgs>>): Prisma__SatelliteProjectClient<$Result.GetResult<Prisma.$SatelliteProjectPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SatelliteProjects.
+     * @param {SatelliteProjectCreateManyArgs} args - Arguments to create many SatelliteProjects.
+     * @example
+     * // Create many SatelliteProjects
+     * const satelliteProject = await prisma.satelliteProject.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SatelliteProjectCreateManyArgs>(args?: SelectSubset<T, SatelliteProjectCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SatelliteProjects and returns the data saved in the database.
+     * @param {SatelliteProjectCreateManyAndReturnArgs} args - Arguments to create many SatelliteProjects.
+     * @example
+     * // Create many SatelliteProjects
+     * const satelliteProject = await prisma.satelliteProject.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SatelliteProjects and only return the `id`
+     * const satelliteProjectWithIdOnly = await prisma.satelliteProject.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SatelliteProjectCreateManyAndReturnArgs>(args?: SelectSubset<T, SatelliteProjectCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SatelliteProjectPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SatelliteProject.
+     * @param {SatelliteProjectDeleteArgs} args - Arguments to delete one SatelliteProject.
+     * @example
+     * // Delete one SatelliteProject
+     * const SatelliteProject = await prisma.satelliteProject.delete({
+     *   where: {
+     *     // ... filter to delete one SatelliteProject
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SatelliteProjectDeleteArgs>(args: SelectSubset<T, SatelliteProjectDeleteArgs<ExtArgs>>): Prisma__SatelliteProjectClient<$Result.GetResult<Prisma.$SatelliteProjectPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SatelliteProject.
+     * @param {SatelliteProjectUpdateArgs} args - Arguments to update one SatelliteProject.
+     * @example
+     * // Update one SatelliteProject
+     * const satelliteProject = await prisma.satelliteProject.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SatelliteProjectUpdateArgs>(args: SelectSubset<T, SatelliteProjectUpdateArgs<ExtArgs>>): Prisma__SatelliteProjectClient<$Result.GetResult<Prisma.$SatelliteProjectPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SatelliteProjects.
+     * @param {SatelliteProjectDeleteManyArgs} args - Arguments to filter SatelliteProjects to delete.
+     * @example
+     * // Delete a few SatelliteProjects
+     * const { count } = await prisma.satelliteProject.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SatelliteProjectDeleteManyArgs>(args?: SelectSubset<T, SatelliteProjectDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SatelliteProjects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteProjectUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SatelliteProjects
+     * const satelliteProject = await prisma.satelliteProject.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SatelliteProjectUpdateManyArgs>(args: SelectSubset<T, SatelliteProjectUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SatelliteProjects and returns the data updated in the database.
+     * @param {SatelliteProjectUpdateManyAndReturnArgs} args - Arguments to update many SatelliteProjects.
+     * @example
+     * // Update many SatelliteProjects
+     * const satelliteProject = await prisma.satelliteProject.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SatelliteProjects and only return the `id`
+     * const satelliteProjectWithIdOnly = await prisma.satelliteProject.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SatelliteProjectUpdateManyAndReturnArgs>(args: SelectSubset<T, SatelliteProjectUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SatelliteProjectPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SatelliteProject.
+     * @param {SatelliteProjectUpsertArgs} args - Arguments to update or create a SatelliteProject.
+     * @example
+     * // Update or create a SatelliteProject
+     * const satelliteProject = await prisma.satelliteProject.upsert({
+     *   create: {
+     *     // ... data to create a SatelliteProject
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SatelliteProject we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SatelliteProjectUpsertArgs>(args: SelectSubset<T, SatelliteProjectUpsertArgs<ExtArgs>>): Prisma__SatelliteProjectClient<$Result.GetResult<Prisma.$SatelliteProjectPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SatelliteProjects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteProjectCountArgs} args - Arguments to filter SatelliteProjects to count.
+     * @example
+     * // Count the number of SatelliteProjects
+     * const count = await prisma.satelliteProject.count({
+     *   where: {
+     *     // ... the filter for the SatelliteProjects we want to count
+     *   }
+     * })
+    **/
+    count<T extends SatelliteProjectCountArgs>(
+      args?: Subset<T, SatelliteProjectCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SatelliteProjectCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SatelliteProject.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteProjectAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SatelliteProjectAggregateArgs>(args: Subset<T, SatelliteProjectAggregateArgs>): Prisma.PrismaPromise<GetSatelliteProjectAggregateType<T>>
+
+    /**
+     * Group by SatelliteProject.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteProjectGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SatelliteProjectGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SatelliteProjectGroupByArgs['orderBy'] }
+        : { orderBy?: SatelliteProjectGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SatelliteProjectGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSatelliteProjectGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SatelliteProject model
+   */
+  readonly fields: SatelliteProjectFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SatelliteProject.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SatelliteProjectClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    events<T extends SatelliteProject$eventsArgs<ExtArgs> = {}>(args?: Subset<T, SatelliteProject$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SatelliteEventLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SatelliteProject model
+   */
+  interface SatelliteProjectFieldRefs {
+    readonly id: FieldRef<"SatelliteProject", 'String'>
+    readonly slug: FieldRef<"SatelliteProject", 'String'>
+    readonly name: FieldRef<"SatelliteProject", 'String'>
+    readonly domain: FieldRef<"SatelliteProject", 'String'>
+    readonly apiKeyHash: FieldRef<"SatelliteProject", 'String'>
+    readonly webhookSecret: FieldRef<"SatelliteProject", 'String'>
+    readonly isActive: FieldRef<"SatelliteProject", 'Boolean'>
+    readonly preset: FieldRef<"SatelliteProject", 'String'>
+    readonly healthStatus: FieldRef<"SatelliteProject", 'HealthStatus'>
+    readonly lastHeartbeatAt: FieldRef<"SatelliteProject", 'DateTime'>
+    readonly dbLatencyMs: FieldRef<"SatelliteProject", 'Int'>
+    readonly currentReleaseSha: FieldRef<"SatelliteProject", 'String'>
+    readonly createdAt: FieldRef<"SatelliteProject", 'DateTime'>
+    readonly updatedAt: FieldRef<"SatelliteProject", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SatelliteProject findUnique
+   */
+  export type SatelliteProjectFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteProject
+     */
+    select?: SatelliteProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteProject
+     */
+    omit?: SatelliteProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which SatelliteProject to fetch.
+     */
+    where: SatelliteProjectWhereUniqueInput
+  }
+
+  /**
+   * SatelliteProject findUniqueOrThrow
+   */
+  export type SatelliteProjectFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteProject
+     */
+    select?: SatelliteProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteProject
+     */
+    omit?: SatelliteProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which SatelliteProject to fetch.
+     */
+    where: SatelliteProjectWhereUniqueInput
+  }
+
+  /**
+   * SatelliteProject findFirst
+   */
+  export type SatelliteProjectFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteProject
+     */
+    select?: SatelliteProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteProject
+     */
+    omit?: SatelliteProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which SatelliteProject to fetch.
+     */
+    where?: SatelliteProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SatelliteProjects to fetch.
+     */
+    orderBy?: SatelliteProjectOrderByWithRelationInput | SatelliteProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SatelliteProjects.
+     */
+    cursor?: SatelliteProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SatelliteProjects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SatelliteProjects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SatelliteProjects.
+     */
+    distinct?: SatelliteProjectScalarFieldEnum | SatelliteProjectScalarFieldEnum[]
+  }
+
+  /**
+   * SatelliteProject findFirstOrThrow
+   */
+  export type SatelliteProjectFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteProject
+     */
+    select?: SatelliteProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteProject
+     */
+    omit?: SatelliteProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which SatelliteProject to fetch.
+     */
+    where?: SatelliteProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SatelliteProjects to fetch.
+     */
+    orderBy?: SatelliteProjectOrderByWithRelationInput | SatelliteProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SatelliteProjects.
+     */
+    cursor?: SatelliteProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SatelliteProjects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SatelliteProjects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SatelliteProjects.
+     */
+    distinct?: SatelliteProjectScalarFieldEnum | SatelliteProjectScalarFieldEnum[]
+  }
+
+  /**
+   * SatelliteProject findMany
+   */
+  export type SatelliteProjectFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteProject
+     */
+    select?: SatelliteProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteProject
+     */
+    omit?: SatelliteProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which SatelliteProjects to fetch.
+     */
+    where?: SatelliteProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SatelliteProjects to fetch.
+     */
+    orderBy?: SatelliteProjectOrderByWithRelationInput | SatelliteProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SatelliteProjects.
+     */
+    cursor?: SatelliteProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SatelliteProjects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SatelliteProjects.
+     */
+    skip?: number
+    distinct?: SatelliteProjectScalarFieldEnum | SatelliteProjectScalarFieldEnum[]
+  }
+
+  /**
+   * SatelliteProject create
+   */
+  export type SatelliteProjectCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteProject
+     */
+    select?: SatelliteProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteProject
+     */
+    omit?: SatelliteProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteProjectInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SatelliteProject.
+     */
+    data: XOR<SatelliteProjectCreateInput, SatelliteProjectUncheckedCreateInput>
+  }
+
+  /**
+   * SatelliteProject createMany
+   */
+  export type SatelliteProjectCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SatelliteProjects.
+     */
+    data: SatelliteProjectCreateManyInput | SatelliteProjectCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SatelliteProject createManyAndReturn
+   */
+  export type SatelliteProjectCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteProject
+     */
+    select?: SatelliteProjectSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteProject
+     */
+    omit?: SatelliteProjectOmit<ExtArgs> | null
+    /**
+     * The data used to create many SatelliteProjects.
+     */
+    data: SatelliteProjectCreateManyInput | SatelliteProjectCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SatelliteProject update
+   */
+  export type SatelliteProjectUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteProject
+     */
+    select?: SatelliteProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteProject
+     */
+    omit?: SatelliteProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteProjectInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SatelliteProject.
+     */
+    data: XOR<SatelliteProjectUpdateInput, SatelliteProjectUncheckedUpdateInput>
+    /**
+     * Choose, which SatelliteProject to update.
+     */
+    where: SatelliteProjectWhereUniqueInput
+  }
+
+  /**
+   * SatelliteProject updateMany
+   */
+  export type SatelliteProjectUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SatelliteProjects.
+     */
+    data: XOR<SatelliteProjectUpdateManyMutationInput, SatelliteProjectUncheckedUpdateManyInput>
+    /**
+     * Filter which SatelliteProjects to update
+     */
+    where?: SatelliteProjectWhereInput
+    /**
+     * Limit how many SatelliteProjects to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SatelliteProject updateManyAndReturn
+   */
+  export type SatelliteProjectUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteProject
+     */
+    select?: SatelliteProjectSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteProject
+     */
+    omit?: SatelliteProjectOmit<ExtArgs> | null
+    /**
+     * The data used to update SatelliteProjects.
+     */
+    data: XOR<SatelliteProjectUpdateManyMutationInput, SatelliteProjectUncheckedUpdateManyInput>
+    /**
+     * Filter which SatelliteProjects to update
+     */
+    where?: SatelliteProjectWhereInput
+    /**
+     * Limit how many SatelliteProjects to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SatelliteProject upsert
+   */
+  export type SatelliteProjectUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteProject
+     */
+    select?: SatelliteProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteProject
+     */
+    omit?: SatelliteProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteProjectInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SatelliteProject to update in case it exists.
+     */
+    where: SatelliteProjectWhereUniqueInput
+    /**
+     * In case the SatelliteProject found by the `where` argument doesn't exist, create a new SatelliteProject with this data.
+     */
+    create: XOR<SatelliteProjectCreateInput, SatelliteProjectUncheckedCreateInput>
+    /**
+     * In case the SatelliteProject was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SatelliteProjectUpdateInput, SatelliteProjectUncheckedUpdateInput>
+  }
+
+  /**
+   * SatelliteProject delete
+   */
+  export type SatelliteProjectDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteProject
+     */
+    select?: SatelliteProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteProject
+     */
+    omit?: SatelliteProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteProjectInclude<ExtArgs> | null
+    /**
+     * Filter which SatelliteProject to delete.
+     */
+    where: SatelliteProjectWhereUniqueInput
+  }
+
+  /**
+   * SatelliteProject deleteMany
+   */
+  export type SatelliteProjectDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SatelliteProjects to delete
+     */
+    where?: SatelliteProjectWhereInput
+    /**
+     * Limit how many SatelliteProjects to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SatelliteProject.events
+   */
+  export type SatelliteProject$eventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteEventLog
+     */
+    select?: SatelliteEventLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteEventLog
+     */
+    omit?: SatelliteEventLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteEventLogInclude<ExtArgs> | null
+    where?: SatelliteEventLogWhereInput
+    orderBy?: SatelliteEventLogOrderByWithRelationInput | SatelliteEventLogOrderByWithRelationInput[]
+    cursor?: SatelliteEventLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SatelliteEventLogScalarFieldEnum | SatelliteEventLogScalarFieldEnum[]
+  }
+
+  /**
+   * SatelliteProject without action
+   */
+  export type SatelliteProjectDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteProject
+     */
+    select?: SatelliteProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteProject
+     */
+    omit?: SatelliteProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteProjectInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SatelliteEventLog
+   */
+
+  export type AggregateSatelliteEventLog = {
+    _count: SatelliteEventLogCountAggregateOutputType | null
+    _min: SatelliteEventLogMinAggregateOutputType | null
+    _max: SatelliteEventLogMaxAggregateOutputType | null
+  }
+
+  export type SatelliteEventLogMinAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    eventType: string | null
+    severity: string | null
+    nonce: string | null
+    isResolved: boolean | null
+    createdAt: Date | null
+  }
+
+  export type SatelliteEventLogMaxAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    eventType: string | null
+    severity: string | null
+    nonce: string | null
+    isResolved: boolean | null
+    createdAt: Date | null
+  }
+
+  export type SatelliteEventLogCountAggregateOutputType = {
+    id: number
+    projectId: number
+    eventType: number
+    severity: number
+    payloadJson: number
+    nonce: number
+    isResolved: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type SatelliteEventLogMinAggregateInputType = {
+    id?: true
+    projectId?: true
+    eventType?: true
+    severity?: true
+    nonce?: true
+    isResolved?: true
+    createdAt?: true
+  }
+
+  export type SatelliteEventLogMaxAggregateInputType = {
+    id?: true
+    projectId?: true
+    eventType?: true
+    severity?: true
+    nonce?: true
+    isResolved?: true
+    createdAt?: true
+  }
+
+  export type SatelliteEventLogCountAggregateInputType = {
+    id?: true
+    projectId?: true
+    eventType?: true
+    severity?: true
+    payloadJson?: true
+    nonce?: true
+    isResolved?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type SatelliteEventLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SatelliteEventLog to aggregate.
+     */
+    where?: SatelliteEventLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SatelliteEventLogs to fetch.
+     */
+    orderBy?: SatelliteEventLogOrderByWithRelationInput | SatelliteEventLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SatelliteEventLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SatelliteEventLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SatelliteEventLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SatelliteEventLogs
+    **/
+    _count?: true | SatelliteEventLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SatelliteEventLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SatelliteEventLogMaxAggregateInputType
+  }
+
+  export type GetSatelliteEventLogAggregateType<T extends SatelliteEventLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateSatelliteEventLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSatelliteEventLog[P]>
+      : GetScalarType<T[P], AggregateSatelliteEventLog[P]>
+  }
+
+
+
+
+  export type SatelliteEventLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SatelliteEventLogWhereInput
+    orderBy?: SatelliteEventLogOrderByWithAggregationInput | SatelliteEventLogOrderByWithAggregationInput[]
+    by: SatelliteEventLogScalarFieldEnum[] | SatelliteEventLogScalarFieldEnum
+    having?: SatelliteEventLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SatelliteEventLogCountAggregateInputType | true
+    _min?: SatelliteEventLogMinAggregateInputType
+    _max?: SatelliteEventLogMaxAggregateInputType
+  }
+
+  export type SatelliteEventLogGroupByOutputType = {
+    id: string
+    projectId: string
+    eventType: string
+    severity: string
+    payloadJson: JsonValue
+    nonce: string
+    isResolved: boolean
+    createdAt: Date
+    _count: SatelliteEventLogCountAggregateOutputType | null
+    _min: SatelliteEventLogMinAggregateOutputType | null
+    _max: SatelliteEventLogMaxAggregateOutputType | null
+  }
+
+  type GetSatelliteEventLogGroupByPayload<T extends SatelliteEventLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SatelliteEventLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SatelliteEventLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SatelliteEventLogGroupByOutputType[P]>
+            : GetScalarType<T[P], SatelliteEventLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SatelliteEventLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    eventType?: boolean
+    severity?: boolean
+    payloadJson?: boolean
+    nonce?: boolean
+    isResolved?: boolean
+    createdAt?: boolean
+    project?: boolean | SatelliteProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["satelliteEventLog"]>
+
+  export type SatelliteEventLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    eventType?: boolean
+    severity?: boolean
+    payloadJson?: boolean
+    nonce?: boolean
+    isResolved?: boolean
+    createdAt?: boolean
+    project?: boolean | SatelliteProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["satelliteEventLog"]>
+
+  export type SatelliteEventLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    eventType?: boolean
+    severity?: boolean
+    payloadJson?: boolean
+    nonce?: boolean
+    isResolved?: boolean
+    createdAt?: boolean
+    project?: boolean | SatelliteProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["satelliteEventLog"]>
+
+  export type SatelliteEventLogSelectScalar = {
+    id?: boolean
+    projectId?: boolean
+    eventType?: boolean
+    severity?: boolean
+    payloadJson?: boolean
+    nonce?: boolean
+    isResolved?: boolean
+    createdAt?: boolean
+  }
+
+  export type SatelliteEventLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "eventType" | "severity" | "payloadJson" | "nonce" | "isResolved" | "createdAt", ExtArgs["result"]["satelliteEventLog"]>
+  export type SatelliteEventLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | SatelliteProjectDefaultArgs<ExtArgs>
+  }
+  export type SatelliteEventLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | SatelliteProjectDefaultArgs<ExtArgs>
+  }
+  export type SatelliteEventLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | SatelliteProjectDefaultArgs<ExtArgs>
+  }
+
+  export type $SatelliteEventLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SatelliteEventLog"
+    objects: {
+      project: Prisma.$SatelliteProjectPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      projectId: string
+      eventType: string
+      severity: string
+      payloadJson: Prisma.JsonValue
+      nonce: string
+      isResolved: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["satelliteEventLog"]>
+    composites: {}
+  }
+
+  type SatelliteEventLogGetPayload<S extends boolean | null | undefined | SatelliteEventLogDefaultArgs> = $Result.GetResult<Prisma.$SatelliteEventLogPayload, S>
+
+  type SatelliteEventLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SatelliteEventLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SatelliteEventLogCountAggregateInputType | true
+    }
+
+  export interface SatelliteEventLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SatelliteEventLog'], meta: { name: 'SatelliteEventLog' } }
+    /**
+     * Find zero or one SatelliteEventLog that matches the filter.
+     * @param {SatelliteEventLogFindUniqueArgs} args - Arguments to find a SatelliteEventLog
+     * @example
+     * // Get one SatelliteEventLog
+     * const satelliteEventLog = await prisma.satelliteEventLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SatelliteEventLogFindUniqueArgs>(args: SelectSubset<T, SatelliteEventLogFindUniqueArgs<ExtArgs>>): Prisma__SatelliteEventLogClient<$Result.GetResult<Prisma.$SatelliteEventLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SatelliteEventLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SatelliteEventLogFindUniqueOrThrowArgs} args - Arguments to find a SatelliteEventLog
+     * @example
+     * // Get one SatelliteEventLog
+     * const satelliteEventLog = await prisma.satelliteEventLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SatelliteEventLogFindUniqueOrThrowArgs>(args: SelectSubset<T, SatelliteEventLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SatelliteEventLogClient<$Result.GetResult<Prisma.$SatelliteEventLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SatelliteEventLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteEventLogFindFirstArgs} args - Arguments to find a SatelliteEventLog
+     * @example
+     * // Get one SatelliteEventLog
+     * const satelliteEventLog = await prisma.satelliteEventLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SatelliteEventLogFindFirstArgs>(args?: SelectSubset<T, SatelliteEventLogFindFirstArgs<ExtArgs>>): Prisma__SatelliteEventLogClient<$Result.GetResult<Prisma.$SatelliteEventLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SatelliteEventLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteEventLogFindFirstOrThrowArgs} args - Arguments to find a SatelliteEventLog
+     * @example
+     * // Get one SatelliteEventLog
+     * const satelliteEventLog = await prisma.satelliteEventLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SatelliteEventLogFindFirstOrThrowArgs>(args?: SelectSubset<T, SatelliteEventLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__SatelliteEventLogClient<$Result.GetResult<Prisma.$SatelliteEventLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SatelliteEventLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteEventLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SatelliteEventLogs
+     * const satelliteEventLogs = await prisma.satelliteEventLog.findMany()
+     * 
+     * // Get first 10 SatelliteEventLogs
+     * const satelliteEventLogs = await prisma.satelliteEventLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const satelliteEventLogWithIdOnly = await prisma.satelliteEventLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SatelliteEventLogFindManyArgs>(args?: SelectSubset<T, SatelliteEventLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SatelliteEventLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SatelliteEventLog.
+     * @param {SatelliteEventLogCreateArgs} args - Arguments to create a SatelliteEventLog.
+     * @example
+     * // Create one SatelliteEventLog
+     * const SatelliteEventLog = await prisma.satelliteEventLog.create({
+     *   data: {
+     *     // ... data to create a SatelliteEventLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends SatelliteEventLogCreateArgs>(args: SelectSubset<T, SatelliteEventLogCreateArgs<ExtArgs>>): Prisma__SatelliteEventLogClient<$Result.GetResult<Prisma.$SatelliteEventLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SatelliteEventLogs.
+     * @param {SatelliteEventLogCreateManyArgs} args - Arguments to create many SatelliteEventLogs.
+     * @example
+     * // Create many SatelliteEventLogs
+     * const satelliteEventLog = await prisma.satelliteEventLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SatelliteEventLogCreateManyArgs>(args?: SelectSubset<T, SatelliteEventLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SatelliteEventLogs and returns the data saved in the database.
+     * @param {SatelliteEventLogCreateManyAndReturnArgs} args - Arguments to create many SatelliteEventLogs.
+     * @example
+     * // Create many SatelliteEventLogs
+     * const satelliteEventLog = await prisma.satelliteEventLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SatelliteEventLogs and only return the `id`
+     * const satelliteEventLogWithIdOnly = await prisma.satelliteEventLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SatelliteEventLogCreateManyAndReturnArgs>(args?: SelectSubset<T, SatelliteEventLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SatelliteEventLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SatelliteEventLog.
+     * @param {SatelliteEventLogDeleteArgs} args - Arguments to delete one SatelliteEventLog.
+     * @example
+     * // Delete one SatelliteEventLog
+     * const SatelliteEventLog = await prisma.satelliteEventLog.delete({
+     *   where: {
+     *     // ... filter to delete one SatelliteEventLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SatelliteEventLogDeleteArgs>(args: SelectSubset<T, SatelliteEventLogDeleteArgs<ExtArgs>>): Prisma__SatelliteEventLogClient<$Result.GetResult<Prisma.$SatelliteEventLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SatelliteEventLog.
+     * @param {SatelliteEventLogUpdateArgs} args - Arguments to update one SatelliteEventLog.
+     * @example
+     * // Update one SatelliteEventLog
+     * const satelliteEventLog = await prisma.satelliteEventLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SatelliteEventLogUpdateArgs>(args: SelectSubset<T, SatelliteEventLogUpdateArgs<ExtArgs>>): Prisma__SatelliteEventLogClient<$Result.GetResult<Prisma.$SatelliteEventLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SatelliteEventLogs.
+     * @param {SatelliteEventLogDeleteManyArgs} args - Arguments to filter SatelliteEventLogs to delete.
+     * @example
+     * // Delete a few SatelliteEventLogs
+     * const { count } = await prisma.satelliteEventLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SatelliteEventLogDeleteManyArgs>(args?: SelectSubset<T, SatelliteEventLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SatelliteEventLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteEventLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SatelliteEventLogs
+     * const satelliteEventLog = await prisma.satelliteEventLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SatelliteEventLogUpdateManyArgs>(args: SelectSubset<T, SatelliteEventLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SatelliteEventLogs and returns the data updated in the database.
+     * @param {SatelliteEventLogUpdateManyAndReturnArgs} args - Arguments to update many SatelliteEventLogs.
+     * @example
+     * // Update many SatelliteEventLogs
+     * const satelliteEventLog = await prisma.satelliteEventLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SatelliteEventLogs and only return the `id`
+     * const satelliteEventLogWithIdOnly = await prisma.satelliteEventLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SatelliteEventLogUpdateManyAndReturnArgs>(args: SelectSubset<T, SatelliteEventLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SatelliteEventLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SatelliteEventLog.
+     * @param {SatelliteEventLogUpsertArgs} args - Arguments to update or create a SatelliteEventLog.
+     * @example
+     * // Update or create a SatelliteEventLog
+     * const satelliteEventLog = await prisma.satelliteEventLog.upsert({
+     *   create: {
+     *     // ... data to create a SatelliteEventLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SatelliteEventLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SatelliteEventLogUpsertArgs>(args: SelectSubset<T, SatelliteEventLogUpsertArgs<ExtArgs>>): Prisma__SatelliteEventLogClient<$Result.GetResult<Prisma.$SatelliteEventLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SatelliteEventLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteEventLogCountArgs} args - Arguments to filter SatelliteEventLogs to count.
+     * @example
+     * // Count the number of SatelliteEventLogs
+     * const count = await prisma.satelliteEventLog.count({
+     *   where: {
+     *     // ... the filter for the SatelliteEventLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends SatelliteEventLogCountArgs>(
+      args?: Subset<T, SatelliteEventLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SatelliteEventLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SatelliteEventLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteEventLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SatelliteEventLogAggregateArgs>(args: Subset<T, SatelliteEventLogAggregateArgs>): Prisma.PrismaPromise<GetSatelliteEventLogAggregateType<T>>
+
+    /**
+     * Group by SatelliteEventLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SatelliteEventLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SatelliteEventLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SatelliteEventLogGroupByArgs['orderBy'] }
+        : { orderBy?: SatelliteEventLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SatelliteEventLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSatelliteEventLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SatelliteEventLog model
+   */
+  readonly fields: SatelliteEventLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SatelliteEventLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SatelliteEventLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    project<T extends SatelliteProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SatelliteProjectDefaultArgs<ExtArgs>>): Prisma__SatelliteProjectClient<$Result.GetResult<Prisma.$SatelliteProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SatelliteEventLog model
+   */
+  interface SatelliteEventLogFieldRefs {
+    readonly id: FieldRef<"SatelliteEventLog", 'String'>
+    readonly projectId: FieldRef<"SatelliteEventLog", 'String'>
+    readonly eventType: FieldRef<"SatelliteEventLog", 'String'>
+    readonly severity: FieldRef<"SatelliteEventLog", 'String'>
+    readonly payloadJson: FieldRef<"SatelliteEventLog", 'Json'>
+    readonly nonce: FieldRef<"SatelliteEventLog", 'String'>
+    readonly isResolved: FieldRef<"SatelliteEventLog", 'Boolean'>
+    readonly createdAt: FieldRef<"SatelliteEventLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SatelliteEventLog findUnique
+   */
+  export type SatelliteEventLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteEventLog
+     */
+    select?: SatelliteEventLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteEventLog
+     */
+    omit?: SatelliteEventLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteEventLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SatelliteEventLog to fetch.
+     */
+    where: SatelliteEventLogWhereUniqueInput
+  }
+
+  /**
+   * SatelliteEventLog findUniqueOrThrow
+   */
+  export type SatelliteEventLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteEventLog
+     */
+    select?: SatelliteEventLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteEventLog
+     */
+    omit?: SatelliteEventLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteEventLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SatelliteEventLog to fetch.
+     */
+    where: SatelliteEventLogWhereUniqueInput
+  }
+
+  /**
+   * SatelliteEventLog findFirst
+   */
+  export type SatelliteEventLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteEventLog
+     */
+    select?: SatelliteEventLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteEventLog
+     */
+    omit?: SatelliteEventLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteEventLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SatelliteEventLog to fetch.
+     */
+    where?: SatelliteEventLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SatelliteEventLogs to fetch.
+     */
+    orderBy?: SatelliteEventLogOrderByWithRelationInput | SatelliteEventLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SatelliteEventLogs.
+     */
+    cursor?: SatelliteEventLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SatelliteEventLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SatelliteEventLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SatelliteEventLogs.
+     */
+    distinct?: SatelliteEventLogScalarFieldEnum | SatelliteEventLogScalarFieldEnum[]
+  }
+
+  /**
+   * SatelliteEventLog findFirstOrThrow
+   */
+  export type SatelliteEventLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteEventLog
+     */
+    select?: SatelliteEventLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteEventLog
+     */
+    omit?: SatelliteEventLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteEventLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SatelliteEventLog to fetch.
+     */
+    where?: SatelliteEventLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SatelliteEventLogs to fetch.
+     */
+    orderBy?: SatelliteEventLogOrderByWithRelationInput | SatelliteEventLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SatelliteEventLogs.
+     */
+    cursor?: SatelliteEventLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SatelliteEventLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SatelliteEventLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SatelliteEventLogs.
+     */
+    distinct?: SatelliteEventLogScalarFieldEnum | SatelliteEventLogScalarFieldEnum[]
+  }
+
+  /**
+   * SatelliteEventLog findMany
+   */
+  export type SatelliteEventLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteEventLog
+     */
+    select?: SatelliteEventLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteEventLog
+     */
+    omit?: SatelliteEventLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteEventLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SatelliteEventLogs to fetch.
+     */
+    where?: SatelliteEventLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SatelliteEventLogs to fetch.
+     */
+    orderBy?: SatelliteEventLogOrderByWithRelationInput | SatelliteEventLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SatelliteEventLogs.
+     */
+    cursor?: SatelliteEventLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SatelliteEventLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SatelliteEventLogs.
+     */
+    skip?: number
+    distinct?: SatelliteEventLogScalarFieldEnum | SatelliteEventLogScalarFieldEnum[]
+  }
+
+  /**
+   * SatelliteEventLog create
+   */
+  export type SatelliteEventLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteEventLog
+     */
+    select?: SatelliteEventLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteEventLog
+     */
+    omit?: SatelliteEventLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteEventLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SatelliteEventLog.
+     */
+    data: XOR<SatelliteEventLogCreateInput, SatelliteEventLogUncheckedCreateInput>
+  }
+
+  /**
+   * SatelliteEventLog createMany
+   */
+  export type SatelliteEventLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SatelliteEventLogs.
+     */
+    data: SatelliteEventLogCreateManyInput | SatelliteEventLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SatelliteEventLog createManyAndReturn
+   */
+  export type SatelliteEventLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteEventLog
+     */
+    select?: SatelliteEventLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteEventLog
+     */
+    omit?: SatelliteEventLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many SatelliteEventLogs.
+     */
+    data: SatelliteEventLogCreateManyInput | SatelliteEventLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteEventLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SatelliteEventLog update
+   */
+  export type SatelliteEventLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteEventLog
+     */
+    select?: SatelliteEventLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteEventLog
+     */
+    omit?: SatelliteEventLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteEventLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SatelliteEventLog.
+     */
+    data: XOR<SatelliteEventLogUpdateInput, SatelliteEventLogUncheckedUpdateInput>
+    /**
+     * Choose, which SatelliteEventLog to update.
+     */
+    where: SatelliteEventLogWhereUniqueInput
+  }
+
+  /**
+   * SatelliteEventLog updateMany
+   */
+  export type SatelliteEventLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SatelliteEventLogs.
+     */
+    data: XOR<SatelliteEventLogUpdateManyMutationInput, SatelliteEventLogUncheckedUpdateManyInput>
+    /**
+     * Filter which SatelliteEventLogs to update
+     */
+    where?: SatelliteEventLogWhereInput
+    /**
+     * Limit how many SatelliteEventLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SatelliteEventLog updateManyAndReturn
+   */
+  export type SatelliteEventLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteEventLog
+     */
+    select?: SatelliteEventLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteEventLog
+     */
+    omit?: SatelliteEventLogOmit<ExtArgs> | null
+    /**
+     * The data used to update SatelliteEventLogs.
+     */
+    data: XOR<SatelliteEventLogUpdateManyMutationInput, SatelliteEventLogUncheckedUpdateManyInput>
+    /**
+     * Filter which SatelliteEventLogs to update
+     */
+    where?: SatelliteEventLogWhereInput
+    /**
+     * Limit how many SatelliteEventLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteEventLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SatelliteEventLog upsert
+   */
+  export type SatelliteEventLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteEventLog
+     */
+    select?: SatelliteEventLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteEventLog
+     */
+    omit?: SatelliteEventLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteEventLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SatelliteEventLog to update in case it exists.
+     */
+    where: SatelliteEventLogWhereUniqueInput
+    /**
+     * In case the SatelliteEventLog found by the `where` argument doesn't exist, create a new SatelliteEventLog with this data.
+     */
+    create: XOR<SatelliteEventLogCreateInput, SatelliteEventLogUncheckedCreateInput>
+    /**
+     * In case the SatelliteEventLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SatelliteEventLogUpdateInput, SatelliteEventLogUncheckedUpdateInput>
+  }
+
+  /**
+   * SatelliteEventLog delete
+   */
+  export type SatelliteEventLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteEventLog
+     */
+    select?: SatelliteEventLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteEventLog
+     */
+    omit?: SatelliteEventLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteEventLogInclude<ExtArgs> | null
+    /**
+     * Filter which SatelliteEventLog to delete.
+     */
+    where: SatelliteEventLogWhereUniqueInput
+  }
+
+  /**
+   * SatelliteEventLog deleteMany
+   */
+  export type SatelliteEventLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SatelliteEventLogs to delete
+     */
+    where?: SatelliteEventLogWhereInput
+    /**
+     * Limit how many SatelliteEventLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SatelliteEventLog without action
+   */
+  export type SatelliteEventLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SatelliteEventLog
+     */
+    select?: SatelliteEventLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SatelliteEventLog
+     */
+    omit?: SatelliteEventLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SatelliteEventLogInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -10471,12 +16971,120 @@ export namespace Prisma {
   export type LeadScalarFieldEnum = (typeof LeadScalarFieldEnum)[keyof typeof LeadScalarFieldEnum]
 
 
+  export const Taxonomy_nodesScalarFieldEnum: {
+    uid: 'uid',
+    primary_parent_uid: 'primary_parent_uid',
+    secondary_parent_uids: 'secondary_parent_uids',
+    tree_path: 'tree_path',
+    level: 'level',
+    node_type: 'node_type',
+    version_added: 'version_added',
+    lifecycle_stage: 'lifecycle_stage',
+    replaced_by_uid: 'replaced_by_uid',
+    review_date: 'review_date',
+    slug: 'slug',
+    title: 'title',
+    semantic_summary: 'semantic_summary',
+    synonyms: 'synonyms',
+    negative_keywords: 'negative_keywords',
+    artifact: 'artifact',
+    kpi: 'kpi',
+    pricing_model: 'pricing_model',
+    tier: 'tier',
+    allowed_facets: 'allowed_facets',
+    prerequisite_uids: 'prerequisite_uids',
+    upsell_uids: 'upsell_uids',
+    includes_uids: 'includes_uids',
+    price_from_kopecks: 'price_from_kopecks',
+    duration_days: 'duration_days',
+    is_featured: 'is_featured',
+    created_at: 'created_at',
+    updated_at: 'updated_at',
+    sort_order: 'sort_order',
+    deleted_at: 'deleted_at',
+    seo_title: 'seo_title',
+    seo_description: 'seo_description',
+    og_image: 'og_image',
+    no_index: 'no_index'
+  };
+
+  export type Taxonomy_nodesScalarFieldEnum = (typeof Taxonomy_nodesScalarFieldEnum)[keyof typeof Taxonomy_nodesScalarFieldEnum]
+
+
+  export const ConsentLogScalarFieldEnum: {
+    id: 'id',
+    subject: 'subject',
+    purpose: 'purpose',
+    documentVersion: 'documentVersion',
+    createdAt: 'createdAt'
+  };
+
+  export type ConsentLogScalarFieldEnum = (typeof ConsentLogScalarFieldEnum)[keyof typeof ConsentLogScalarFieldEnum]
+
+
+  export const LeadOutboxScalarFieldEnum: {
+    id: 'id',
+    leadId: 'leadId',
+    status: 'status',
+    attempts: 'attempts',
+    availableAt: 'availableAt',
+    processedAt: 'processedAt',
+    lastError: 'lastError',
+    payloadJson: 'payloadJson',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type LeadOutboxScalarFieldEnum = (typeof LeadOutboxScalarFieldEnum)[keyof typeof LeadOutboxScalarFieldEnum]
+
+
+  export const SatelliteProjectScalarFieldEnum: {
+    id: 'id',
+    slug: 'slug',
+    name: 'name',
+    domain: 'domain',
+    apiKeyHash: 'apiKeyHash',
+    webhookSecret: 'webhookSecret',
+    isActive: 'isActive',
+    preset: 'preset',
+    healthStatus: 'healthStatus',
+    lastHeartbeatAt: 'lastHeartbeatAt',
+    dbLatencyMs: 'dbLatencyMs',
+    currentReleaseSha: 'currentReleaseSha',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SatelliteProjectScalarFieldEnum = (typeof SatelliteProjectScalarFieldEnum)[keyof typeof SatelliteProjectScalarFieldEnum]
+
+
+  export const SatelliteEventLogScalarFieldEnum: {
+    id: 'id',
+    projectId: 'projectId',
+    eventType: 'eventType',
+    severity: 'severity',
+    payloadJson: 'payloadJson',
+    nonce: 'nonce',
+    isResolved: 'isResolved',
+    createdAt: 'createdAt'
+  };
+
+  export type SatelliteEventLogScalarFieldEnum = (typeof SatelliteEventLogScalarFieldEnum)[keyof typeof SatelliteEventLogScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
   };
 
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const QueryMode: {
@@ -10493,6 +17101,15 @@ export namespace Prisma {
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   /**
@@ -10546,6 +17163,34 @@ export namespace Prisma {
    * Reference to a field of type 'Boolean'
    */
   export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'HealthStatus'
+   */
+  export type EnumHealthStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HealthStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'HealthStatus[]'
+   */
+  export type ListEnumHealthStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HealthStatus[]'>
     
 
 
@@ -11099,6 +17744,521 @@ export namespace Prisma {
     serviceSlug?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     message?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Lead"> | Date | string
+  }
+
+  export type taxonomy_nodesWhereInput = {
+    AND?: taxonomy_nodesWhereInput | taxonomy_nodesWhereInput[]
+    OR?: taxonomy_nodesWhereInput[]
+    NOT?: taxonomy_nodesWhereInput | taxonomy_nodesWhereInput[]
+    uid?: StringFilter<"taxonomy_nodes"> | string
+    primary_parent_uid?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    secondary_parent_uids?: JsonFilter<"taxonomy_nodes">
+    tree_path?: StringFilter<"taxonomy_nodes"> | string
+    level?: IntFilter<"taxonomy_nodes"> | number
+    node_type?: StringFilter<"taxonomy_nodes"> | string
+    version_added?: StringFilter<"taxonomy_nodes"> | string
+    lifecycle_stage?: StringFilter<"taxonomy_nodes"> | string
+    replaced_by_uid?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    review_date?: StringFilter<"taxonomy_nodes"> | string
+    slug?: StringFilter<"taxonomy_nodes"> | string
+    title?: StringFilter<"taxonomy_nodes"> | string
+    semantic_summary?: StringFilter<"taxonomy_nodes"> | string
+    synonyms?: JsonFilter<"taxonomy_nodes">
+    negative_keywords?: JsonFilter<"taxonomy_nodes">
+    artifact?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    kpi?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    pricing_model?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    tier?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    allowed_facets?: JsonFilter<"taxonomy_nodes">
+    prerequisite_uids?: JsonFilter<"taxonomy_nodes">
+    upsell_uids?: JsonFilter<"taxonomy_nodes">
+    includes_uids?: JsonFilter<"taxonomy_nodes">
+    price_from_kopecks?: IntNullableFilter<"taxonomy_nodes"> | number | null
+    duration_days?: IntNullableFilter<"taxonomy_nodes"> | number | null
+    is_featured?: BoolFilter<"taxonomy_nodes"> | boolean
+    created_at?: DateTimeFilter<"taxonomy_nodes"> | Date | string
+    updated_at?: DateTimeFilter<"taxonomy_nodes"> | Date | string
+    sort_order?: IntFilter<"taxonomy_nodes"> | number
+    deleted_at?: DateTimeNullableFilter<"taxonomy_nodes"> | Date | string | null
+    seo_title?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    seo_description?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    og_image?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    no_index?: BoolFilter<"taxonomy_nodes"> | boolean
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: XOR<Taxonomy_nodesNullableScalarRelationFilter, taxonomy_nodesWhereInput> | null
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: Taxonomy_nodesListRelationFilter
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: XOR<Taxonomy_nodesNullableScalarRelationFilter, taxonomy_nodesWhereInput> | null
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: Taxonomy_nodesListRelationFilter
+  }
+
+  export type taxonomy_nodesOrderByWithRelationInput = {
+    uid?: SortOrder
+    primary_parent_uid?: SortOrderInput | SortOrder
+    secondary_parent_uids?: SortOrder
+    tree_path?: SortOrder
+    level?: SortOrder
+    node_type?: SortOrder
+    version_added?: SortOrder
+    lifecycle_stage?: SortOrder
+    replaced_by_uid?: SortOrderInput | SortOrder
+    review_date?: SortOrder
+    slug?: SortOrder
+    title?: SortOrder
+    semantic_summary?: SortOrder
+    synonyms?: SortOrder
+    negative_keywords?: SortOrder
+    artifact?: SortOrderInput | SortOrder
+    kpi?: SortOrderInput | SortOrder
+    pricing_model?: SortOrderInput | SortOrder
+    tier?: SortOrderInput | SortOrder
+    allowed_facets?: SortOrder
+    prerequisite_uids?: SortOrder
+    upsell_uids?: SortOrder
+    includes_uids?: SortOrder
+    price_from_kopecks?: SortOrderInput | SortOrder
+    duration_days?: SortOrderInput | SortOrder
+    is_featured?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    sort_order?: SortOrder
+    deleted_at?: SortOrderInput | SortOrder
+    seo_title?: SortOrderInput | SortOrder
+    seo_description?: SortOrderInput | SortOrder
+    og_image?: SortOrderInput | SortOrder
+    no_index?: SortOrder
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesOrderByWithRelationInput
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesOrderByRelationAggregateInput
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesOrderByWithRelationInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesOrderByRelationAggregateInput
+  }
+
+  export type taxonomy_nodesWhereUniqueInput = Prisma.AtLeast<{
+    uid?: string
+    slug?: string
+    AND?: taxonomy_nodesWhereInput | taxonomy_nodesWhereInput[]
+    OR?: taxonomy_nodesWhereInput[]
+    NOT?: taxonomy_nodesWhereInput | taxonomy_nodesWhereInput[]
+    primary_parent_uid?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    secondary_parent_uids?: JsonFilter<"taxonomy_nodes">
+    tree_path?: StringFilter<"taxonomy_nodes"> | string
+    level?: IntFilter<"taxonomy_nodes"> | number
+    node_type?: StringFilter<"taxonomy_nodes"> | string
+    version_added?: StringFilter<"taxonomy_nodes"> | string
+    lifecycle_stage?: StringFilter<"taxonomy_nodes"> | string
+    replaced_by_uid?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    review_date?: StringFilter<"taxonomy_nodes"> | string
+    title?: StringFilter<"taxonomy_nodes"> | string
+    semantic_summary?: StringFilter<"taxonomy_nodes"> | string
+    synonyms?: JsonFilter<"taxonomy_nodes">
+    negative_keywords?: JsonFilter<"taxonomy_nodes">
+    artifact?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    kpi?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    pricing_model?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    tier?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    allowed_facets?: JsonFilter<"taxonomy_nodes">
+    prerequisite_uids?: JsonFilter<"taxonomy_nodes">
+    upsell_uids?: JsonFilter<"taxonomy_nodes">
+    includes_uids?: JsonFilter<"taxonomy_nodes">
+    price_from_kopecks?: IntNullableFilter<"taxonomy_nodes"> | number | null
+    duration_days?: IntNullableFilter<"taxonomy_nodes"> | number | null
+    is_featured?: BoolFilter<"taxonomy_nodes"> | boolean
+    created_at?: DateTimeFilter<"taxonomy_nodes"> | Date | string
+    updated_at?: DateTimeFilter<"taxonomy_nodes"> | Date | string
+    sort_order?: IntFilter<"taxonomy_nodes"> | number
+    deleted_at?: DateTimeNullableFilter<"taxonomy_nodes"> | Date | string | null
+    seo_title?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    seo_description?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    og_image?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    no_index?: BoolFilter<"taxonomy_nodes"> | boolean
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: XOR<Taxonomy_nodesNullableScalarRelationFilter, taxonomy_nodesWhereInput> | null
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: Taxonomy_nodesListRelationFilter
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: XOR<Taxonomy_nodesNullableScalarRelationFilter, taxonomy_nodesWhereInput> | null
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: Taxonomy_nodesListRelationFilter
+  }, "uid" | "slug">
+
+  export type taxonomy_nodesOrderByWithAggregationInput = {
+    uid?: SortOrder
+    primary_parent_uid?: SortOrderInput | SortOrder
+    secondary_parent_uids?: SortOrder
+    tree_path?: SortOrder
+    level?: SortOrder
+    node_type?: SortOrder
+    version_added?: SortOrder
+    lifecycle_stage?: SortOrder
+    replaced_by_uid?: SortOrderInput | SortOrder
+    review_date?: SortOrder
+    slug?: SortOrder
+    title?: SortOrder
+    semantic_summary?: SortOrder
+    synonyms?: SortOrder
+    negative_keywords?: SortOrder
+    artifact?: SortOrderInput | SortOrder
+    kpi?: SortOrderInput | SortOrder
+    pricing_model?: SortOrderInput | SortOrder
+    tier?: SortOrderInput | SortOrder
+    allowed_facets?: SortOrder
+    prerequisite_uids?: SortOrder
+    upsell_uids?: SortOrder
+    includes_uids?: SortOrder
+    price_from_kopecks?: SortOrderInput | SortOrder
+    duration_days?: SortOrderInput | SortOrder
+    is_featured?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    sort_order?: SortOrder
+    deleted_at?: SortOrderInput | SortOrder
+    seo_title?: SortOrderInput | SortOrder
+    seo_description?: SortOrderInput | SortOrder
+    og_image?: SortOrderInput | SortOrder
+    no_index?: SortOrder
+    _count?: taxonomy_nodesCountOrderByAggregateInput
+    _avg?: taxonomy_nodesAvgOrderByAggregateInput
+    _max?: taxonomy_nodesMaxOrderByAggregateInput
+    _min?: taxonomy_nodesMinOrderByAggregateInput
+    _sum?: taxonomy_nodesSumOrderByAggregateInput
+  }
+
+  export type taxonomy_nodesScalarWhereWithAggregatesInput = {
+    AND?: taxonomy_nodesScalarWhereWithAggregatesInput | taxonomy_nodesScalarWhereWithAggregatesInput[]
+    OR?: taxonomy_nodesScalarWhereWithAggregatesInput[]
+    NOT?: taxonomy_nodesScalarWhereWithAggregatesInput | taxonomy_nodesScalarWhereWithAggregatesInput[]
+    uid?: StringWithAggregatesFilter<"taxonomy_nodes"> | string
+    primary_parent_uid?: StringNullableWithAggregatesFilter<"taxonomy_nodes"> | string | null
+    secondary_parent_uids?: JsonWithAggregatesFilter<"taxonomy_nodes">
+    tree_path?: StringWithAggregatesFilter<"taxonomy_nodes"> | string
+    level?: IntWithAggregatesFilter<"taxonomy_nodes"> | number
+    node_type?: StringWithAggregatesFilter<"taxonomy_nodes"> | string
+    version_added?: StringWithAggregatesFilter<"taxonomy_nodes"> | string
+    lifecycle_stage?: StringWithAggregatesFilter<"taxonomy_nodes"> | string
+    replaced_by_uid?: StringNullableWithAggregatesFilter<"taxonomy_nodes"> | string | null
+    review_date?: StringWithAggregatesFilter<"taxonomy_nodes"> | string
+    slug?: StringWithAggregatesFilter<"taxonomy_nodes"> | string
+    title?: StringWithAggregatesFilter<"taxonomy_nodes"> | string
+    semantic_summary?: StringWithAggregatesFilter<"taxonomy_nodes"> | string
+    synonyms?: JsonWithAggregatesFilter<"taxonomy_nodes">
+    negative_keywords?: JsonWithAggregatesFilter<"taxonomy_nodes">
+    artifact?: StringNullableWithAggregatesFilter<"taxonomy_nodes"> | string | null
+    kpi?: StringNullableWithAggregatesFilter<"taxonomy_nodes"> | string | null
+    pricing_model?: StringNullableWithAggregatesFilter<"taxonomy_nodes"> | string | null
+    tier?: StringNullableWithAggregatesFilter<"taxonomy_nodes"> | string | null
+    allowed_facets?: JsonWithAggregatesFilter<"taxonomy_nodes">
+    prerequisite_uids?: JsonWithAggregatesFilter<"taxonomy_nodes">
+    upsell_uids?: JsonWithAggregatesFilter<"taxonomy_nodes">
+    includes_uids?: JsonWithAggregatesFilter<"taxonomy_nodes">
+    price_from_kopecks?: IntNullableWithAggregatesFilter<"taxonomy_nodes"> | number | null
+    duration_days?: IntNullableWithAggregatesFilter<"taxonomy_nodes"> | number | null
+    is_featured?: BoolWithAggregatesFilter<"taxonomy_nodes"> | boolean
+    created_at?: DateTimeWithAggregatesFilter<"taxonomy_nodes"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"taxonomy_nodes"> | Date | string
+    sort_order?: IntWithAggregatesFilter<"taxonomy_nodes"> | number
+    deleted_at?: DateTimeNullableWithAggregatesFilter<"taxonomy_nodes"> | Date | string | null
+    seo_title?: StringNullableWithAggregatesFilter<"taxonomy_nodes"> | string | null
+    seo_description?: StringNullableWithAggregatesFilter<"taxonomy_nodes"> | string | null
+    og_image?: StringNullableWithAggregatesFilter<"taxonomy_nodes"> | string | null
+    no_index?: BoolWithAggregatesFilter<"taxonomy_nodes"> | boolean
+  }
+
+  export type ConsentLogWhereInput = {
+    AND?: ConsentLogWhereInput | ConsentLogWhereInput[]
+    OR?: ConsentLogWhereInput[]
+    NOT?: ConsentLogWhereInput | ConsentLogWhereInput[]
+    id?: StringFilter<"ConsentLog"> | string
+    subject?: StringFilter<"ConsentLog"> | string
+    purpose?: StringFilter<"ConsentLog"> | string
+    documentVersion?: StringFilter<"ConsentLog"> | string
+    createdAt?: DateTimeFilter<"ConsentLog"> | Date | string
+  }
+
+  export type ConsentLogOrderByWithRelationInput = {
+    id?: SortOrder
+    subject?: SortOrder
+    purpose?: SortOrder
+    documentVersion?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ConsentLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ConsentLogWhereInput | ConsentLogWhereInput[]
+    OR?: ConsentLogWhereInput[]
+    NOT?: ConsentLogWhereInput | ConsentLogWhereInput[]
+    subject?: StringFilter<"ConsentLog"> | string
+    purpose?: StringFilter<"ConsentLog"> | string
+    documentVersion?: StringFilter<"ConsentLog"> | string
+    createdAt?: DateTimeFilter<"ConsentLog"> | Date | string
+  }, "id">
+
+  export type ConsentLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    subject?: SortOrder
+    purpose?: SortOrder
+    documentVersion?: SortOrder
+    createdAt?: SortOrder
+    _count?: ConsentLogCountOrderByAggregateInput
+    _max?: ConsentLogMaxOrderByAggregateInput
+    _min?: ConsentLogMinOrderByAggregateInput
+  }
+
+  export type ConsentLogScalarWhereWithAggregatesInput = {
+    AND?: ConsentLogScalarWhereWithAggregatesInput | ConsentLogScalarWhereWithAggregatesInput[]
+    OR?: ConsentLogScalarWhereWithAggregatesInput[]
+    NOT?: ConsentLogScalarWhereWithAggregatesInput | ConsentLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ConsentLog"> | string
+    subject?: StringWithAggregatesFilter<"ConsentLog"> | string
+    purpose?: StringWithAggregatesFilter<"ConsentLog"> | string
+    documentVersion?: StringWithAggregatesFilter<"ConsentLog"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ConsentLog"> | Date | string
+  }
+
+  export type LeadOutboxWhereInput = {
+    AND?: LeadOutboxWhereInput | LeadOutboxWhereInput[]
+    OR?: LeadOutboxWhereInput[]
+    NOT?: LeadOutboxWhereInput | LeadOutboxWhereInput[]
+    id?: StringFilter<"LeadOutbox"> | string
+    leadId?: StringFilter<"LeadOutbox"> | string
+    status?: StringFilter<"LeadOutbox"> | string
+    attempts?: IntFilter<"LeadOutbox"> | number
+    availableAt?: DateTimeFilter<"LeadOutbox"> | Date | string
+    processedAt?: DateTimeNullableFilter<"LeadOutbox"> | Date | string | null
+    lastError?: StringNullableFilter<"LeadOutbox"> | string | null
+    payloadJson?: JsonFilter<"LeadOutbox">
+    createdAt?: DateTimeFilter<"LeadOutbox"> | Date | string
+    updatedAt?: DateTimeFilter<"LeadOutbox"> | Date | string
+  }
+
+  export type LeadOutboxOrderByWithRelationInput = {
+    id?: SortOrder
+    leadId?: SortOrder
+    status?: SortOrder
+    attempts?: SortOrder
+    availableAt?: SortOrder
+    processedAt?: SortOrderInput | SortOrder
+    lastError?: SortOrderInput | SortOrder
+    payloadJson?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeadOutboxWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LeadOutboxWhereInput | LeadOutboxWhereInput[]
+    OR?: LeadOutboxWhereInput[]
+    NOT?: LeadOutboxWhereInput | LeadOutboxWhereInput[]
+    leadId?: StringFilter<"LeadOutbox"> | string
+    status?: StringFilter<"LeadOutbox"> | string
+    attempts?: IntFilter<"LeadOutbox"> | number
+    availableAt?: DateTimeFilter<"LeadOutbox"> | Date | string
+    processedAt?: DateTimeNullableFilter<"LeadOutbox"> | Date | string | null
+    lastError?: StringNullableFilter<"LeadOutbox"> | string | null
+    payloadJson?: JsonFilter<"LeadOutbox">
+    createdAt?: DateTimeFilter<"LeadOutbox"> | Date | string
+    updatedAt?: DateTimeFilter<"LeadOutbox"> | Date | string
+  }, "id">
+
+  export type LeadOutboxOrderByWithAggregationInput = {
+    id?: SortOrder
+    leadId?: SortOrder
+    status?: SortOrder
+    attempts?: SortOrder
+    availableAt?: SortOrder
+    processedAt?: SortOrderInput | SortOrder
+    lastError?: SortOrderInput | SortOrder
+    payloadJson?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: LeadOutboxCountOrderByAggregateInput
+    _avg?: LeadOutboxAvgOrderByAggregateInput
+    _max?: LeadOutboxMaxOrderByAggregateInput
+    _min?: LeadOutboxMinOrderByAggregateInput
+    _sum?: LeadOutboxSumOrderByAggregateInput
+  }
+
+  export type LeadOutboxScalarWhereWithAggregatesInput = {
+    AND?: LeadOutboxScalarWhereWithAggregatesInput | LeadOutboxScalarWhereWithAggregatesInput[]
+    OR?: LeadOutboxScalarWhereWithAggregatesInput[]
+    NOT?: LeadOutboxScalarWhereWithAggregatesInput | LeadOutboxScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LeadOutbox"> | string
+    leadId?: StringWithAggregatesFilter<"LeadOutbox"> | string
+    status?: StringWithAggregatesFilter<"LeadOutbox"> | string
+    attempts?: IntWithAggregatesFilter<"LeadOutbox"> | number
+    availableAt?: DateTimeWithAggregatesFilter<"LeadOutbox"> | Date | string
+    processedAt?: DateTimeNullableWithAggregatesFilter<"LeadOutbox"> | Date | string | null
+    lastError?: StringNullableWithAggregatesFilter<"LeadOutbox"> | string | null
+    payloadJson?: JsonWithAggregatesFilter<"LeadOutbox">
+    createdAt?: DateTimeWithAggregatesFilter<"LeadOutbox"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"LeadOutbox"> | Date | string
+  }
+
+  export type SatelliteProjectWhereInput = {
+    AND?: SatelliteProjectWhereInput | SatelliteProjectWhereInput[]
+    OR?: SatelliteProjectWhereInput[]
+    NOT?: SatelliteProjectWhereInput | SatelliteProjectWhereInput[]
+    id?: StringFilter<"SatelliteProject"> | string
+    slug?: StringFilter<"SatelliteProject"> | string
+    name?: StringFilter<"SatelliteProject"> | string
+    domain?: StringNullableFilter<"SatelliteProject"> | string | null
+    apiKeyHash?: StringFilter<"SatelliteProject"> | string
+    webhookSecret?: StringFilter<"SatelliteProject"> | string
+    isActive?: BoolFilter<"SatelliteProject"> | boolean
+    preset?: StringFilter<"SatelliteProject"> | string
+    healthStatus?: EnumHealthStatusFilter<"SatelliteProject"> | $Enums.HealthStatus
+    lastHeartbeatAt?: DateTimeNullableFilter<"SatelliteProject"> | Date | string | null
+    dbLatencyMs?: IntNullableFilter<"SatelliteProject"> | number | null
+    currentReleaseSha?: StringNullableFilter<"SatelliteProject"> | string | null
+    createdAt?: DateTimeFilter<"SatelliteProject"> | Date | string
+    updatedAt?: DateTimeFilter<"SatelliteProject"> | Date | string
+    events?: SatelliteEventLogListRelationFilter
+  }
+
+  export type SatelliteProjectOrderByWithRelationInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    name?: SortOrder
+    domain?: SortOrderInput | SortOrder
+    apiKeyHash?: SortOrder
+    webhookSecret?: SortOrder
+    isActive?: SortOrder
+    preset?: SortOrder
+    healthStatus?: SortOrder
+    lastHeartbeatAt?: SortOrderInput | SortOrder
+    dbLatencyMs?: SortOrderInput | SortOrder
+    currentReleaseSha?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    events?: SatelliteEventLogOrderByRelationAggregateInput
+  }
+
+  export type SatelliteProjectWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    slug?: string
+    apiKeyHash?: string
+    AND?: SatelliteProjectWhereInput | SatelliteProjectWhereInput[]
+    OR?: SatelliteProjectWhereInput[]
+    NOT?: SatelliteProjectWhereInput | SatelliteProjectWhereInput[]
+    name?: StringFilter<"SatelliteProject"> | string
+    domain?: StringNullableFilter<"SatelliteProject"> | string | null
+    webhookSecret?: StringFilter<"SatelliteProject"> | string
+    isActive?: BoolFilter<"SatelliteProject"> | boolean
+    preset?: StringFilter<"SatelliteProject"> | string
+    healthStatus?: EnumHealthStatusFilter<"SatelliteProject"> | $Enums.HealthStatus
+    lastHeartbeatAt?: DateTimeNullableFilter<"SatelliteProject"> | Date | string | null
+    dbLatencyMs?: IntNullableFilter<"SatelliteProject"> | number | null
+    currentReleaseSha?: StringNullableFilter<"SatelliteProject"> | string | null
+    createdAt?: DateTimeFilter<"SatelliteProject"> | Date | string
+    updatedAt?: DateTimeFilter<"SatelliteProject"> | Date | string
+    events?: SatelliteEventLogListRelationFilter
+  }, "id" | "slug" | "apiKeyHash">
+
+  export type SatelliteProjectOrderByWithAggregationInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    name?: SortOrder
+    domain?: SortOrderInput | SortOrder
+    apiKeyHash?: SortOrder
+    webhookSecret?: SortOrder
+    isActive?: SortOrder
+    preset?: SortOrder
+    healthStatus?: SortOrder
+    lastHeartbeatAt?: SortOrderInput | SortOrder
+    dbLatencyMs?: SortOrderInput | SortOrder
+    currentReleaseSha?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SatelliteProjectCountOrderByAggregateInput
+    _avg?: SatelliteProjectAvgOrderByAggregateInput
+    _max?: SatelliteProjectMaxOrderByAggregateInput
+    _min?: SatelliteProjectMinOrderByAggregateInput
+    _sum?: SatelliteProjectSumOrderByAggregateInput
+  }
+
+  export type SatelliteProjectScalarWhereWithAggregatesInput = {
+    AND?: SatelliteProjectScalarWhereWithAggregatesInput | SatelliteProjectScalarWhereWithAggregatesInput[]
+    OR?: SatelliteProjectScalarWhereWithAggregatesInput[]
+    NOT?: SatelliteProjectScalarWhereWithAggregatesInput | SatelliteProjectScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SatelliteProject"> | string
+    slug?: StringWithAggregatesFilter<"SatelliteProject"> | string
+    name?: StringWithAggregatesFilter<"SatelliteProject"> | string
+    domain?: StringNullableWithAggregatesFilter<"SatelliteProject"> | string | null
+    apiKeyHash?: StringWithAggregatesFilter<"SatelliteProject"> | string
+    webhookSecret?: StringWithAggregatesFilter<"SatelliteProject"> | string
+    isActive?: BoolWithAggregatesFilter<"SatelliteProject"> | boolean
+    preset?: StringWithAggregatesFilter<"SatelliteProject"> | string
+    healthStatus?: EnumHealthStatusWithAggregatesFilter<"SatelliteProject"> | $Enums.HealthStatus
+    lastHeartbeatAt?: DateTimeNullableWithAggregatesFilter<"SatelliteProject"> | Date | string | null
+    dbLatencyMs?: IntNullableWithAggregatesFilter<"SatelliteProject"> | number | null
+    currentReleaseSha?: StringNullableWithAggregatesFilter<"SatelliteProject"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SatelliteProject"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SatelliteProject"> | Date | string
+  }
+
+  export type SatelliteEventLogWhereInput = {
+    AND?: SatelliteEventLogWhereInput | SatelliteEventLogWhereInput[]
+    OR?: SatelliteEventLogWhereInput[]
+    NOT?: SatelliteEventLogWhereInput | SatelliteEventLogWhereInput[]
+    id?: StringFilter<"SatelliteEventLog"> | string
+    projectId?: StringFilter<"SatelliteEventLog"> | string
+    eventType?: StringFilter<"SatelliteEventLog"> | string
+    severity?: StringFilter<"SatelliteEventLog"> | string
+    payloadJson?: JsonFilter<"SatelliteEventLog">
+    nonce?: StringFilter<"SatelliteEventLog"> | string
+    isResolved?: BoolFilter<"SatelliteEventLog"> | boolean
+    createdAt?: DateTimeFilter<"SatelliteEventLog"> | Date | string
+    project?: XOR<SatelliteProjectScalarRelationFilter, SatelliteProjectWhereInput>
+  }
+
+  export type SatelliteEventLogOrderByWithRelationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    payloadJson?: SortOrder
+    nonce?: SortOrder
+    isResolved?: SortOrder
+    createdAt?: SortOrder
+    project?: SatelliteProjectOrderByWithRelationInput
+  }
+
+  export type SatelliteEventLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    projectId_nonce?: SatelliteEventLogProjectIdNonceCompoundUniqueInput
+    AND?: SatelliteEventLogWhereInput | SatelliteEventLogWhereInput[]
+    OR?: SatelliteEventLogWhereInput[]
+    NOT?: SatelliteEventLogWhereInput | SatelliteEventLogWhereInput[]
+    projectId?: StringFilter<"SatelliteEventLog"> | string
+    eventType?: StringFilter<"SatelliteEventLog"> | string
+    severity?: StringFilter<"SatelliteEventLog"> | string
+    payloadJson?: JsonFilter<"SatelliteEventLog">
+    nonce?: StringFilter<"SatelliteEventLog"> | string
+    isResolved?: BoolFilter<"SatelliteEventLog"> | boolean
+    createdAt?: DateTimeFilter<"SatelliteEventLog"> | Date | string
+    project?: XOR<SatelliteProjectScalarRelationFilter, SatelliteProjectWhereInput>
+  }, "id" | "projectId_nonce">
+
+  export type SatelliteEventLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    payloadJson?: SortOrder
+    nonce?: SortOrder
+    isResolved?: SortOrder
+    createdAt?: SortOrder
+    _count?: SatelliteEventLogCountOrderByAggregateInput
+    _max?: SatelliteEventLogMaxOrderByAggregateInput
+    _min?: SatelliteEventLogMinOrderByAggregateInput
+  }
+
+  export type SatelliteEventLogScalarWhereWithAggregatesInput = {
+    AND?: SatelliteEventLogScalarWhereWithAggregatesInput | SatelliteEventLogScalarWhereWithAggregatesInput[]
+    OR?: SatelliteEventLogScalarWhereWithAggregatesInput[]
+    NOT?: SatelliteEventLogScalarWhereWithAggregatesInput | SatelliteEventLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SatelliteEventLog"> | string
+    projectId?: StringWithAggregatesFilter<"SatelliteEventLog"> | string
+    eventType?: StringWithAggregatesFilter<"SatelliteEventLog"> | string
+    severity?: StringWithAggregatesFilter<"SatelliteEventLog"> | string
+    payloadJson?: JsonWithAggregatesFilter<"SatelliteEventLog">
+    nonce?: StringWithAggregatesFilter<"SatelliteEventLog"> | string
+    isResolved?: BoolWithAggregatesFilter<"SatelliteEventLog"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"SatelliteEventLog"> | Date | string
   }
 
   export type PostCreateInput = {
@@ -11677,6 +18837,617 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type taxonomy_nodesCreateInput = {
+    uid: string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage?: string
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: string | null
+    kpi?: string | null
+    pricing_model?: string | null
+    tier?: string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: number | null
+    duration_days?: number | null
+    is_featured?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    sort_order?: number
+    deleted_at?: Date | string | null
+    seo_title?: string | null
+    seo_description?: string | null
+    og_image?: string | null
+    no_index?: boolean
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedOneWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedOneWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+  }
+
+  export type taxonomy_nodesUncheckedCreateInput = {
+    uid: string
+    primary_parent_uid?: string | null
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage?: string
+    replaced_by_uid?: string | null
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: string | null
+    kpi?: string | null
+    pricing_model?: string | null
+    tier?: string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: number | null
+    duration_days?: number | null
+    is_featured?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    sort_order?: number
+    deleted_at?: Date | string | null
+    seo_title?: string | null
+    seo_description?: string | null
+    og_image?: string | null
+    no_index?: boolean
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+  }
+
+  export type taxonomy_nodesUpdateInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUpdateOneWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUpdateOneWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput
+  }
+
+  export type taxonomy_nodesUncheckedUpdateInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    primary_parent_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    replaced_by_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput
+  }
+
+  export type taxonomy_nodesCreateManyInput = {
+    uid: string
+    primary_parent_uid?: string | null
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage?: string
+    replaced_by_uid?: string | null
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: string | null
+    kpi?: string | null
+    pricing_model?: string | null
+    tier?: string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: number | null
+    duration_days?: number | null
+    is_featured?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    sort_order?: number
+    deleted_at?: Date | string | null
+    seo_title?: string | null
+    seo_description?: string | null
+    og_image?: string | null
+    no_index?: boolean
+  }
+
+  export type taxonomy_nodesUpdateManyMutationInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type taxonomy_nodesUncheckedUpdateManyInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    primary_parent_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    replaced_by_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ConsentLogCreateInput = {
+    id?: string
+    subject: string
+    purpose: string
+    documentVersion: string
+    createdAt?: Date | string
+  }
+
+  export type ConsentLogUncheckedCreateInput = {
+    id?: string
+    subject: string
+    purpose: string
+    documentVersion: string
+    createdAt?: Date | string
+  }
+
+  export type ConsentLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    documentVersion?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConsentLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    documentVersion?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConsentLogCreateManyInput = {
+    id?: string
+    subject: string
+    purpose: string
+    documentVersion: string
+    createdAt?: Date | string
+  }
+
+  export type ConsentLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    documentVersion?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConsentLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    documentVersion?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadOutboxCreateInput = {
+    id?: string
+    leadId: string
+    status?: string
+    attempts?: number
+    availableAt?: Date | string
+    processedAt?: Date | string | null
+    lastError?: string | null
+    payloadJson: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeadOutboxUncheckedCreateInput = {
+    id?: string
+    leadId: string
+    status?: string
+    attempts?: number
+    availableAt?: Date | string
+    processedAt?: Date | string | null
+    lastError?: string | null
+    payloadJson: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeadOutboxUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    leadId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    availableAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadOutboxUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    leadId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    availableAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadOutboxCreateManyInput = {
+    id?: string
+    leadId: string
+    status?: string
+    attempts?: number
+    availableAt?: Date | string
+    processedAt?: Date | string | null
+    lastError?: string | null
+    payloadJson: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeadOutboxUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    leadId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    availableAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadOutboxUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    leadId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    availableAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SatelliteProjectCreateInput = {
+    id?: string
+    slug: string
+    name: string
+    domain?: string | null
+    apiKeyHash: string
+    webhookSecret: string
+    isActive?: boolean
+    preset?: string
+    healthStatus?: $Enums.HealthStatus
+    lastHeartbeatAt?: Date | string | null
+    dbLatencyMs?: number | null
+    currentReleaseSha?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: SatelliteEventLogCreateNestedManyWithoutProjectInput
+  }
+
+  export type SatelliteProjectUncheckedCreateInput = {
+    id?: string
+    slug: string
+    name: string
+    domain?: string | null
+    apiKeyHash: string
+    webhookSecret: string
+    isActive?: boolean
+    preset?: string
+    healthStatus?: $Enums.HealthStatus
+    lastHeartbeatAt?: Date | string | null
+    dbLatencyMs?: number | null
+    currentReleaseSha?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: SatelliteEventLogUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type SatelliteProjectUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: NullableStringFieldUpdateOperationsInput | string | null
+    apiKeyHash?: StringFieldUpdateOperationsInput | string
+    webhookSecret?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    preset?: StringFieldUpdateOperationsInput | string
+    healthStatus?: EnumHealthStatusFieldUpdateOperationsInput | $Enums.HealthStatus
+    lastHeartbeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dbLatencyMs?: NullableIntFieldUpdateOperationsInput | number | null
+    currentReleaseSha?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: SatelliteEventLogUpdateManyWithoutProjectNestedInput
+  }
+
+  export type SatelliteProjectUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: NullableStringFieldUpdateOperationsInput | string | null
+    apiKeyHash?: StringFieldUpdateOperationsInput | string
+    webhookSecret?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    preset?: StringFieldUpdateOperationsInput | string
+    healthStatus?: EnumHealthStatusFieldUpdateOperationsInput | $Enums.HealthStatus
+    lastHeartbeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dbLatencyMs?: NullableIntFieldUpdateOperationsInput | number | null
+    currentReleaseSha?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: SatelliteEventLogUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type SatelliteProjectCreateManyInput = {
+    id?: string
+    slug: string
+    name: string
+    domain?: string | null
+    apiKeyHash: string
+    webhookSecret: string
+    isActive?: boolean
+    preset?: string
+    healthStatus?: $Enums.HealthStatus
+    lastHeartbeatAt?: Date | string | null
+    dbLatencyMs?: number | null
+    currentReleaseSha?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SatelliteProjectUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: NullableStringFieldUpdateOperationsInput | string | null
+    apiKeyHash?: StringFieldUpdateOperationsInput | string
+    webhookSecret?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    preset?: StringFieldUpdateOperationsInput | string
+    healthStatus?: EnumHealthStatusFieldUpdateOperationsInput | $Enums.HealthStatus
+    lastHeartbeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dbLatencyMs?: NullableIntFieldUpdateOperationsInput | number | null
+    currentReleaseSha?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SatelliteProjectUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: NullableStringFieldUpdateOperationsInput | string | null
+    apiKeyHash?: StringFieldUpdateOperationsInput | string
+    webhookSecret?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    preset?: StringFieldUpdateOperationsInput | string
+    healthStatus?: EnumHealthStatusFieldUpdateOperationsInput | $Enums.HealthStatus
+    lastHeartbeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dbLatencyMs?: NullableIntFieldUpdateOperationsInput | number | null
+    currentReleaseSha?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SatelliteEventLogCreateInput = {
+    id?: string
+    eventType: string
+    severity?: string
+    payloadJson: JsonNullValueInput | InputJsonValue
+    nonce: string
+    isResolved?: boolean
+    createdAt?: Date | string
+    project: SatelliteProjectCreateNestedOneWithoutEventsInput
+  }
+
+  export type SatelliteEventLogUncheckedCreateInput = {
+    id?: string
+    projectId: string
+    eventType: string
+    severity?: string
+    payloadJson: JsonNullValueInput | InputJsonValue
+    nonce: string
+    isResolved?: boolean
+    createdAt?: Date | string
+  }
+
+  export type SatelliteEventLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    nonce?: StringFieldUpdateOperationsInput | string
+    isResolved?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: SatelliteProjectUpdateOneRequiredWithoutEventsNestedInput
+  }
+
+  export type SatelliteEventLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    nonce?: StringFieldUpdateOperationsInput | string
+    isResolved?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SatelliteEventLogCreateManyInput = {
+    id?: string
+    projectId: string
+    eventType: string
+    severity?: string
+    payloadJson: JsonNullValueInput | InputJsonValue
+    nonce: string
+    isResolved?: boolean
+    createdAt?: Date | string
+  }
+
+  export type SatelliteEventLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    nonce?: StringFieldUpdateOperationsInput | string
+    isResolved?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SatelliteEventLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    nonce?: StringFieldUpdateOperationsInput | string
+    isResolved?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -12207,6 +19978,377 @@ export namespace Prisma {
     message?: SortOrder
     createdAt?: SortOrder
   }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type Taxonomy_nodesNullableScalarRelationFilter = {
+    is?: taxonomy_nodesWhereInput | null
+    isNot?: taxonomy_nodesWhereInput | null
+  }
+
+  export type Taxonomy_nodesListRelationFilter = {
+    every?: taxonomy_nodesWhereInput
+    some?: taxonomy_nodesWhereInput
+    none?: taxonomy_nodesWhereInput
+  }
+
+  export type taxonomy_nodesOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type taxonomy_nodesCountOrderByAggregateInput = {
+    uid?: SortOrder
+    primary_parent_uid?: SortOrder
+    secondary_parent_uids?: SortOrder
+    tree_path?: SortOrder
+    level?: SortOrder
+    node_type?: SortOrder
+    version_added?: SortOrder
+    lifecycle_stage?: SortOrder
+    replaced_by_uid?: SortOrder
+    review_date?: SortOrder
+    slug?: SortOrder
+    title?: SortOrder
+    semantic_summary?: SortOrder
+    synonyms?: SortOrder
+    negative_keywords?: SortOrder
+    artifact?: SortOrder
+    kpi?: SortOrder
+    pricing_model?: SortOrder
+    tier?: SortOrder
+    allowed_facets?: SortOrder
+    prerequisite_uids?: SortOrder
+    upsell_uids?: SortOrder
+    includes_uids?: SortOrder
+    price_from_kopecks?: SortOrder
+    duration_days?: SortOrder
+    is_featured?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    sort_order?: SortOrder
+    deleted_at?: SortOrder
+    seo_title?: SortOrder
+    seo_description?: SortOrder
+    og_image?: SortOrder
+    no_index?: SortOrder
+  }
+
+  export type taxonomy_nodesAvgOrderByAggregateInput = {
+    level?: SortOrder
+    price_from_kopecks?: SortOrder
+    duration_days?: SortOrder
+    sort_order?: SortOrder
+  }
+
+  export type taxonomy_nodesMaxOrderByAggregateInput = {
+    uid?: SortOrder
+    primary_parent_uid?: SortOrder
+    tree_path?: SortOrder
+    level?: SortOrder
+    node_type?: SortOrder
+    version_added?: SortOrder
+    lifecycle_stage?: SortOrder
+    replaced_by_uid?: SortOrder
+    review_date?: SortOrder
+    slug?: SortOrder
+    title?: SortOrder
+    semantic_summary?: SortOrder
+    artifact?: SortOrder
+    kpi?: SortOrder
+    pricing_model?: SortOrder
+    tier?: SortOrder
+    price_from_kopecks?: SortOrder
+    duration_days?: SortOrder
+    is_featured?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    sort_order?: SortOrder
+    deleted_at?: SortOrder
+    seo_title?: SortOrder
+    seo_description?: SortOrder
+    og_image?: SortOrder
+    no_index?: SortOrder
+  }
+
+  export type taxonomy_nodesMinOrderByAggregateInput = {
+    uid?: SortOrder
+    primary_parent_uid?: SortOrder
+    tree_path?: SortOrder
+    level?: SortOrder
+    node_type?: SortOrder
+    version_added?: SortOrder
+    lifecycle_stage?: SortOrder
+    replaced_by_uid?: SortOrder
+    review_date?: SortOrder
+    slug?: SortOrder
+    title?: SortOrder
+    semantic_summary?: SortOrder
+    artifact?: SortOrder
+    kpi?: SortOrder
+    pricing_model?: SortOrder
+    tier?: SortOrder
+    price_from_kopecks?: SortOrder
+    duration_days?: SortOrder
+    is_featured?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    sort_order?: SortOrder
+    deleted_at?: SortOrder
+    seo_title?: SortOrder
+    seo_description?: SortOrder
+    og_image?: SortOrder
+    no_index?: SortOrder
+  }
+
+  export type taxonomy_nodesSumOrderByAggregateInput = {
+    level?: SortOrder
+    price_from_kopecks?: SortOrder
+    duration_days?: SortOrder
+    sort_order?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type ConsentLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    subject?: SortOrder
+    purpose?: SortOrder
+    documentVersion?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ConsentLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    subject?: SortOrder
+    purpose?: SortOrder
+    documentVersion?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ConsentLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    subject?: SortOrder
+    purpose?: SortOrder
+    documentVersion?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadOutboxCountOrderByAggregateInput = {
+    id?: SortOrder
+    leadId?: SortOrder
+    status?: SortOrder
+    attempts?: SortOrder
+    availableAt?: SortOrder
+    processedAt?: SortOrder
+    lastError?: SortOrder
+    payloadJson?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeadOutboxAvgOrderByAggregateInput = {
+    attempts?: SortOrder
+  }
+
+  export type LeadOutboxMaxOrderByAggregateInput = {
+    id?: SortOrder
+    leadId?: SortOrder
+    status?: SortOrder
+    attempts?: SortOrder
+    availableAt?: SortOrder
+    processedAt?: SortOrder
+    lastError?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeadOutboxMinOrderByAggregateInput = {
+    id?: SortOrder
+    leadId?: SortOrder
+    status?: SortOrder
+    attempts?: SortOrder
+    availableAt?: SortOrder
+    processedAt?: SortOrder
+    lastError?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeadOutboxSumOrderByAggregateInput = {
+    attempts?: SortOrder
+  }
+
+  export type EnumHealthStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.HealthStatus | EnumHealthStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.HealthStatus[] | ListEnumHealthStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HealthStatus[] | ListEnumHealthStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumHealthStatusFilter<$PrismaModel> | $Enums.HealthStatus
+  }
+
+  export type SatelliteEventLogListRelationFilter = {
+    every?: SatelliteEventLogWhereInput
+    some?: SatelliteEventLogWhereInput
+    none?: SatelliteEventLogWhereInput
+  }
+
+  export type SatelliteEventLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SatelliteProjectCountOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    name?: SortOrder
+    domain?: SortOrder
+    apiKeyHash?: SortOrder
+    webhookSecret?: SortOrder
+    isActive?: SortOrder
+    preset?: SortOrder
+    healthStatus?: SortOrder
+    lastHeartbeatAt?: SortOrder
+    dbLatencyMs?: SortOrder
+    currentReleaseSha?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SatelliteProjectAvgOrderByAggregateInput = {
+    dbLatencyMs?: SortOrder
+  }
+
+  export type SatelliteProjectMaxOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    name?: SortOrder
+    domain?: SortOrder
+    apiKeyHash?: SortOrder
+    webhookSecret?: SortOrder
+    isActive?: SortOrder
+    preset?: SortOrder
+    healthStatus?: SortOrder
+    lastHeartbeatAt?: SortOrder
+    dbLatencyMs?: SortOrder
+    currentReleaseSha?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SatelliteProjectMinOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    name?: SortOrder
+    domain?: SortOrder
+    apiKeyHash?: SortOrder
+    webhookSecret?: SortOrder
+    isActive?: SortOrder
+    preset?: SortOrder
+    healthStatus?: SortOrder
+    lastHeartbeatAt?: SortOrder
+    dbLatencyMs?: SortOrder
+    currentReleaseSha?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SatelliteProjectSumOrderByAggregateInput = {
+    dbLatencyMs?: SortOrder
+  }
+
+  export type EnumHealthStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.HealthStatus | EnumHealthStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.HealthStatus[] | ListEnumHealthStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HealthStatus[] | ListEnumHealthStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumHealthStatusWithAggregatesFilter<$PrismaModel> | $Enums.HealthStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumHealthStatusFilter<$PrismaModel>
+    _max?: NestedEnumHealthStatusFilter<$PrismaModel>
+  }
+
+  export type SatelliteProjectScalarRelationFilter = {
+    is?: SatelliteProjectWhereInput
+    isNot?: SatelliteProjectWhereInput
+  }
+
+  export type SatelliteEventLogProjectIdNonceCompoundUniqueInput = {
+    projectId: string
+    nonce: string
+  }
+
+  export type SatelliteEventLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    payloadJson?: SortOrder
+    nonce?: SortOrder
+    isResolved?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SatelliteEventLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    nonce?: SortOrder
+    isResolved?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SatelliteEventLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    nonce?: SortOrder
+    isResolved?: SortOrder
+    createdAt?: SortOrder
+  }
 
   export type UserCreateNestedOneWithoutPostsInput = {
     create?: XOR<UserCreateWithoutPostsInput, UserUncheckedCreateWithoutPostsInput>
@@ -12477,6 +20619,182 @@ export namespace Prisma {
     update?: XOR<XOR<ServiceCategoryUpdateToOneWithWhereWithoutServicesInput, ServiceCategoryUpdateWithoutServicesInput>, ServiceCategoryUncheckedUpdateWithoutServicesInput>
   }
 
+  export type taxonomy_nodesCreateNestedOneWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    create?: XOR<taxonomy_nodesCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput>
+    connectOrCreate?: taxonomy_nodesCreateOrConnectWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    connect?: taxonomy_nodesWhereUniqueInput
+  }
+
+  export type taxonomy_nodesCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    create?: XOR<taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput> | taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[] | taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    connectOrCreate?: taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput | taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    createMany?: taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInputEnvelope
+    connect?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+  }
+
+  export type taxonomy_nodesCreateNestedOneWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    create?: XOR<taxonomy_nodesCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput>
+    connectOrCreate?: taxonomy_nodesCreateOrConnectWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+    connect?: taxonomy_nodesWhereUniqueInput
+  }
+
+  export type taxonomy_nodesCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    create?: XOR<taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput> | taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[] | taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    connectOrCreate?: taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput | taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    createMany?: taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInputEnvelope
+    connect?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+  }
+
+  export type taxonomy_nodesUncheckedCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    create?: XOR<taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput> | taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[] | taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    connectOrCreate?: taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput | taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    createMany?: taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInputEnvelope
+    connect?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+  }
+
+  export type taxonomy_nodesUncheckedCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    create?: XOR<taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput> | taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[] | taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    connectOrCreate?: taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput | taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    createMany?: taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInputEnvelope
+    connect?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+  }
+
+  export type taxonomy_nodesUpdateOneWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput = {
+    create?: XOR<taxonomy_nodesCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput>
+    connectOrCreate?: taxonomy_nodesCreateOrConnectWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    upsert?: taxonomy_nodesUpsertWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    disconnect?: taxonomy_nodesWhereInput | boolean
+    delete?: taxonomy_nodesWhereInput | boolean
+    connect?: taxonomy_nodesWhereUniqueInput
+    update?: XOR<XOR<taxonomy_nodesUpdateToOneWithWhereWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput>, taxonomy_nodesUncheckedUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput>
+  }
+
+  export type taxonomy_nodesUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput = {
+    create?: XOR<taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput> | taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[] | taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    connectOrCreate?: taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput | taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    upsert?: taxonomy_nodesUpsertWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput | taxonomy_nodesUpsertWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    createMany?: taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInputEnvelope
+    set?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    disconnect?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    delete?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    connect?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    update?: taxonomy_nodesUpdateWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput | taxonomy_nodesUpdateWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    updateMany?: taxonomy_nodesUpdateManyWithWhereWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput | taxonomy_nodesUpdateManyWithWhereWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    deleteMany?: taxonomy_nodesScalarWhereInput | taxonomy_nodesScalarWhereInput[]
+  }
+
+  export type taxonomy_nodesUpdateOneWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput = {
+    create?: XOR<taxonomy_nodesCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput>
+    connectOrCreate?: taxonomy_nodesCreateOrConnectWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+    upsert?: taxonomy_nodesUpsertWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+    disconnect?: taxonomy_nodesWhereInput | boolean
+    delete?: taxonomy_nodesWhereInput | boolean
+    connect?: taxonomy_nodesWhereUniqueInput
+    update?: XOR<XOR<taxonomy_nodesUpdateToOneWithWhereWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput>, taxonomy_nodesUncheckedUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput>
+  }
+
+  export type taxonomy_nodesUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput = {
+    create?: XOR<taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput> | taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[] | taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    connectOrCreate?: taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput | taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    upsert?: taxonomy_nodesUpsertWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput | taxonomy_nodesUpsertWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    createMany?: taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInputEnvelope
+    set?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    disconnect?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    delete?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    connect?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    update?: taxonomy_nodesUpdateWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput | taxonomy_nodesUpdateWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    updateMany?: taxonomy_nodesUpdateManyWithWhereWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput | taxonomy_nodesUpdateManyWithWhereWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    deleteMany?: taxonomy_nodesScalarWhereInput | taxonomy_nodesScalarWhereInput[]
+  }
+
+  export type taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput = {
+    create?: XOR<taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput> | taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[] | taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    connectOrCreate?: taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput | taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    upsert?: taxonomy_nodesUpsertWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput | taxonomy_nodesUpsertWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    createMany?: taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInputEnvelope
+    set?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    disconnect?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    delete?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    connect?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    update?: taxonomy_nodesUpdateWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput | taxonomy_nodesUpdateWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    updateMany?: taxonomy_nodesUpdateManyWithWhereWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput | taxonomy_nodesUpdateManyWithWhereWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    deleteMany?: taxonomy_nodesScalarWhereInput | taxonomy_nodesScalarWhereInput[]
+  }
+
+  export type taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput = {
+    create?: XOR<taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput> | taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[] | taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    connectOrCreate?: taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput | taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    upsert?: taxonomy_nodesUpsertWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput | taxonomy_nodesUpsertWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    createMany?: taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInputEnvelope
+    set?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    disconnect?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    delete?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    connect?: taxonomy_nodesWhereUniqueInput | taxonomy_nodesWhereUniqueInput[]
+    update?: taxonomy_nodesUpdateWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput | taxonomy_nodesUpdateWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    updateMany?: taxonomy_nodesUpdateManyWithWhereWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput | taxonomy_nodesUpdateManyWithWhereWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    deleteMany?: taxonomy_nodesScalarWhereInput | taxonomy_nodesScalarWhereInput[]
+  }
+
+  export type SatelliteEventLogCreateNestedManyWithoutProjectInput = {
+    create?: XOR<SatelliteEventLogCreateWithoutProjectInput, SatelliteEventLogUncheckedCreateWithoutProjectInput> | SatelliteEventLogCreateWithoutProjectInput[] | SatelliteEventLogUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: SatelliteEventLogCreateOrConnectWithoutProjectInput | SatelliteEventLogCreateOrConnectWithoutProjectInput[]
+    createMany?: SatelliteEventLogCreateManyProjectInputEnvelope
+    connect?: SatelliteEventLogWhereUniqueInput | SatelliteEventLogWhereUniqueInput[]
+  }
+
+  export type SatelliteEventLogUncheckedCreateNestedManyWithoutProjectInput = {
+    create?: XOR<SatelliteEventLogCreateWithoutProjectInput, SatelliteEventLogUncheckedCreateWithoutProjectInput> | SatelliteEventLogCreateWithoutProjectInput[] | SatelliteEventLogUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: SatelliteEventLogCreateOrConnectWithoutProjectInput | SatelliteEventLogCreateOrConnectWithoutProjectInput[]
+    createMany?: SatelliteEventLogCreateManyProjectInputEnvelope
+    connect?: SatelliteEventLogWhereUniqueInput | SatelliteEventLogWhereUniqueInput[]
+  }
+
+  export type EnumHealthStatusFieldUpdateOperationsInput = {
+    set?: $Enums.HealthStatus
+  }
+
+  export type SatelliteEventLogUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<SatelliteEventLogCreateWithoutProjectInput, SatelliteEventLogUncheckedCreateWithoutProjectInput> | SatelliteEventLogCreateWithoutProjectInput[] | SatelliteEventLogUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: SatelliteEventLogCreateOrConnectWithoutProjectInput | SatelliteEventLogCreateOrConnectWithoutProjectInput[]
+    upsert?: SatelliteEventLogUpsertWithWhereUniqueWithoutProjectInput | SatelliteEventLogUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: SatelliteEventLogCreateManyProjectInputEnvelope
+    set?: SatelliteEventLogWhereUniqueInput | SatelliteEventLogWhereUniqueInput[]
+    disconnect?: SatelliteEventLogWhereUniqueInput | SatelliteEventLogWhereUniqueInput[]
+    delete?: SatelliteEventLogWhereUniqueInput | SatelliteEventLogWhereUniqueInput[]
+    connect?: SatelliteEventLogWhereUniqueInput | SatelliteEventLogWhereUniqueInput[]
+    update?: SatelliteEventLogUpdateWithWhereUniqueWithoutProjectInput | SatelliteEventLogUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: SatelliteEventLogUpdateManyWithWhereWithoutProjectInput | SatelliteEventLogUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: SatelliteEventLogScalarWhereInput | SatelliteEventLogScalarWhereInput[]
+  }
+
+  export type SatelliteEventLogUncheckedUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<SatelliteEventLogCreateWithoutProjectInput, SatelliteEventLogUncheckedCreateWithoutProjectInput> | SatelliteEventLogCreateWithoutProjectInput[] | SatelliteEventLogUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: SatelliteEventLogCreateOrConnectWithoutProjectInput | SatelliteEventLogCreateOrConnectWithoutProjectInput[]
+    upsert?: SatelliteEventLogUpsertWithWhereUniqueWithoutProjectInput | SatelliteEventLogUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: SatelliteEventLogCreateManyProjectInputEnvelope
+    set?: SatelliteEventLogWhereUniqueInput | SatelliteEventLogWhereUniqueInput[]
+    disconnect?: SatelliteEventLogWhereUniqueInput | SatelliteEventLogWhereUniqueInput[]
+    delete?: SatelliteEventLogWhereUniqueInput | SatelliteEventLogWhereUniqueInput[]
+    connect?: SatelliteEventLogWhereUniqueInput | SatelliteEventLogWhereUniqueInput[]
+    update?: SatelliteEventLogUpdateWithWhereUniqueWithoutProjectInput | SatelliteEventLogUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: SatelliteEventLogUpdateManyWithWhereWithoutProjectInput | SatelliteEventLogUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: SatelliteEventLogScalarWhereInput | SatelliteEventLogScalarWhereInput[]
+  }
+
+  export type SatelliteProjectCreateNestedOneWithoutEventsInput = {
+    create?: XOR<SatelliteProjectCreateWithoutEventsInput, SatelliteProjectUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: SatelliteProjectCreateOrConnectWithoutEventsInput
+    connect?: SatelliteProjectWhereUniqueInput
+  }
+
+  export type SatelliteProjectUpdateOneRequiredWithoutEventsNestedInput = {
+    create?: XOR<SatelliteProjectCreateWithoutEventsInput, SatelliteProjectUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: SatelliteProjectCreateOrConnectWithoutEventsInput
+    upsert?: SatelliteProjectUpsertWithoutEventsInput
+    connect?: SatelliteProjectWhereUniqueInput
+    update?: XOR<XOR<SatelliteProjectUpdateToOneWithWhereWithoutEventsInput, SatelliteProjectUpdateWithoutEventsInput>, SatelliteProjectUncheckedUpdateWithoutEventsInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -12676,6 +20994,46 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
+  }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedEnumHealthStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.HealthStatus | EnumHealthStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.HealthStatus[] | ListEnumHealthStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HealthStatus[] | ListEnumHealthStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumHealthStatusFilter<$PrismaModel> | $Enums.HealthStatus
+  }
+
+  export type NestedEnumHealthStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.HealthStatus | EnumHealthStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.HealthStatus[] | ListEnumHealthStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HealthStatus[] | ListEnumHealthStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumHealthStatusWithAggregatesFilter<$PrismaModel> | $Enums.HealthStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumHealthStatusFilter<$PrismaModel>
+    _max?: NestedEnumHealthStatusFilter<$PrismaModel>
   }
 
   export type UserCreateWithoutPostsInput = {
@@ -13154,6 +21512,730 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type taxonomy_nodesCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    uid: string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage?: string
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: string | null
+    kpi?: string | null
+    pricing_model?: string | null
+    tier?: string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: number | null
+    duration_days?: number | null
+    is_featured?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    sort_order?: number
+    deleted_at?: Date | string | null
+    seo_title?: string | null
+    seo_description?: string | null
+    og_image?: string | null
+    no_index?: boolean
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedOneWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedOneWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+  }
+
+  export type taxonomy_nodesUncheckedCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    uid: string
+    primary_parent_uid?: string | null
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage?: string
+    replaced_by_uid?: string | null
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: string | null
+    kpi?: string | null
+    pricing_model?: string | null
+    tier?: string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: number | null
+    duration_days?: number | null
+    is_featured?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    sort_order?: number
+    deleted_at?: Date | string | null
+    seo_title?: string | null
+    seo_description?: string | null
+    og_image?: string | null
+    no_index?: boolean
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+  }
+
+  export type taxonomy_nodesCreateOrConnectWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    where: taxonomy_nodesWhereUniqueInput
+    create: XOR<taxonomy_nodesCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput>
+  }
+
+  export type taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    uid: string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage?: string
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: string | null
+    kpi?: string | null
+    pricing_model?: string | null
+    tier?: string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: number | null
+    duration_days?: number | null
+    is_featured?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    sort_order?: number
+    deleted_at?: Date | string | null
+    seo_title?: string | null
+    seo_description?: string | null
+    og_image?: string | null
+    no_index?: boolean
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedOneWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+  }
+
+  export type taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    uid: string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage?: string
+    replaced_by_uid?: string | null
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: string | null
+    kpi?: string | null
+    pricing_model?: string | null
+    tier?: string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: number | null
+    duration_days?: number | null
+    is_featured?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    sort_order?: number
+    deleted_at?: Date | string | null
+    seo_title?: string | null
+    seo_description?: string | null
+    og_image?: string | null
+    no_index?: boolean
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+  }
+
+  export type taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    where: taxonomy_nodesWhereUniqueInput
+    create: XOR<taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput>
+  }
+
+  export type taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInputEnvelope = {
+    data: taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput | taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type taxonomy_nodesCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    uid: string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage?: string
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: string | null
+    kpi?: string | null
+    pricing_model?: string | null
+    tier?: string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: number | null
+    duration_days?: number | null
+    is_featured?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    sort_order?: number
+    deleted_at?: Date | string | null
+    seo_title?: string | null
+    seo_description?: string | null
+    og_image?: string | null
+    no_index?: boolean
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedOneWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedOneWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+  }
+
+  export type taxonomy_nodesUncheckedCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    uid: string
+    primary_parent_uid?: string | null
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage?: string
+    replaced_by_uid?: string | null
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: string | null
+    kpi?: string | null
+    pricing_model?: string | null
+    tier?: string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: number | null
+    duration_days?: number | null
+    is_featured?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    sort_order?: number
+    deleted_at?: Date | string | null
+    seo_title?: string | null
+    seo_description?: string | null
+    og_image?: string | null
+    no_index?: boolean
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+  }
+
+  export type taxonomy_nodesCreateOrConnectWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    where: taxonomy_nodesWhereUniqueInput
+    create: XOR<taxonomy_nodesCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput>
+  }
+
+  export type taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    uid: string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage?: string
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: string | null
+    kpi?: string | null
+    pricing_model?: string | null
+    tier?: string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: number | null
+    duration_days?: number | null
+    is_featured?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    sort_order?: number
+    deleted_at?: Date | string | null
+    seo_title?: string | null
+    seo_description?: string | null
+    og_image?: string | null
+    no_index?: boolean
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedOneWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+  }
+
+  export type taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    uid: string
+    primary_parent_uid?: string | null
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage?: string
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: string | null
+    kpi?: string | null
+    pricing_model?: string | null
+    tier?: string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: number | null
+    duration_days?: number | null
+    is_featured?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    sort_order?: number
+    deleted_at?: Date | string | null
+    seo_title?: string | null
+    seo_description?: string | null
+    og_image?: string | null
+    no_index?: boolean
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedCreateNestedManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput
+  }
+
+  export type taxonomy_nodesCreateOrConnectWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    where: taxonomy_nodesWhereUniqueInput
+    create: XOR<taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput>
+  }
+
+  export type taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInputEnvelope = {
+    data: taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput | taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type taxonomy_nodesUpsertWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    update: XOR<taxonomy_nodesUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput>
+    create: XOR<taxonomy_nodesCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput>
+    where?: taxonomy_nodesWhereInput
+  }
+
+  export type taxonomy_nodesUpdateToOneWithWhereWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    where?: taxonomy_nodesWhereInput
+    data: XOR<taxonomy_nodesUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput>
+  }
+
+  export type taxonomy_nodesUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUpdateOneWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUpdateOneWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput
+  }
+
+  export type taxonomy_nodesUncheckedUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    primary_parent_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    replaced_by_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput
+  }
+
+  export type taxonomy_nodesUpsertWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    where: taxonomy_nodesWhereUniqueInput
+    update: XOR<taxonomy_nodesUpdateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedUpdateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput>
+    create: XOR<taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput>
+  }
+
+  export type taxonomy_nodesUpdateWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    where: taxonomy_nodesWhereUniqueInput
+    data: XOR<taxonomy_nodesUpdateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedUpdateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput>
+  }
+
+  export type taxonomy_nodesUpdateManyWithWhereWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    where: taxonomy_nodesScalarWhereInput
+    data: XOR<taxonomy_nodesUpdateManyMutationInput, taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput>
+  }
+
+  export type taxonomy_nodesScalarWhereInput = {
+    AND?: taxonomy_nodesScalarWhereInput | taxonomy_nodesScalarWhereInput[]
+    OR?: taxonomy_nodesScalarWhereInput[]
+    NOT?: taxonomy_nodesScalarWhereInput | taxonomy_nodesScalarWhereInput[]
+    uid?: StringFilter<"taxonomy_nodes"> | string
+    primary_parent_uid?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    secondary_parent_uids?: JsonFilter<"taxonomy_nodes">
+    tree_path?: StringFilter<"taxonomy_nodes"> | string
+    level?: IntFilter<"taxonomy_nodes"> | number
+    node_type?: StringFilter<"taxonomy_nodes"> | string
+    version_added?: StringFilter<"taxonomy_nodes"> | string
+    lifecycle_stage?: StringFilter<"taxonomy_nodes"> | string
+    replaced_by_uid?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    review_date?: StringFilter<"taxonomy_nodes"> | string
+    slug?: StringFilter<"taxonomy_nodes"> | string
+    title?: StringFilter<"taxonomy_nodes"> | string
+    semantic_summary?: StringFilter<"taxonomy_nodes"> | string
+    synonyms?: JsonFilter<"taxonomy_nodes">
+    negative_keywords?: JsonFilter<"taxonomy_nodes">
+    artifact?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    kpi?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    pricing_model?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    tier?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    allowed_facets?: JsonFilter<"taxonomy_nodes">
+    prerequisite_uids?: JsonFilter<"taxonomy_nodes">
+    upsell_uids?: JsonFilter<"taxonomy_nodes">
+    includes_uids?: JsonFilter<"taxonomy_nodes">
+    price_from_kopecks?: IntNullableFilter<"taxonomy_nodes"> | number | null
+    duration_days?: IntNullableFilter<"taxonomy_nodes"> | number | null
+    is_featured?: BoolFilter<"taxonomy_nodes"> | boolean
+    created_at?: DateTimeFilter<"taxonomy_nodes"> | Date | string
+    updated_at?: DateTimeFilter<"taxonomy_nodes"> | Date | string
+    sort_order?: IntFilter<"taxonomy_nodes"> | number
+    deleted_at?: DateTimeNullableFilter<"taxonomy_nodes"> | Date | string | null
+    seo_title?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    seo_description?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    og_image?: StringNullableFilter<"taxonomy_nodes"> | string | null
+    no_index?: BoolFilter<"taxonomy_nodes"> | boolean
+  }
+
+  export type taxonomy_nodesUpsertWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    update: XOR<taxonomy_nodesUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput>
+    create: XOR<taxonomy_nodesCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput>
+    where?: taxonomy_nodesWhereInput
+  }
+
+  export type taxonomy_nodesUpdateToOneWithWhereWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    where?: taxonomy_nodesWhereInput
+    data: XOR<taxonomy_nodesUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput>
+  }
+
+  export type taxonomy_nodesUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUpdateOneWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUpdateOneWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput
+  }
+
+  export type taxonomy_nodesUncheckedUpdateWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    primary_parent_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    replaced_by_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput
+  }
+
+  export type taxonomy_nodesUpsertWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    where: taxonomy_nodesWhereUniqueInput
+    update: XOR<taxonomy_nodesUpdateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedUpdateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput>
+    create: XOR<taxonomy_nodesCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedCreateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput>
+  }
+
+  export type taxonomy_nodesUpdateWithWhereUniqueWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    where: taxonomy_nodesWhereUniqueInput
+    data: XOR<taxonomy_nodesUpdateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput, taxonomy_nodesUncheckedUpdateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput>
+  }
+
+  export type taxonomy_nodesUpdateManyWithWhereWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    where: taxonomy_nodesScalarWhereInput
+    data: XOR<taxonomy_nodesUpdateManyMutationInput, taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput>
+  }
+
+  export type SatelliteEventLogCreateWithoutProjectInput = {
+    id?: string
+    eventType: string
+    severity?: string
+    payloadJson: JsonNullValueInput | InputJsonValue
+    nonce: string
+    isResolved?: boolean
+    createdAt?: Date | string
+  }
+
+  export type SatelliteEventLogUncheckedCreateWithoutProjectInput = {
+    id?: string
+    eventType: string
+    severity?: string
+    payloadJson: JsonNullValueInput | InputJsonValue
+    nonce: string
+    isResolved?: boolean
+    createdAt?: Date | string
+  }
+
+  export type SatelliteEventLogCreateOrConnectWithoutProjectInput = {
+    where: SatelliteEventLogWhereUniqueInput
+    create: XOR<SatelliteEventLogCreateWithoutProjectInput, SatelliteEventLogUncheckedCreateWithoutProjectInput>
+  }
+
+  export type SatelliteEventLogCreateManyProjectInputEnvelope = {
+    data: SatelliteEventLogCreateManyProjectInput | SatelliteEventLogCreateManyProjectInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SatelliteEventLogUpsertWithWhereUniqueWithoutProjectInput = {
+    where: SatelliteEventLogWhereUniqueInput
+    update: XOR<SatelliteEventLogUpdateWithoutProjectInput, SatelliteEventLogUncheckedUpdateWithoutProjectInput>
+    create: XOR<SatelliteEventLogCreateWithoutProjectInput, SatelliteEventLogUncheckedCreateWithoutProjectInput>
+  }
+
+  export type SatelliteEventLogUpdateWithWhereUniqueWithoutProjectInput = {
+    where: SatelliteEventLogWhereUniqueInput
+    data: XOR<SatelliteEventLogUpdateWithoutProjectInput, SatelliteEventLogUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type SatelliteEventLogUpdateManyWithWhereWithoutProjectInput = {
+    where: SatelliteEventLogScalarWhereInput
+    data: XOR<SatelliteEventLogUpdateManyMutationInput, SatelliteEventLogUncheckedUpdateManyWithoutProjectInput>
+  }
+
+  export type SatelliteEventLogScalarWhereInput = {
+    AND?: SatelliteEventLogScalarWhereInput | SatelliteEventLogScalarWhereInput[]
+    OR?: SatelliteEventLogScalarWhereInput[]
+    NOT?: SatelliteEventLogScalarWhereInput | SatelliteEventLogScalarWhereInput[]
+    id?: StringFilter<"SatelliteEventLog"> | string
+    projectId?: StringFilter<"SatelliteEventLog"> | string
+    eventType?: StringFilter<"SatelliteEventLog"> | string
+    severity?: StringFilter<"SatelliteEventLog"> | string
+    payloadJson?: JsonFilter<"SatelliteEventLog">
+    nonce?: StringFilter<"SatelliteEventLog"> | string
+    isResolved?: BoolFilter<"SatelliteEventLog"> | boolean
+    createdAt?: DateTimeFilter<"SatelliteEventLog"> | Date | string
+  }
+
+  export type SatelliteProjectCreateWithoutEventsInput = {
+    id?: string
+    slug: string
+    name: string
+    domain?: string | null
+    apiKeyHash: string
+    webhookSecret: string
+    isActive?: boolean
+    preset?: string
+    healthStatus?: $Enums.HealthStatus
+    lastHeartbeatAt?: Date | string | null
+    dbLatencyMs?: number | null
+    currentReleaseSha?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SatelliteProjectUncheckedCreateWithoutEventsInput = {
+    id?: string
+    slug: string
+    name: string
+    domain?: string | null
+    apiKeyHash: string
+    webhookSecret: string
+    isActive?: boolean
+    preset?: string
+    healthStatus?: $Enums.HealthStatus
+    lastHeartbeatAt?: Date | string | null
+    dbLatencyMs?: number | null
+    currentReleaseSha?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SatelliteProjectCreateOrConnectWithoutEventsInput = {
+    where: SatelliteProjectWhereUniqueInput
+    create: XOR<SatelliteProjectCreateWithoutEventsInput, SatelliteProjectUncheckedCreateWithoutEventsInput>
+  }
+
+  export type SatelliteProjectUpsertWithoutEventsInput = {
+    update: XOR<SatelliteProjectUpdateWithoutEventsInput, SatelliteProjectUncheckedUpdateWithoutEventsInput>
+    create: XOR<SatelliteProjectCreateWithoutEventsInput, SatelliteProjectUncheckedCreateWithoutEventsInput>
+    where?: SatelliteProjectWhereInput
+  }
+
+  export type SatelliteProjectUpdateToOneWithWhereWithoutEventsInput = {
+    where?: SatelliteProjectWhereInput
+    data: XOR<SatelliteProjectUpdateWithoutEventsInput, SatelliteProjectUncheckedUpdateWithoutEventsInput>
+  }
+
+  export type SatelliteProjectUpdateWithoutEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: NullableStringFieldUpdateOperationsInput | string | null
+    apiKeyHash?: StringFieldUpdateOperationsInput | string
+    webhookSecret?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    preset?: StringFieldUpdateOperationsInput | string
+    healthStatus?: EnumHealthStatusFieldUpdateOperationsInput | $Enums.HealthStatus
+    lastHeartbeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dbLatencyMs?: NullableIntFieldUpdateOperationsInput | number | null
+    currentReleaseSha?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SatelliteProjectUncheckedUpdateWithoutEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: NullableStringFieldUpdateOperationsInput | string | null
+    apiKeyHash?: StringFieldUpdateOperationsInput | string
+    webhookSecret?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    preset?: StringFieldUpdateOperationsInput | string
+    healthStatus?: EnumHealthStatusFieldUpdateOperationsInput | $Enums.HealthStatus
+    lastHeartbeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dbLatencyMs?: NullableIntFieldUpdateOperationsInput | number | null
+    currentReleaseSha?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type AccountCreateManyUserInput = {
     id?: string
     type: string
@@ -13323,6 +22405,342 @@ export namespace Prisma {
     isPopular?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    uid: string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage?: string
+    replaced_by_uid?: string | null
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: string | null
+    kpi?: string | null
+    pricing_model?: string | null
+    tier?: string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: number | null
+    duration_days?: number | null
+    is_featured?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    sort_order?: number
+    deleted_at?: Date | string | null
+    seo_title?: string | null
+    seo_description?: string | null
+    og_image?: string | null
+    no_index?: boolean
+  }
+
+  export type taxonomy_nodesCreateManyTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    uid: string
+    primary_parent_uid?: string | null
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path: string
+    level: number
+    node_type: string
+    version_added: string
+    lifecycle_stage?: string
+    review_date: string
+    slug: string
+    title: string
+    semantic_summary: string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: string | null
+    kpi?: string | null
+    pricing_model?: string | null
+    tier?: string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: number | null
+    duration_days?: number | null
+    is_featured?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    sort_order?: number
+    deleted_at?: Date | string | null
+    seo_title?: string | null
+    seo_description?: string | null
+    og_image?: string | null
+    no_index?: boolean
+  }
+
+  export type taxonomy_nodesUpdateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput
+    taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUpdateOneWithoutOther_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput
+  }
+
+  export type taxonomy_nodesUncheckedUpdateWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    replaced_by_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput
+  }
+
+  export type taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    replaced_by_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type taxonomy_nodesUpdateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+    taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUpdateOneWithoutOther_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput
+  }
+
+  export type taxonomy_nodesUncheckedUpdateWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    primary_parent_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+    other_taxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_primary_parent_uidTotaxonomy_nodesNestedInput
+    other_taxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodes?: taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesNestedInput
+  }
+
+  export type taxonomy_nodesUncheckedUpdateManyWithoutTaxonomy_nodes_taxonomy_nodes_replaced_by_uidTotaxonomy_nodesInput = {
+    uid?: StringFieldUpdateOperationsInput | string
+    primary_parent_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    secondary_parent_uids?: JsonNullValueInput | InputJsonValue
+    tree_path?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    node_type?: StringFieldUpdateOperationsInput | string
+    version_added?: StringFieldUpdateOperationsInput | string
+    lifecycle_stage?: StringFieldUpdateOperationsInput | string
+    review_date?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    semantic_summary?: StringFieldUpdateOperationsInput | string
+    synonyms?: JsonNullValueInput | InputJsonValue
+    negative_keywords?: JsonNullValueInput | InputJsonValue
+    artifact?: NullableStringFieldUpdateOperationsInput | string | null
+    kpi?: NullableStringFieldUpdateOperationsInput | string | null
+    pricing_model?: NullableStringFieldUpdateOperationsInput | string | null
+    tier?: NullableStringFieldUpdateOperationsInput | string | null
+    allowed_facets?: JsonNullValueInput | InputJsonValue
+    prerequisite_uids?: JsonNullValueInput | InputJsonValue
+    upsell_uids?: JsonNullValueInput | InputJsonValue
+    includes_uids?: JsonNullValueInput | InputJsonValue
+    price_from_kopecks?: NullableIntFieldUpdateOperationsInput | number | null
+    duration_days?: NullableIntFieldUpdateOperationsInput | number | null
+    is_featured?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sort_order?: IntFieldUpdateOperationsInput | number
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seo_title?: NullableStringFieldUpdateOperationsInput | string | null
+    seo_description?: NullableStringFieldUpdateOperationsInput | string | null
+    og_image?: NullableStringFieldUpdateOperationsInput | string | null
+    no_index?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type SatelliteEventLogCreateManyProjectInput = {
+    id?: string
+    eventType: string
+    severity?: string
+    payloadJson: JsonNullValueInput | InputJsonValue
+    nonce: string
+    isResolved?: boolean
+    createdAt?: Date | string
+  }
+
+  export type SatelliteEventLogUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    nonce?: StringFieldUpdateOperationsInput | string
+    isResolved?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SatelliteEventLogUncheckedUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    nonce?: StringFieldUpdateOperationsInput | string
+    isResolved?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SatelliteEventLogUncheckedUpdateManyWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    nonce?: StringFieldUpdateOperationsInput | string
+    isResolved?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

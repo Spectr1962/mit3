@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download } from "lucide-react";
 import { Button } from "~/components/ui/button";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -35,7 +34,7 @@ export function InstallPWA() {
 
     return (
         <Button variant="outline" size="sm" onClick={handleInstall} className="gap-2">
-            <Download className="h-4 w-4" />
+            <span aria-hidden="true">↓</span>
             <span className="hidden sm:inline">Установить</span>
         </Button>
     );

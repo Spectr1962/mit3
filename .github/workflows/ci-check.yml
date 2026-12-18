@@ -26,10 +26,14 @@ jobs:
       - name: Установка зависимостей
         run: npm ci
 
-      - name: Проверка Prisma и тестовая сборка Next.js
+      - name: Статические ворота
         env:
           SKIP_ENV_VALIDATION: "true"
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL || 'postgresql://ci:ci@localhost:5432/ci' }}
         run: |
           npx prisma generate
+          DATABASE_URL="${DATABASE_URL:-postgresql://ci:ci@localhost:5432/ci}" npx prisma validate
+          npx tsc --noEmit
+          npm run lint
+          npm test
           npm run build
