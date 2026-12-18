@@ -1,3 +1,4 @@
+import { seedNicheSolutionBridges } from "./seed-bridges";
 import { seedFullTaxonomy } from "./seed-taxonomy";
 import { PrismaClient } from "../generated/prisma";
 
@@ -392,6 +393,7 @@ async function main() {
   }
 
   await seedFullTaxonomy(prisma);
+  await seedNicheSolutionBridges(prisma);
   console.log("Seed completed: 8 domains/hub, 8 bundles, 6 industries.");
 }
 
