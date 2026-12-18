@@ -32,7 +32,7 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL || 'postgresql://ci:ci@localhost:5432/ci' }}
         run: |
           npx prisma generate
-          npx prisma validate
+          DATABASE_URL="${DATABASE_URL:-postgresql://ci:ci@localhost:5432/ci}" npx prisma validate
           npx tsc --noEmit
           npm run lint
           npm test
