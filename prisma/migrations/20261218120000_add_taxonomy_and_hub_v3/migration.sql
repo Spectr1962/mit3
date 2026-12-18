@@ -5,7 +5,7 @@ CREATE SCHEMA IF NOT EXISTS "public";
 CREATE TYPE "HealthStatus" AS ENUM ('ONLINE', 'DEGRADED', 'DOWN');
 
 -- CreateTable
-CREATE TABLE "Post" (
+CREATE TABLE IF NOT EXISTS "Post" (
     "id" SERIAL NOT NULL,
     "name" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -16,7 +16,7 @@ CREATE TABLE "Post" (
 );
 
 -- CreateTable
-CREATE TABLE "Account" (
+CREATE TABLE IF NOT EXISTS "Account" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "type" TEXT NOT NULL,
@@ -35,7 +35,7 @@ CREATE TABLE "Account" (
 );
 
 -- CreateTable
-CREATE TABLE "Session" (
+CREATE TABLE IF NOT EXISTS "Session" (
     "id" TEXT NOT NULL,
     "sessionToken" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
@@ -45,7 +45,7 @@ CREATE TABLE "Session" (
 );
 
 -- CreateTable
-CREATE TABLE "User" (
+CREATE TABLE IF NOT EXISTS "User" (
     "id" TEXT NOT NULL,
     "name" TEXT,
     "email" TEXT,
@@ -56,14 +56,14 @@ CREATE TABLE "User" (
 );
 
 -- CreateTable
-CREATE TABLE "VerificationToken" (
+CREATE TABLE IF NOT EXISTS "VerificationToken" (
     "identifier" TEXT NOT NULL,
     "token" TEXT NOT NULL,
     "expires" TIMESTAMP(3) NOT NULL
 );
 
 -- CreateTable
-CREATE TABLE "ServiceCategory" (
+CREATE TABLE IF NOT EXISTS "ServiceCategory" (
     "id" TEXT NOT NULL,
     "slug" TEXT NOT NULL,
     "title" TEXT NOT NULL,
@@ -77,7 +77,7 @@ CREATE TABLE "ServiceCategory" (
 );
 
 -- CreateTable
-CREATE TABLE "Service" (
+CREATE TABLE IF NOT EXISTS "Service" (
     "id" TEXT NOT NULL,
     "slug" TEXT NOT NULL,
     "title" TEXT NOT NULL,
@@ -96,7 +96,7 @@ CREATE TABLE "Service" (
 );
 
 -- CreateTable
-CREATE TABLE "Lead" (
+CREATE TABLE IF NOT EXISTS "Lead" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "contact" TEXT NOT NULL,
@@ -108,7 +108,7 @@ CREATE TABLE "Lead" (
 );
 
 -- CreateTable
-CREATE TABLE "taxonomy_nodes" (
+CREATE TABLE IF NOT EXISTS "taxonomy_nodes" (
     "uid" VARCHAR(32) NOT NULL,
     "primary_parent_uid" VARCHAR(32),
     "secondary_parent_uids" JSONB NOT NULL DEFAULT '[]',
@@ -148,7 +148,7 @@ CREATE TABLE "taxonomy_nodes" (
 );
 
 -- CreateTable
-CREATE TABLE "consent_logs" (
+CREATE TABLE IF NOT EXISTS "consent_logs" (
     "id" TEXT NOT NULL,
     "subject" TEXT NOT NULL,
     "purpose" TEXT NOT NULL,
@@ -159,7 +159,7 @@ CREATE TABLE "consent_logs" (
 );
 
 -- CreateTable
-CREATE TABLE "lead_outbox" (
+CREATE TABLE IF NOT EXISTS "lead_outbox" (
     "id" TEXT NOT NULL,
     "lead_id" TEXT NOT NULL,
     "status" TEXT NOT NULL DEFAULT 'PENDING',
@@ -175,7 +175,7 @@ CREATE TABLE "lead_outbox" (
 );
 
 -- CreateTable
-CREATE TABLE "satellite_projects" (
+CREATE TABLE IF NOT EXISTS "satellite_projects" (
     "id" TEXT NOT NULL,
     "slug" TEXT NOT NULL,
     "name" TEXT NOT NULL,
@@ -195,7 +195,7 @@ CREATE TABLE "satellite_projects" (
 );
 
 -- CreateTable
-CREATE TABLE "satellite_event_logs" (
+CREATE TABLE IF NOT EXISTS "satellite_event_logs" (
     "id" TEXT NOT NULL,
     "project_id" TEXT NOT NULL,
     "event_type" TEXT NOT NULL,
@@ -209,73 +209,73 @@ CREATE TABLE "satellite_event_logs" (
 );
 
 -- CreateIndex
-CREATE INDEX "Post_name_idx" ON "Post"("name");
+CREATE INDEX IF NOT EXISTS "Post_name_idx" ON "Post"("name");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Account_provider_providerAccountId_key" ON "Account"("provider", "providerAccountId");
+CREATE UNIQUE INDEX IF NOT EXISTS "Account_provider_providerAccountId_key" ON "Account"("provider", "providerAccountId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Session_sessionToken_key" ON "Session"("sessionToken");
+CREATE UNIQUE INDEX IF NOT EXISTS "Session_sessionToken_key" ON "Session"("sessionToken");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
+CREATE UNIQUE INDEX IF NOT EXISTS "User_email_key" ON "User"("email");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "VerificationToken_token_key" ON "VerificationToken"("token");
+CREATE UNIQUE INDEX IF NOT EXISTS "VerificationToken_token_key" ON "VerificationToken"("token");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "VerificationToken_identifier_token_key" ON "VerificationToken"("identifier", "token");
+CREATE UNIQUE INDEX IF NOT EXISTS "VerificationToken_identifier_token_key" ON "VerificationToken"("identifier", "token");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "ServiceCategory_slug_key" ON "ServiceCategory"("slug");
+CREATE UNIQUE INDEX IF NOT EXISTS "ServiceCategory_slug_key" ON "ServiceCategory"("slug");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Service_slug_key" ON "Service"("slug");
+CREATE UNIQUE INDEX IF NOT EXISTS "Service_slug_key" ON "Service"("slug");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "taxonomy_nodes_slug_key" ON "taxonomy_nodes"("slug");
+CREATE UNIQUE INDEX IF NOT EXISTS "taxonomy_nodes_slug_key" ON "taxonomy_nodes"("slug");
 
 -- CreateIndex
-CREATE INDEX "idx_taxonomy_active_sort" ON "taxonomy_nodes"("lifecycle_stage", "deleted_at", "sort_order");
+CREATE INDEX IF NOT EXISTS "idx_taxonomy_active_sort" ON "taxonomy_nodes"("lifecycle_stage", "deleted_at", "sort_order");
 
 -- CreateIndex
-CREATE INDEX "idx_taxonomy_facets_gin" ON "taxonomy_nodes" USING GIN ("allowed_facets");
+CREATE INDEX IF NOT EXISTS "idx_taxonomy_facets_gin" ON "taxonomy_nodes" USING GIN ("allowed_facets");
 
 -- CreateIndex
-CREATE INDEX "idx_taxonomy_parent" ON "taxonomy_nodes"("primary_parent_uid");
+CREATE INDEX IF NOT EXISTS "idx_taxonomy_parent" ON "taxonomy_nodes"("primary_parent_uid");
 
 -- CreateIndex
-CREATE INDEX "idx_taxonomy_secondary_gin" ON "taxonomy_nodes" USING GIN ("secondary_parent_uids");
+CREATE INDEX IF NOT EXISTS "idx_taxonomy_secondary_gin" ON "taxonomy_nodes" USING GIN ("secondary_parent_uids");
 
 -- CreateIndex
-CREATE INDEX "idx_taxonomy_synonyms_gin" ON "taxonomy_nodes" USING GIN ("synonyms");
+CREATE INDEX IF NOT EXISTS "idx_taxonomy_synonyms_gin" ON "taxonomy_nodes" USING GIN ("synonyms");
 
 -- CreateIndex
-CREATE INDEX "idx_taxonomy_tree_path" ON "taxonomy_nodes"("tree_path");
+CREATE INDEX IF NOT EXISTS "idx_taxonomy_tree_path" ON "taxonomy_nodes"("tree_path");
 
 -- CreateIndex
-CREATE INDEX "idx_taxonomy_type_stage" ON "taxonomy_nodes"("node_type", "lifecycle_stage");
+CREATE INDEX IF NOT EXISTS "idx_taxonomy_type_stage" ON "taxonomy_nodes"("node_type", "lifecycle_stage");
 
 -- CreateIndex
-CREATE INDEX "consent_logs_subject_idx" ON "consent_logs"("subject");
+CREATE INDEX IF NOT EXISTS "consent_logs_subject_idx" ON "consent_logs"("subject");
 
 -- CreateIndex
-CREATE INDEX "lead_outbox_status_available_at_idx" ON "lead_outbox"("status", "available_at");
+CREATE INDEX IF NOT EXISTS "lead_outbox_status_available_at_idx" ON "lead_outbox"("status", "available_at");
 
 -- CreateIndex
-CREATE INDEX "lead_outbox_lead_id_idx" ON "lead_outbox"("lead_id");
+CREATE INDEX IF NOT EXISTS "lead_outbox_lead_id_idx" ON "lead_outbox"("lead_id");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "satellite_projects_slug_key" ON "satellite_projects"("slug");
+CREATE UNIQUE INDEX IF NOT EXISTS "satellite_projects_slug_key" ON "satellite_projects"("slug");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "satellite_projects_api_key_hash_key" ON "satellite_projects"("api_key_hash");
+CREATE UNIQUE INDEX IF NOT EXISTS "satellite_projects_api_key_hash_key" ON "satellite_projects"("api_key_hash");
 
 -- CreateIndex
-CREATE INDEX "satellite_event_logs_project_id_created_at_idx" ON "satellite_event_logs"("project_id", "created_at");
+CREATE INDEX IF NOT EXISTS "satellite_event_logs_project_id_created_at_idx" ON "satellite_event_logs"("project_id", "created_at");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "satellite_event_logs_project_id_nonce_key" ON "satellite_event_logs"("project_id", "nonce");
+CREATE UNIQUE INDEX IF NOT EXISTS "satellite_event_logs_project_id_nonce_key" ON "satellite_event_logs"("project_id", "nonce");
 
 -- AddForeignKey
 ALTER TABLE "Post" ADD CONSTRAINT "Post_createdById_fkey" FOREIGN KEY ("createdById") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
