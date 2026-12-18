@@ -1,3 +1,4 @@
+import { seedFullTaxonomy } from "./seed-taxonomy";
 import { PrismaClient } from "../generated/prisma";
 
 const prisma = new PrismaClient();
@@ -390,6 +391,7 @@ async function main() {
     });
   }
 
+  await seedFullTaxonomy(prisma);
   console.log("Seed completed: 8 domains/hub, 8 bundles, 6 industries.");
 }
 
