@@ -4,7 +4,7 @@ import { BuilderConfigurator } from "~/components/builder/BuilderConfigurator";
 export const dynamic = "force-dynamic";
 
 export default async function BuilderPage() {
-  const { domains, options } = await api.taxonomy.getBuilderCatalog();
+  const { domains, categories, options } = await api.taxonomy.getBuilderCatalog();
 
   return (
     <main className="mx-auto max-w-4xl px-4 pt-[calc(16px+env(safe-area-inset-top))] md:px-8 md:pt-8">
@@ -13,10 +13,10 @@ export default async function BuilderPage() {
           Конструктор
         </h1>
         <p className="mt-1.5 text-[15px] text-muted-foreground">
-          {options.length} готовых пакетов и атомарных услуг по 7 направлениям с мгновенным расчётом сметы.
+          {options.length} готовых пакетов и атомарных услуг по 7 направлениям и {categories.length} категориям.
         </p>
       </div>
-      <BuilderConfigurator domains={domains} options={options} />
+      <BuilderConfigurator domains={domains} categories={categories} options={options} />
     </main>
   );
 }

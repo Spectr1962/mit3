@@ -1,3 +1,4 @@
+import { MEDIA_ARTICLES } from "~/data/media-articles";
 import { type MetadataRoute } from "next";
 import { db } from "~/server/db";
 
@@ -52,5 +53,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);
 
-  return [...staticRoutes, ...bundleRoutes, ...bridgeRoutes];
+  const mediaRoutes = MEDIA_ARTICLES.map((a) => ({ url: `${baseUrl}/media/${a.slug}`, lastModified: new Date(a.publishedAt), changeFrequency: "monthly" as const, priority: 0.75 }));
+  return [...staticRoutes, ...bundleRoutes, ...bridgeRoutes, ...mediaRoutes];
 }
