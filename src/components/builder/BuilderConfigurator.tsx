@@ -2,7 +2,10 @@
 
 import * as React from "react";
 import { CheckCircle2, Plus, Minus, SlidersHorizontal } from "lucide-react";
-import { useClientContextStore } from "~/store/use-client-context-store";
+import {
+  useClientContextStore,
+  type ScaleTier,
+} from "~/store/use-client-context-store";
 import { ResponsiveSheet } from "~/components/hig/ResponsiveSheet";
 import { useHaptic } from "~/hooks/use-haptic";
 import { api } from "~/trpc/react";
@@ -13,6 +16,13 @@ interface DomainOption {
   slug: string;
 }
 
+interface CategoryOption {
+  uid: string;
+  title: string;
+  primaryParentUid: string | null;
+  treePath: string;
+}
+
 interface CatalogOption {
   uid: string;
   title: string;
@@ -20,18 +30,29 @@ interface CatalogOption {
   artifact: string;
   startPriceRub: number;
   treePath: string;
+  parentUid?: string;
 }
+
+const SCALE_MULT: Record<ScaleTier, { label: string; mult: number }> = {
+  T1_Solo: { label: "Соло (1.0x)", mult: 1.0 },
+  T2_Small: { label: "Малый (1.4x)", mult: 1.4 },
+  T3_Mid: { label: "Средний (2.2x)", mult: 2.2 },
+  T4_Enterprise: { label: "Сеть (3.5x)", mult: 3.5 },
+};
 
 export function BuilderConfigurator({
   domains,
+  categories = [],
   options,
 }: {
   domains: DomainOption[];
+  categories?: CategoryOption[];
   options: CatalogOption[];
 }) {
   const haptic = useHaptic();
   const {
     scaleTier,
+    setScaleTier,
     infraStage,
     selectedServices,
     toggleService,
@@ -39,7 +60,8 @@ export function BuilderConfigurator({
     clearBuilder,
   } = useClientContextStore();
 
-  const [activePrefix, setActivePrefix] = React.useState<string>("all");
+  const [activeDomainUid, setActiveDomainUid] = React.useState<string>("all");
+  const [activeCategoryUid, setActiveCategoryUid] = React.useState<string>("all");
   const [sheetOpen, setSheetOpen] = React.useState(false);
   const [phone, setPhone] = React.useState("");
   const [name, setName] = React.useState("");
@@ -53,14 +75,30 @@ export function BuilderConfigurator({
     },
   });
 
+  const mult = SCALE_MULT[scaleTier].mult;
+  const getScaledPrice = (base: number) =>
+    Math.max(25000, Math.round((base * mult) / 1000) * 1000);
+
+  const domainCategories = React.useMemo(() => {
+    if (activeDomainUid === "all") return [];
+    return categories.filter((c) => c.primaryParentUid === activeDomainUid);
+  }, [categories, activeDomainUid]);
+
   const visibleOptions = React.useMemo(() => {
-    if (activePrefix === "all") return options;
-    return options.filter((o) => o.treePath.startsWith(`${activePrefix}.`));
-  }, [options, activePrefix]);
+    if (activeCategoryUid !== "all") {
+      return options.filter((o) => o.parentUid === activeCategoryUid);
+    }
+    if (activeDomainUid !== "all") {
+      const domIndex = domains.findIndex((d) => d.uid === activeDomainUid);
+      const prefix = String(domIndex + 1);
+      return options.filter((o) => o.treePath.startsWith(`${prefix}.`));
+    }
+    return options;
+  }, [options, domains, activeDomainUid, activeCategoryUid]);
 
   const selectedList = Object.values(selectedServices);
   const totalAmount = selectedList.reduce(
-    (sum, item) => sum + item.price * item.quantity,
+    (sum, item) => sum + getScaledPrice(item.price) * item.quantity,
     0,
   );
 
@@ -68,43 +106,73 @@ export function BuilderConfigurator({
     e.preventDefault();
     if (!phone.trim() || selectedList.length === 0) return;
 
+    const scaledItems = selectedList.map((s) => ({
+      ...s,
+      price: getScaledPrice(s.price),
+    }));
+
     createOrder.mutate({
       clientName: name.trim() || undefined,
       clientPhone: phone.trim(),
       scaleTier,
       infraStage,
-      items: selectedList,
+      items: scaledItems,
       totalAmountRub: Math.max(25000, totalAmount),
     });
   };
-
   return (
     <div className="pb-28">
-      <div className="no-scrollbar -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
+      <div className="mb-4 rounded-2xl bg-card p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:border dark:border-white/[0.08] dark:shadow-none">
+        <p className="mb-2 text-xs font-medium text-muted-foreground">
+          Масштаб бизнеса (пересчитывает смету в реальном времени):
+        </p>
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+          {(Object.keys(SCALE_MULT) as ScaleTier[]).map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => {
+                haptic("selection");
+                setScaleTier(t);
+              }}
+              className={`min-h-[38px] rounded-xl px-2.5 text-xs font-semibold transition-all ${
+                scaleTier === t
+                  ? "bg-primary text-primary-foreground shadow-xs"
+                  : "bg-secondary/80 text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {SCALE_MULT[t].label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="no-scrollbar -mx-4 mb-3 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
         <button
           type="button"
           onClick={() => {
             haptic("selection");
-            setActivePrefix("all");
+            setActiveDomainUid("all");
+            setActiveCategoryUid("all");
           }}
           className={`h-9 shrink-0 rounded-full px-4 text-[13px] font-semibold transition-colors ${
-            activePrefix === "all"
+            activeDomainUid === "all"
               ? "bg-primary text-primary-foreground"
               : "bg-secondary text-foreground hover:bg-secondary/80"
           }`}
         >
-          Все направления
+          Все направления ({options.length})
         </button>
-        {domains.map((dom, idx) => {
-          const prefix = String(idx + 1);
-          const active = activePrefix === prefix;
+        {domains.map((dom) => {
+          const active = activeDomainUid === dom.uid;
           return (
             <button
               key={dom.uid}
               type="button"
               onClick={() => {
                 haptic("selection");
-                setActivePrefix(active ? "all" : prefix);
+                setActiveDomainUid(active ? "all" : dom.uid);
+                setActiveCategoryUid("all");
               }}
               className={`h-9 shrink-0 rounded-full px-4 text-[13px] font-medium transition-colors ${
                 active
@@ -117,10 +185,50 @@ export function BuilderConfigurator({
           );
         })}
       </div>
+
+      {domainCategories.length > 0 && (
+        <div className="no-scrollbar -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
+          <button
+            type="button"
+            onClick={() => {
+              haptic("selection");
+              setActiveCategoryUid("all");
+            }}
+            className={`h-8 shrink-0 rounded-lg px-3 text-xs font-semibold transition-colors ${
+              activeCategoryUid === "all"
+                ? "bg-foreground text-background"
+                : "bg-secondary/70 text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            Все категории раздела
+          </button>
+          {domainCategories.map((cat) => {
+            const active = activeCategoryUid === cat.uid;
+            return (
+              <button
+                key={cat.uid}
+                type="button"
+                onClick={() => {
+                  haptic("selection");
+                  setActiveCategoryUid(active ? "all" : cat.uid);
+                }}
+                className={`h-8 shrink-0 rounded-lg px-3 text-xs font-medium transition-colors ${
+                  active
+                    ? "bg-foreground font-semibold text-background"
+                    : "bg-secondary/70 text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {cat.title}
+              </button>
+            );
+          })}
+        </div>
+      )}
       <div className="divide-y divide-border/50 overflow-hidden rounded-2xl bg-card shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:border dark:border-white/[0.08] dark:shadow-none">
         {visibleOptions.map((item) => {
           const selected = selectedServices[item.uid];
           const checked = Boolean(selected);
+          const displayPrice = getScaledPrice(item.startPriceRub);
           return (
             <div key={item.uid} className="p-4">
               <div className="flex items-start justify-between gap-4">
@@ -130,7 +238,7 @@ export function BuilderConfigurator({
                     {item.semanticSummary}
                   </p>
                   <p className="mt-1.5 text-[14px] font-bold text-primary">
-                    {item.startPriceRub.toLocaleString("ru-RU")} ₽
+                    {displayPrice.toLocaleString("ru-RU")} ₽
                   </p>
                 </div>
 
@@ -200,7 +308,7 @@ export function BuilderConfigurator({
           <div className="mx-auto flex max-w-4xl items-center justify-between gap-4">
             <div>
               <span className="block text-[11px] text-muted-foreground">
-                Выбрано модулей: {selectedList.length}
+                Выбрано модулей: {selectedList.length} ({SCALE_MULT[scaleTier].label})
               </span>
               <span className="text-[19px] font-bold tracking-tight">
                 {totalAmount.toLocaleString("ru-RU")} ₽
@@ -252,7 +360,7 @@ export function BuilderConfigurator({
                     {s.title} × {s.quantity}
                   </span>
                   <span className="shrink-0 font-bold">
-                    {(s.price * s.quantity).toLocaleString("ru-RU")} ₽
+                    {(getScaledPrice(s.price) * s.quantity).toLocaleString("ru-RU")} ₽
                   </span>
                 </div>
               ))}
@@ -286,7 +394,7 @@ export function BuilderConfigurator({
             <button
               type="submit"
               disabled={createOrder.isPending}
-              className="min-h-[48px] w-full rounded-xl bg-primary text-[15px] font-semibold text-primary-foreground transition-transform active:scale-95 disabled:opacity-60"
+              className="min-h-[48px] w-full rounded-xl bg-primary text-[15px] font-semibold text-primary-foreground"
             >
               {createOrder.isPending ? "Отправка..." : "Подтвердить и отправить"}
             </button>

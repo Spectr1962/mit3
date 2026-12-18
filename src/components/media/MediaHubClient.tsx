@@ -1,4 +1,5 @@
 "use client";
+import { MEDIA_ARTICLES } from "~/data/media-articles";
 
 import * as React from "react";
 import Link from "next/link";
@@ -14,35 +15,6 @@ interface IndustryDemoItem {
   mainPain: string;
 }
 
-const CASE_STUDIES = [
-  {
-    id: "case-stroika-rag",
-    tag: "Строительство · bnd_005",
-    title: "Как AI-сметчик в Telegram снизил долю пустых звонков на 62% в загородном строительстве",
-    metric: "−62% пустых звонков · Ответ за 8 сек.",
-    summary:
-      "Внедрили RAG-агента на базе прайсов и типовых проектов каркасных домов с автопередачей расчёта и контакта в amoCRM.",
-    targetSlug: "ai-konsultant-rag-i-avtomatizaciya-crm",
-  },
-  {
-    id: "case-med-reanimaciya",
-    tag: "Медицина · bnd_004",
-    title: "Реанимация Яндекс Директ и сайта стоматологии: снижение CPL с 4 800 ₽ до 2 150 ₽ за 14 дней",
-    metric: "CPL −55% · Конверсия сайта +2.4 п.п.",
-    summary:
-      "Убрали нецелевые ключи, пересобрали первый экран под имплантацию по 24-ФЗ и подключили вечернюю запись через бота.",
-    targetSlug: "reanimaciya-reklamy-i-konversii",
-  },
-  {
-    id: "case-it-geo",
-    tag: "IT / SaaS · bnd_008",
-    title: "Выход B2B SaaS-платформы в ТОП-3 рекомендаций Яндекс Нейро, Алисы и ChatGPT за 3 недели",
-    metric: "Share of Model: 48% целевых промптов",
-    summary:
-      "Провели аудит галлюцинаций нейросетей, внедрили JSON-LD @graph и подготовили фактологические блоки с метриками.",
-    targetSlug: "ai-vidimost-brenda-geo-start",
-  },
-];
 
 export function MediaHubClient({ industries }: { industries: IndustryDemoItem[] }) {
   const haptic = useHaptic();
@@ -204,9 +176,9 @@ export function MediaHubClient({ industries }: { industries: IndustryDemoItem[] 
       )}
       {(tab === "all" || tab === "cases") && (
         <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {CASE_STUDIES.map((cs) => (
+          {MEDIA_ARTICLES.map((cs) => (
             <article
-              key={cs.id}
+              key={cs.slug}
               className="flex flex-col justify-between rounded-2xl bg-card p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:border dark:border-white/[0.08] dark:shadow-none"
             >
               <div>
@@ -228,10 +200,10 @@ export function MediaHubClient({ industries }: { industries: IndustryDemoItem[] 
 
               <div className="mt-4 border-t border-border/50 pt-3">
                 <Link
-                  href={`/solutions/${cs.targetSlug}`}
+                  href={`/media/${cs.slug}`}
                   className="inline-flex items-center gap-1 text-[13px] font-semibold text-primary"
                 >
-                  <span>Применить в своём проекте</span>
+                  <span>Читать полный разбор кейса</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
