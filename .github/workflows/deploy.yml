@@ -61,6 +61,7 @@ jobs:
             npm ci
             npx prisma generate
             npx prisma migrate deploy
+            npx prisma db execute --file prisma/data/04_taxonomy_v1_0_prod.sql --schema prisma/schema.prisma
             pm2 delete pwa-app || true
             pm2 start npm --name "pwa-app" -- start
             pm2 delete pwa-outbox || true
