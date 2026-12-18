@@ -67,7 +67,7 @@ jobs:
             pm2 save
             smoke_ok=0
             for i in 1 2 3 4 5 6 7 8 9 10; do
-              if curl --fail --silent --show-error --max-time 5 http://127.0.0 >/tmp/pwa-health.json; then
+              if curl --fail --silent --show-error --max-time 5 http://127.0.0.1:3000/api/health >/tmp/pwa-health.json; then
                 smoke_ok=1
                 break
               fi
