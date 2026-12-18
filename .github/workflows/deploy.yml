@@ -38,7 +38,7 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
             rm -rf /tmp/pwa-app-next-previous
-            cp -a /var/www/pwa-app/.next /tmp/pwa-app-next-previous
+            cp -a /var/www/pwa-app/.next /tmp/pwa-app-next-previous && rm -rf /var/www/pwa-app/.next
 
       - name: Копирование собранного проекта на VPS
         uses: appleboy/scp-action@v0.1.7
@@ -63,6 +63,8 @@ jobs:
             npx prisma db push --accept-data-loss
             npx tsx prisma/seed.ts
             pm2 delete pwa-app || true
+            pkill -f next-server || true
+            sleep 1
             pm2 delete pwa-outbox || true
             pm2 start npm --name "pwa-app" -- start
             pm2 save
