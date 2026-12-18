@@ -1,5 +1,16 @@
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, publicProcedure } from "~/server/api/trpc";
+
+function verifyAdminKey(secret: string) {
+  const expected = process.env.ADMIN_SECRET ?? process.env.CRON_SECRET;
+  if (!expected || secret !== expected) {
+    throw new TRPCError({
+      code: "UNAUTHORIZED",
+      message: "Неверный ключ доступа администратора",
+    });
+  }
+}
 
 export const ordersRouter = createTRPCRouter({
   create: publicProcedure
@@ -40,5 +51,31 @@ export const ordersRouter = createTRPCRouter({
         },
       });
       return { id: order.id, status: order.status };
+    }),
+
+  getAllAdmin: publicProcedure
+    .input(z.object({ adminSecret: z.string().min(1) }))
+    .query(async ({ ctx, input }) => {
+      verifyAdminKey(input.adminSecret);
+      return ctx.db.order.findMany({
+        orderBy: { createdAt: "desc" },
+        take: 100,
+      });
+    }),
+
+  updateStatusAdmin: publicProcedure
+    .input(
+      z.object({
+        adminSecret: z.string().min(1),
+        orderId: z.string(),
+        status: z.enum(["new", "in_progress", "completed", "cancelled"]),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      verifyAdminKey(input.adminSecret);
+      return ctx.db.order.update({
+        where: { id: input.orderId },
+        data: { status: input.status },
+      });
     }),
 });
