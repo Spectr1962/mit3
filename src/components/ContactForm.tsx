@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
-import { api } from "~/trpc/react";
+import { api, TRPCReactProvider } from "~/trpc/react";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
@@ -15,6 +15,14 @@ interface ServiceOption {
 }
 
 export function ContactForm({ services }: { services: ServiceOption[] }) {
+    return (
+        <TRPCReactProvider>
+            <ContactFormFields services={services} />
+        </TRPCReactProvider>
+    );
+}
+
+function ContactFormFields({ services }: { services: ServiceOption[] }) {
     const searchParams = useSearchParams();
     const initialService = searchParams.get("service") ?? "";
 
@@ -22,6 +30,7 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
     const [contact, setContact] = useState("");
     const [serviceSlug, setServiceSlug] = useState(initialService);
     const [message, setMessage] = useState("");
+    const [consent, setConsent] = useState(false);
 
     useEffect(() => {
         if (initialService) setServiceSlug(initialService);
@@ -32,12 +41,13 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
             setName("");
             setContact("");
             setMessage("");
+            setConsent(false);
         },
     });
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        createLead.mutate({ name, contact, serviceSlug, message });
+        createLead.mutate({ name, contact, serviceSlug, message, consent });
     };
 
     if (createLead.isSuccess) {
@@ -113,6 +123,17 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
                 />
             </div>
 
+            <label className="flex items-start gap-2 text-sm">
+                <input
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(event) => setConsent(event.target.checked)}
+                    required
+                    className="mt-1 h-4 w-4 accent-primary"
+                />
+                <span>Согласен на обработку персональных данных для ответа на заявку.</span>
+            </label>
+
             {createLead.error && (
                 <p className="text-sm text-red-600">{createLead.error.message}</p>
             )}
@@ -120,7 +141,7 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
             <Button
                 type="submit"
                 className="w-full"
-                disabled={createLead.isPending}
+                disabled={createLead.isPending || !consent}
             >
                 {createLead.isPending ? "Отправка..." : "Отправить заявку"}
             </Button>
