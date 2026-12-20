@@ -1,405 +1,334 @@
-import { seedNicheSolutionBridges } from "./seed-bridges";
-import { seedFullTaxonomy } from "./seed-taxonomy";
-import { PrismaClient } from "../generated/prisma";
+import fs from "node:fs";
+import path from "node:path";
+import {
+  PrismaClient,
+  DripRolloutStatus,
+  LegalDocType,
+  TaxRegimeMode,
+} from "@prisma/client";
+import { z } from "zod";
+import { ACTIVE_LEGAL_DOCUMENTS } from "../src/lib/legal-documents";
 
 const prisma = new PrismaClient();
+const forcePrices = process.argv.includes("--force-prices");
 
-const DOMAINS = [
-  { uid: "lvl_0", parent: null, path: "0", level: 0, type: "domain" as const, slug: "services", title: "Услуги и решения MIT3" },
-  { uid: "dom_01", parent: "lvl_0", path: "1", level: 1, type: "domain" as const, slug: "strategiya-i-analitika", title: "Маркетинговая стратегия, исследования и юнит-экономика" },
-  { uid: "dom_02", parent: "lvl_0", path: "2", level: 1, type: "domain" as const, slug: "razrabotka-i-integracii", title: "Разработка сайтов, PWA-приложений и CRM-интеграции" },
-  { uid: "dom_03", parent: "lvl_0", path: "3", level: 1, type: "domain" as const, slug: "trafik-seo-i-geo", title: "Привлечение трафика, SEO и AI-видимость (GEO)" },
-  { uid: "dom_04", parent: "lvl_0", path: "4", level: 1, type: "domain" as const, slug: "kontent-prodakshn-i-dizayn", title: "Фото, видеопродакшн, бренд-дизайн и копирайтинг" },
-  { uid: "dom_05", parent: "lvl_0", path: "5", level: 1, type: "domain" as const, slug: "smm-reputaciya-i-pr", title: "SMM, управление репутацией (SERM) и медийный PR" },
-  { uid: "dom_06", parent: "lvl_0", path: "6", level: 1, type: "domain" as const, slug: "konversiya-i-uteplyayushchie-voronki", title: "Оптимизация конверсии (CRO), CRM-маркетинг и лояльность" },
-  { uid: "dom_07", parent: "lvl_0", path: "7", level: 1, type: "domain" as const, slug: "ai-agenty-i-skvoznaya-analitika", title: "AI-агенты (RAG), автоматизация n8n и сквозная BI-аналитика" },
-];
+const SectorSchema = z.object({
+  uid: z.string(),
+  name: z.string(),
+  sortOrder: z.number(),
+});
+const IndustrySchema = z.object({
+  uid: z.string(),
+  slug: z.string(),
+  macroSectorUid: z.string(),
+  name: z.string(),
+  avgCheckLabel: z.string().optional(),
+  aiHookTitle: z.string().optional(),
+});
+const ServiceSchema = z.object({
+  uid: z.string(),
+  slug: z.string(),
+  level: z.number().int().min(1).max(4),
+  parentUid: z.string().nullable(),
+  title: z.string(),
+  shortSummary: z.string(),
+  basePriceRub: z.number().int().positive(),
+  slaDays: z.number().int().positive(),
+  deliverableText: z.string(),
+});
+const BundleSchema = z.object({
+  uid: z.string(),
+  slug: z.string(),
+  tierBadge: z.string(),
+  title: z.string(),
+  subtitle: z.string(),
+  basePriceRub: z.number().int().positive(),
+  slaDays: z.number().int().positive(),
+  isOneTimeAudit: z.boolean(),
+  retainerUpsellUid: z.string().nullable(),
+  serviceUids: z.array(z.string()).min(1),
+});
+const PlaybookSchema = z.object({
+  bundleUid: z.string(),
+  version: z.number().int(),
+  milestonesTemplate: z.array(z.any()),
+  metricKeysTemplate: z.array(z.string()),
+  welcomeMessageMd: z.string(),
+});
+const SystemInitSchema = z.object({
+  settings: z.array(
+    z.object({ key: z.string(), valueJson: z.any(), description: z.string() }),
+  ),
+  prompts: z.array(
+    z.object({
+      promptKey: z.string(),
+      version: z.number(),
+      systemPrompt: z.string(),
+      stopWordsArray: z.array(z.string()),
+    }),
+  ),
+});
 
-const BUNDLES = [
-  {
-    uid: "bnd_001",
-    primaryParentUid: "cat_001",
-    secondaryParentUids: ["cat_003"],
-    treePath: "1.1.bnd_001",
-    slug: "ekspress-diagnostika-rynka-i-ekonomiki",
-    title: "Экспресс-диагностика спроса, конкурентов и юнит-экономики",
-    semanticSummary: "Быстрая проверка ёмкости ниши, разбор воронок конкурентов и расчёт предельной стоимости клиента (CAC/ROMI) до запуска рекламного бюджета.",
-    synonyms: ["анализ ниши и конкурентов", "расчёт юнит экономики перед запуском", "проверка спроса и окупаемости рекламы"],
-    negativeKeywords: ["настройка яндекс директ", "разработка сайта", "ведение соцсетей"],
-    artifact: "Комплексный отчёт TAM/SAM/SOM, сравнительная таблица конкурентов и финмодель в таблицах",
-    kpi: "Точность прогноза спроса и плановый ROMI (%)",
-    tier: "S",
-    passThroughCost: 0,
-    aiValueBase: 25000,
-    requiredPrerequisiteUid: null,
-    includesUids: ["cls_0001", "cls_0002", "cls_0007"],
-    prerequisiteUids: [],
-    upsellUids: ["cls_0008", "bnd_002", "bnd_003"],
-    allowedFacets: ["fct_01:all", "fct_02:malyy-biznes,sredniy-biznes,startap", "fct_03:zapusk-s-nulya,rost-masshtabirovanie"],
-    clientPrecondition: "Описание продукта/услуги и целевая география продаж",
-    externalCosts: "Нет (0 руб.)",
-    retainerUpsellUid: "cls_0008",
-    pwaRetentionHook: "Интерактивный калькулятор CAC/LTV в ЛК с пересчётом сценариев",
-    lifecycleStage: "active" as const,
-    reviewDate: "2027-06-18",
-  },
-  {
-    uid: "bnd_002",
-    primaryParentUid: "cat_005",
-    secondaryParentUids: ["cat_011", "cat_007"],
-    treePath: "2.1.bnd_002",
-    slug: "bystryy-zapusk-lending-i-direkt",
-    title: "Быстрый запуск лидогенерации: УТП + Лендинг + Яндекс Директ (1-й мес.)",
-    semanticSummary: "Сборка продающего одностраничного сайта с сильным УТП, настройка веб-аналитики и запуск горячего поискового трафика из Яндекс Директ под ключ.",
-    synonyms: ["лендинг и яндекс директ под ключ", "быстрый запуск рекламы и сайта", "упаковка и трафик с поиска"],
-    negativeKeywords: ["многостраничный интернет магазин", "seo продвижение", "таргет вконтакте"],
-    artifact: "Адаптивный лендинг, настроенная Яндекс Метрика и запущенные поисковые кампании Директ",
-    kpi: "Стоимость целевой заявки (CPL) и конверсия посадочной (CR, %)",
-    tier: "M",
-    passThroughCost: 15000,
-    aiValueBase: 35000,
-    requiredPrerequisiteUid: null,
-    includesUids: ["cls_0004", "itm_00042", "itm_00001", "itm_00008", "itm_00020"],
-    prerequisiteUids: ["cls_0001"],
-    upsellUids: ["itm_00020", "itm_00021", "itm_00058"],
-    allowedFacets: ["fct_01:all", "fct_02:ekspert-lichnyy-brend,malyy-biznes,startap", "fct_03:zapusk-s-nulya"],
-    clientPrecondition: "Зарегистрированный домен и доступ к аккаунту Яндекс Бизнес / Директ",
-    externalCosts: "Рекламный бюджет Яндекс Директ + оплата хостинга/домена",
-    retainerUpsellUid: "itm_00020",
-    pwaRetentionHook: "Дашборд статусов сборки + лента входящих лидов и цели Метрики в ЛК",
-    lifecycleStage: "active" as const,
-    reviewDate: "2027-06-18",
-  },
-  {
-    uid: "bnd_003",
-    primaryParentUid: "cat_012",
-    secondaryParentUids: ["cat_016"],
-    treePath: "3.4.bnd_003",
-    slug: "testovyy-zapusk-vk-i-telegram-ads",
-    title: "Тестовый запуск трафика из соцсетей: Смыслы + Креативы + VK / TG Ads",
-    semanticSummary: "Формулировка офферов, отрисовка комплекта рекламных баннеров и тестовый запуск таргетированной рекламы в VK Реклама и Telegram Ads.",
-    synonyms: ["таргет вк и телеграм адс под ключ", "реклама в соцсетях с креативами", "тестовый запуск таргета"],
-    negativeKeywords: ["ведение группы вк", "посевы у блогеров", "контекстная реклама"],
-    artifact: "Матрица офферов, набор рекламных креативов и настроенные кампании в VK / TG Ads",
-    kpi: "Стоимость подписчика (CPF) или квалифицированной заявки (CPL)",
-    tier: "M",
-    passThroughCost: 10000,
-    aiValueBase: 30000,
-    requiredPrerequisiteUid: null,
-    includesUids: ["cls_0004", "itm_00039", "itm_00023", "itm_00024"],
-    prerequisiteUids: ["itm_00008"],
-    upsellUids: ["itm_00023", "itm_00024", "itm_00056"],
-    allowedFacets: ["fct_01:all", "fct_02:ekspert-lichnyy-brend,malyy-biznes,sredniy-biznes,startap"],
-    clientPrecondition: "Наличие посадочной страницы, чат-бота или упакованного канала/сообщества",
-    externalCosts: "Бюджет VK Реклама и/или пополнение кабинета Telegram Ads (от 500 евро)",
-    retainerUpsellUid: "itm_00023",
-    pwaRetentionHook: "Трекер тестов связок (CTR / CPL) и согласование креативов в 1 клик",
-    lifecycleStage: "active" as const,
-    reviewDate: "2027-06-18",
-  },
-  {
-    uid: "bnd_004",
-    primaryParentUid: "cat_022",
-    secondaryParentUids: ["cat_012", "cat_017"],
-    treePath: "6.2.bnd_004",
-    slug: "reanimaciya-reklamy-i-konversii",
-    title: "Реанимация рекламы и конверсии: UX-аудит + Аудит таргета + Пересборка оффера",
-    semanticSummary: "Комплексный аудит текущей рекламы и посадочной страницы с переписыванием продающих смыслов для быстрого снижения стоимости лида без увеличения бюджета.",
-    synonyms: ["почему дорогие лиды с рекламы", "аудит сайта и рекламы", "снижение стоимости заявки"],
-    negativeKeywords: ["создание сайта с нуля", "seo оптимизация", "видеосъёмка"],
-    artifact: "Отчёт по UX и рекламным кабинетам + обновлённые тексты и прототип офферов сайта",
-    kpi: "Снижение стоимости заявки (CPL) и рост конверсии сайта (CR, %)",
-    tier: "S",
-    passThroughCost: 0,
-    aiValueBase: 28000,
-    requiredPrerequisiteUid: null,
-    includesUids: ["itm_00057", "itm_00025", "itm_00042"],
-    prerequisiteUids: ["itm_00008"],
-    upsellUids: ["itm_00058", "itm_00020", "itm_00024"],
-    allowedFacets: ["fct_01:all", "fct_02:malyy-biznes,sredniy-biznes,krupnyy-biznes"],
-    clientPrecondition: "Действующий сайт с установленной Яндекс Метрикой (Вебвизор) и рекламный кабинет",
-    externalCosts: "Нет (0 руб.)",
-    retainerUpsellUid: "itm_00058",
-    pwaRetentionHook: "Интерактивный чек-лист правок со статусами «В работе / Внедрено» в ЛК",
-    lifecycleStage: "active" as const,
-    reviewDate: "2027-06-18",
-  },
-  {
-    uid: "bnd_005",
-    primaryParentUid: "cat_025",
-    secondaryParentUids: ["cat_006", "cat_021"],
-    treePath: "7.2.bnd_005",
-    slug: "ai-konsultant-rag-i-avtomatizaciya-crm",
-    title: "AI-консультант и автообработка лидов 24/7 (RAG-бот + n8n-интеграция)",
-    semanticSummary: "Внедрение умного нейропродавца на базе корпоративной базы знаний (RAG) на сайт и в мессенджеры с автоматической передачей лидов в CRM через n8n.",
-    synonyms: ["нейропродавец на сайт и в телеграм", "ии консультант по базе знаний", "внедрение rag бота и n8n"],
-    negativeKeywords: ["простой кнопочный бот", "разработка мобильного приложения", "настройка таргета"],
-    artifact: "Обученный RAG AI-агент на векторной БД и рабочие воркфлоу интеграции с CRM в n8n",
-    kpi: "Скорость первого ответа (< 10 сек.) и конверсия диалога в лид (%)",
-    tier: "L",
-    passThroughCost: 5000,
-    aiValueBase: 30000,
-    requiredPrerequisiteUid: "itm_00007",
-    includesUids: ["itm_00067", "itm_00068"],
-    prerequisiteUids: ["itm_00007"],
-    upsellUids: ["itm_00069", "itm_00064"],
-    allowedFacets: ["fct_01:all", "fct_02:malyy-biznes,sredniy-biznes,krupnyy-biznes,startap"],
-    clientPrecondition: "Настроенная CRM (amoCRM/Битрикс24) и базовые регламенты/прайсы в PDF или Doc",
-    externalCosts: "Аренда VPS + токены LLM API + оплата коннекторов мессенджеров (WABA/Salebot)",
-    retainerUpsellUid: "itm_00067",
-    pwaRetentionHook: "Кнопка «Загрузить документ в базу знаний бота» и просмотр логов диалогов в ЛК",
-    lifecycleStage: "active" as const,
-    reviewDate: "2027-06-18",
-  },
-  {
-    uid: "bnd_006",
-    primaryParentUid: "cat_025",
-    secondaryParentUids: ["cat_017", "cat_018"],
-    treePath: "7.2.bnd_006",
-    slug: "avtonomnyy-ai-kontent-zavod",
-    title: "Автономный AI-контент-завод: Tone of Voice + Пайплайн генерации + Шаблоны",
-    semanticSummary: "Разработка голоса бренда, настройка мультиагентного ИИ-пайплайна для потоковой генерации постов/статей и создание мастер-шаблонов визуальных обложек.",
-    synonyms: ["ии контент завод под ключ", "автоматизация ведения соцсетей нейросетями", "генерация контента по брендбуку"],
-    negativeKeywords: ["выездная видеосъёмка", "ручное ведение сообщества", "закупка рекламы у блогеров"],
-    artifact: "Документ Tone of Voice, настроенный AI-пайплайн генерации текстов и набор шаблонов обложек",
-    kpi: "Снижение себестоимости и ускорение выпуска единицы контента в 3–5 раз",
-    tier: "M",
-    passThroughCost: 5000,
-    aiValueBase: 27000,
-    requiredPrerequisiteUid: null,
-    includesUids: ["itm_00043", "itm_00070", "itm_00039"],
-    prerequisiteUids: ["cls_0004"],
-    upsellUids: ["itm_00040", "itm_00044", "itm_00045"],
-    allowedFacets: ["fct_01:all", "fct_02:ekspert-lichnyy-brend,malyy-biznes,sredniy-biznes,startap"],
-    clientPrecondition: "Выбранные площадки публикаций (Telegram / ВК / Блог) и 3–5 примеров удачных материалов",
-    externalCosts: "Токены LLM API / генераторов изображений + подписка на платформу автоматизации",
-    retainerUpsellUid: "itm_00044",
-    pwaRetentionHook: "Генератор черновиков постов по теме внутри ЛК + библиотека шаблонов обложек",
-    lifecycleStage: "active" as const,
-    reviewDate: "2027-06-18",
-  },
-  {
-    uid: "bnd_007",
-    primaryParentUid: "cat_016",
-    secondaryParentUids: ["cat_017", "cat_002"],
-    treePath: "4.3.bnd_007",
-    slug: "b2b-upakovka-kejsy-i-prezentaciya",
-    title: "B2B-упаковка для крупных сделок: Позиционирование + Кейсы + Презентация КП",
-    semanticSummary: "Формирование сильного УТП, упаковка экспертных текстовых кейсов и дизайн продающей презентации/коммерческого предложения для переговоров и тендеров.",
-    synonyms: ["упаковка b2b бизнеса под ключ", "дизайн презентации и написание кейсов", "маркетинг кит и коммерческое предложение"],
-    negativeKeywords: ["программирование сайта", "настройка контекстной рекламы", "инфографика для маркетплейсов"],
-    artifact: "Платформа УТП, 2–3 оформленных кейса и презентация КП в форматах PDF и Figma",
-    kpi: "Рост конверсии из отправки КП во встречу или оплату (%)",
-    tier: "M",
-    passThroughCost: 5000,
-    aiValueBase: 23000,
-    requiredPrerequisiteUid: null,
-    includesUids: ["cls_0004", "itm_00042", "itm_00038"],
-    prerequisiteUids: ["cls_0003"],
-    upsellUids: ["itm_00002", "itm_00031", "itm_00052"],
-    allowedFacets: ["fct_01:b2b-promyshlennost,stroitelstvo-nedvizhimost,it-saas,medicina-kliniki,edtech-obrazovanie"],
-    clientPrecondition: "Фактура по 2–3 выполненным проектам клиента (интервью 30 минут с основателем)",
-    externalCosts: "Нет (0 руб.)",
-    retainerUpsellUid: "itm_00042",
-    pwaRetentionHook: "Личная медиатека презентаций и кейсов в ЛК с быстрым шарингом ссылки клиентам",
-    lifecycleStage: "active" as const,
-    reviewDate: "2027-06-18",
-  },
-  {
-    uid: "bnd_008",
-    primaryParentUid: "cat_010",
-    secondaryParentUids: ["cat_009", "cat_019"],
-    treePath: "3.2.bnd_008",
-    slug: "ai-vidimost-brenda-geo-start",
-    title: "AI-видимость бренда (GEO): Аудит ответов нейросетей + Разметка Schema.org",
-    semanticSummary: "Диагностика упоминаний компании в ChatGPT, Яндекс Алисе и Perplexity с внедрением семантической JSON-LD разметки для роста цитируемости в ИИ-поиске.",
-    synonyms: ["продвижение в ответах нейросетей", "geo оптимизация сайта", "проверка бренда в chatgpt и алисе"],
-    negativeKeywords: ["классическое seo продвижение", "покупка ссылок на биржах", "настройка яндекс директ"],
-    artifact: "Отчёт Share of Model в нейросетях и валидный код JSON-LD разметки на шаблонах сайта",
-    kpi: "Частота упоминания бренда в целевых промптах ИИ (%)",
-    tier: "S",
-    passThroughCost: 0,
-    aiValueBase: 25000,
-    requiredPrerequisiteUid: null,
-    includesUids: ["itm_00019", "itm_00017"],
-    prerequisiteUids: ["itm_00002"],
-    upsellUids: ["itm_00018", "itm_00052"],
-    allowedFacets: ["fct_01:all", "fct_02:malyy-biznes,sredniy-biznes,krupnyy-biznes,it-saas"],
-    clientPrecondition: "Действующий корпоративный сайт с доступом к редактированию кода/CMS",
-    externalCosts: "Нет (0 руб.)",
-    retainerUpsellUid: "itm_00018",
-    pwaRetentionHook: "Ежемесячный трекер цитируемости бренда в ИИ-ассистентах внутри ЛК",
-    lifecycleStage: "beta" as const,
-    reviewDate: "2027-03-18",
-  },
-];
-
-const INDUSTRIES = [
-  {
-    uid: "ind_dom_01",
-    slug: "stroitelstvo-nedvizhimost",
-    title: "Строительство, недвижимость и инженерия",
-    facetCode: "stroitelstvo-nedvizhimost",
-    complexityMultiplier: 1.15,
-    checkRange: "300 тыс. – 25 млн ₽",
-    marginRange: "25–40%",
-    complianceRules: "Маркировка ОРД; членство в СРО; требования 214-ФЗ и правила рекламы ипотеки ИЖС",
-    mainPain: "Высокая конкуренция в Директе; инженеры тратят дни на расчёт нецелевых смет; длинный цикл сделки (3–9 мес.)",
-    scopeOut: "Мелкий бытовой ремонт («муж на час»), госзаказы с отсрочкой > 90 дней, бытовки < 100 тыс. ₽",
-    routingRule: "При T3/T4 + I0_Zero блокируется продажа сложных AI-интеграций до Fast-Track Onboarding (лендинг/квиз + CRM за 14 дней).",
-    entryBundles: ["bnd_002", "bnd_005", "bnd_007"],
-    aiHookTitle: "AI-сметчик дома/ремонта в мессенджере: предварительный бюджет за 30 секунд",
-    qualifierQuestions: [
-      { id: "q1", text: "Кто сейчас принимает заявки и считает предварительные сметы?", options: ["Сам собственник / прораб", "1–2 менеджера", "Отдел продаж + сметчики", "Колл-центр и филиалы"] },
-      { id: "q2", text: "Куда попадают контакты с рекламы и звонков?", options: ["WhatsApp и блокнот", "Таблица Excel", "Настроенная CRM", "CRM + 1С и сквозная аналитика"] },
-      { id: "q3", text: "Сколько объектов или сделок вы ведёте одновременно?", options: ["1–3 объекта", "4–10 объектов", "10–30 объектов", "Более 30 или целый ЖК"] },
-    ],
-  },
-  {
-    uid: "ind_dom_02",
-    slug: "medicina-kliniki",
-    title: "Частная медицина, стоматология и эстетика",
-    facetCode: "medicina-kliniki",
-    complexityMultiplier: 1.25,
-    checkRange: "100 – 800 тыс. ₽",
-    marginRange: "35–55%",
-    complianceRules: "Медлицензия; ст. 24 ФЗ «О рекламе»; запрет ретаргетинга по чувствительным болезням; маркировка ОРД",
-    mainPain: "Сверхдорогой клик в Директе; администраторы медленно отвечают вечером; низкая возвращаемость пациентов",
-    scopeOut: "Клиники исключительно по ОМС, аптечные сети, надомные мастера без лицензии",
-    routingRule: "Запрещён запуск трафика при отсутствии лицензий/прайса на сайте (I0_Zero) — сначала Fast-Track Compliance Onboarding + Яндекс Карты/ПроДокторов.",
-    entryBundles: ["bnd_005", "bnd_004", "bnd_006", "bnd_008"],
-    aiHookTitle: "AI-координатор записи 24/7 в WhatsApp и МИС: консультация по услугам и запись без звонка",
-    qualifierQuestions: [
-      { id: "q1", text: "Сколько врачебных кабинетов или стоматологических кресел в практике?", options: ["1 кабинет", "2–4 кресла", "5–12 кабинетов", "Сеть филиалов"] },
-      { id: "q2", text: "Как происходит запись пациентов, написавших вечером?", options: ["Отвечаю сам или утром вручную", "В МИС, но переписка вручную", "Дежурный администратор", "Колл-центр и аналитика"] },
-      { id: "q3", text: "Какое направление приносит основную выручку?", options: ["Разовые консультации", "Курсовое лечение и абонементы", "Имплантация, пластика, операции", "Комплексный Check-Up"] },
-    ],
-  },
-  {
-    uid: "ind_dom_03",
-    slug: "b2b-promyshlennost",
-    title: "B2B-производство, промышленность и спецтехника",
-    facetCode: "b2b-promyshlennost",
-    complexityMultiplier: 1.20,
-    checkRange: "300 тыс. – 30 млн ₽",
-    marginRange: "25–40%",
-    complianceRules: "Допуски СРО; декларации ТР ТС; дисклеймер ПСК при рекламе лизинга; маркировка ОРД",
-    mainPain: "Инженеры тратят дни на расчёт нецелевых ТЗ; слабые коммерческие предложения для тендеров; долгий цикл согласования",
-    scopeOut: "Сырьевые монополисты, госзакупки без влияния маркетинга, приём металлолома",
-    routingRule: "При T3/T4 с устаревшим сайтом (I0_Zero) сначала разворачивается Fast-Track Industrial Onboarding: тендерное КП (bnd_007) + квиз-лендинг + CRM.",
-    entryBundles: ["bnd_007", "bnd_005", "bnd_002", "bnd_008"],
-    aiHookTitle: "AI-инженер подбора оборудования и расчёта сметы по ТЗ с генерацией PDF-КП",
-    qualifierQuestions: [
-      { id: "q1", text: "Кто делает предварительный расчёт сметы или подбирает оборудование по ТЗ?", options: ["Собственник / инженер", "1–2 менеджера", "Отдел B2B-продаж и сметчики", "Филиалы и дилерская сеть"] },
-      { id: "q2", text: "Где хранятся прайс-листы, остатки и история переговоров?", options: ["В голове и Excel", "В почте и мессенджерах", "Настроенная CRM", "CRM + 1C:ERP"] },
-      { id: "q3", text: "Какой средний срок принятия решения клиентом?", options: ["1–7 дней (аренда/расходники)", "2–6 недель (оборудование)", "2+ мес. (тендеры и лизинг)", "Годовые контракты"] },
-    ],
-  },
-  {
-    uid: "ind_dom_04",
-    slug: "yurist-buhgalteriya-konsalting",
-    title: "Юридические, бухгалтерские и консалтинговые услуги",
-    facetCode: "yurist-buhgalteriya-konsalting",
-    complexityMultiplier: 1.15,
-    checkRange: "120 – 600 тыс. ₽",
-    marginRange: "50–75%",
-    complianceRules: "Запрет гарантий 100% списания долгов (ФАС) и обещаний результата суда; 152-ФЗ; маркировка ОРД",
-    mainPain: "Огромная доля нецелевых обращений без бюджета; клиенты сравнивают только минимальный тариф",
-    scopeOut: "Разовые консультации за 2 000 ₽, МФО, мелкие бытовые споры",
-    routingRule: "Запрет запуска агрессивного трафика для T1_Solo до установки AI-фильтра квалификации (bnd_005 T1), чтобы избежать перегруза.",
-    entryBundles: ["bnd_005", "bnd_002", "bnd_006", "bnd_007"],
-    aiHookTitle: "AI-фильтр квалификации обращений: проверка суммы долга / системы налогообложения и запись на разбор",
-    qualifierQuestions: [
-      { id: "q1", text: "Сколько специалистов (бухгалтеров, юристов, менеджеров) в вашей практике?", options: ["Я один", "Команда 2–8 чел.", "Компания 9–35 чел.", "Сеть 35+ чел."] },
-      { id: "q2", text: "Кто проводит первичную квалификацию обращений?", options: ["Я сам бесплатно по телефону", "Помощник в таблицу", "Менеджеры в CRM", "Колл-центр и скрипты"] },
-      { id: "q3", text: "Какая модель оплаты преобладает?", options: ["Ежемесячный ретейнер бухучёта", "Проектный фикс БФЛ и лицензии", "Крупные арбитражные и налоговые споры", "Абонентское сопровождение"] },
-    ],
-  },
-  {
-    uid: "ind_dom_05",
-    slug: "it-saas",
-    title: "IT-решения, SaaS и профессиональный EdTech",
-    facetCode: "it-saas",
-    complexityMultiplier: 1.10,
-    checkRange: "100 тыс. – 3 млн ₽",
-    marginRange: "65–85%",
-    complianceRules: "Реестр российского ПО Минцифры; образовательная лицензия и ФИС ФРДО; локализация серверов 152-ФЗ; ОРД",
-    mainPain: "Высокий CAC; клиенты уходят с триала, не разобравшись в настройках; копирайтеры допускают фактические ошибки",
-    scopeOut: "Курсы «успешного успеха» без лицензии, эзотерика, ремонт ПК",
-    routingRule: "Приоритет GEO-видимости (bnd_008) и экспертного AI-контент-завода (bnd_006) над прямой контекстной рекламой.",
-    entryBundles: ["bnd_006", "bnd_005", "bnd_007", "bnd_008"],
-    aiHookTitle: "AI-инженер онбординга и оценки MVP/тарифа SaaS по документации и задачам команды",
-    qualifierQuestions: [
-      { id: "q1", text: "Кто проводит демонстрацию продукта, оценку ТЗ или подбор программы обучения?", options: ["Сам фаундер / автор", "1–2 менеджера", "Отдел продаж + пресейл", "B2B-департамент"] },
-      { id: "q2", text: "Где сейчас главное узкое горлышко воронки?", options: ["Мало обращений и не понимают ценность", "Отваливаются на триале и вебинарах", "Нужен захват органики из ИИ", "Долгий цикл B2B-согласования"] },
-      { id: "q3", text: "Какова модель монетизации?", options: ["Подписка SaaS MRR", "Заказная разработка и внедрение", "Курсы и программы ДПО", "Корпоративное обучение"] },
-    ],
-  },
-  {
-    uid: "ind_dom_06",
-    slug: "avto-deteyling-premium-retail",
-    title: "Автобизнес, детейлинг и премиальный E-commerce",
-    facetCode: "avto-deteyling-premium-retail",
-    complexityMultiplier: 1.15,
-    checkRange: "90 тыс. – 5 млн ₽",
-    marginRange: "35–60%",
-    complianceRules: "Маркировка «Честный ЗНАК»; прозрачность расчёта утильсбора (ФАС); 152-ФЗ по VIN; маркировка ОРД",
-    mainPain: "Долгий ручной расчёт стоимости по авто/VIN или размерам изделия; высокая цена первого заказа при низкой возвращаемости",
-    scopeOut: "Эконом-шиномонтаж, мойки самообслуживания, дешёвый дропшиппинг < 1 500 ₽",
-    routingRule: "70% покупателей хотят узнать цену под свои параметры за 15 секунд — ядром старта является AI-калькулятор (bnd_005) + Карты.",
-    entryBundles: ["bnd_005", "bnd_002", "bnd_003", "bnd_004"],
-    aiHookTitle: "AI-калькулятор расчёта стоимости по модели авто/VIN или размерам за 15 секунд",
-    qualifierQuestions: [
-      { id: "q1", text: "Сколько человек принимает заявки и считает стоимость для клиентов?", options: ["Я сам мастер / основатель", "1–2 приёмщика", "Отдел продаж 3+ чел. и склад", "Сеть филиалов"] },
-      { id: "q2", text: "Что чаще всего тормозит закрытие сделки?", options: ["Долгий ручной расчёт по авто/VIN/размерам", "Дорогой лид в рекламе", "Низкая возвращаемость на повторные покупки", "Недоверие к предоплате"] },
-      { id: "q3", text: "Какой средний чек основной услуги или заказа?", options: ["До 80 тыс. ₽", "80–150 тыс. ₽", "150–500 тыс. ₽", "Свыше 500 тыс. ₽"] },
-    ],
-  },
-];
+function readJson<T>(fileName: string, schema: z.ZodType<T>): T {
+  const fullPath = path.join(
+    decodeURIComponent(new URL(".", import.meta.url).pathname),
+    "seed-data",
+    fileName,
+  );
+  const raw = JSON.parse(fs.readFileSync(fullPath, "utf-8"));
+  return schema.parse(raw);
+}
 
 async function main() {
-  for (const d of DOMAINS) {
-    await prisma.taxonomyNode.upsert({
-      where: { uid: d.uid },
-      update: { title: d.title, slug: d.slug },
-      create: {
-        uid: d.uid,
-        primaryParentUid: d.parent,
-        treePath: d.path,
-        level: d.level,
-        nodeType: d.type,
-        slug: d.slug,
-        title: d.title,
-        semanticSummary: d.title,
-        startPriceRub: 25000,
-      },
-    });
-  }
+  const sectors = readJson("01-sectors.json", z.array(SectorSchema));
+  const industries = readJson("02-industries.json", z.array(IndustrySchema));
+  const services = readJson("03-services.json", z.array(ServiceSchema)).sort(
+    (a, b) => a.level - b.level,
+  );
+  const bundles = readJson("04-bundles.json", z.array(BundleSchema));
+  const playbooks = readJson("05-playbooks.json", z.array(PlaybookSchema));
+  const sysInit = readJson("06-system-init.json", SystemInitSchema);
+  const legalDocs = ACTIVE_LEGAL_DOCUMENTS.map((doc) => ({
+    ...doc,
+    docType: LegalDocType[doc.docType],
+  }));
 
-  for (const b of BUNDLES) {
-    await prisma.bundle.upsert({
-      where: { uid: b.uid },
-      update: { ...b },
-      create: { ...b },
-    });
-  }
+  await prisma.$transaction(async (tx) => {
+    const sectorMap = new Map<string, string>();
+    for (const s of sectors) {
+      const rec = await tx.macroSector.upsert({
+        where: { uid: s.uid },
+        update: { name: s.name, sortOrder: s.sortOrder },
+        create: s,
+      });
+      sectorMap.set(s.uid, rec.id);
+    }
 
-  for (const ind of INDUSTRIES) {
-    await prisma.industryNode.upsert({
-      where: { uid: ind.uid },
-      update: { ...ind },
-      create: { ...ind },
-    });
-  }
+    const industryRecords = [];
+    for (const ind of industries) {
+      const macroSectorId = sectorMap.get(ind.macroSectorUid);
+      if (!macroSectorId)
+        throw new Error(`Unknown macroSectorUid: ${ind.macroSectorUid}`);
+      const rec = await tx.industryNode.upsert({
+        where: { uid: ind.uid },
+        update: {
+          name: ind.name,
+          slug: ind.slug,
+          avgCheckLabel: ind.avgCheckLabel,
+          aiHookTitle: ind.aiHookTitle,
+        },
+        create: {
+          uid: ind.uid,
+          slug: ind.slug,
+          macroSectorId,
+          name: ind.name,
+          avgCheckLabel: ind.avgCheckLabel,
+          aiHookTitle: ind.aiHookTitle,
+        },
+      });
+      industryRecords.push({ ...rec, macroSectorUid: ind.macroSectorUid });
+    }
 
-  await seedFullTaxonomy(prisma);
-  await seedNicheSolutionBridges(prisma);
-  console.log("Seed completed: 8 domains/hub, 8 bundles, 6 industries.");
+    const serviceMap = new Map<string, string>();
+    for (const srv of services) {
+      const rec = await tx.serviceItem.upsert({
+        where: { uid: srv.uid },
+        update: {
+          slug: srv.slug,
+          level: srv.level,
+          parentUid: srv.parentUid,
+          title: srv.title,
+          shortSummary: srv.shortSummary,
+          slaDays: srv.slaDays,
+          deliverableText: srv.deliverableText,
+          ...(forcePrices ? { basePriceRub: srv.basePriceRub } : {}),
+        },
+        create: srv,
+      });
+      serviceMap.set(srv.uid, rec.id);
+    }
+
+    const bundleMap = new Map<string, string>();
+    const bundleRecords = [];
+    for (const bnd of bundles) {
+      const rec = await tx.serviceBundle.upsert({
+        where: { uid: bnd.uid },
+        update: {
+          slug: bnd.slug,
+          tierBadge: bnd.tierBadge,
+          title: bnd.title,
+          subtitle: bnd.subtitle,
+          slaDays: bnd.slaDays,
+          isOneTimeAudit: bnd.isOneTimeAudit,
+          retainerUpsellUid: bnd.retainerUpsellUid,
+          ...(forcePrices ? { basePriceRub: bnd.basePriceRub } : {}),
+        },
+        create: {
+          uid: bnd.uid,
+          slug: bnd.slug,
+          tierBadge: bnd.tierBadge,
+          title: bnd.title,
+          subtitle: bnd.subtitle,
+          basePriceRub: bnd.basePriceRub,
+          slaDays: bnd.slaDays,
+          isOneTimeAudit: bnd.isOneTimeAudit,
+          retainerUpsellUid: bnd.retainerUpsellUid,
+        },
+      });
+      bundleMap.set(bnd.uid, rec.id);
+      bundleRecords.push(rec);
+
+      await tx.bundleServiceItem.deleteMany({ where: { bundleId: rec.id } });
+      await tx.bundleServiceItem.createMany({
+        data: bnd.serviceUids.map((sUid, idx) => {
+          const serviceId = serviceMap.get(sUid);
+          if (!serviceId) throw new Error(`Unknown serviceUid: ${sUid}`);
+          return { bundleId: rec.id, serviceId, sortOrder: idx + 1 };
+        }),
+      });
+    }
+
+    for (const pb of playbooks) {
+      const bundleId = bundleMap.get(pb.bundleUid);
+      if (!bundleId) continue;
+      await tx.provisioningPlaybook.upsert({
+        where: { bundleId },
+        update: {
+          version: pb.version,
+          milestonesTemplate: pb.milestonesTemplate,
+          metricKeysTemplate: pb.metricKeysTemplate,
+          welcomeMessageMd: pb.welcomeMessageMd,
+        },
+        create: {
+          bundleId,
+          version: pb.version,
+          milestonesTemplate: pb.milestonesTemplate,
+          metricKeysTemplate: pb.metricKeysTemplate,
+          welcomeMessageMd: pb.welcomeMessageMd,
+        },
+      });
+    }
+
+    let pairIndex = 0;
+    for (const ind of industryRecords) {
+      for (const bnd of bundleRecords) {
+        const fullSlug = `${ind.slug}/${bnd.slug}`;
+        const isSensitive =
+          ind.macroSectorUid === "sec_med" ||
+          ind.macroSectorUid === "sec_legal";
+        const rolloutBatch = Math.floor(pairIndex / 15) + 1;
+        pairIndex++;
+
+        await tx.nicheSolutionPage.upsert({
+          where: {
+            industryId_bundleId: { industryId: ind.id, bundleId: bnd.id },
+          },
+          update: { h1Title: `${bnd.title} для ниши «${ind.name}»` },
+          create: {
+            industryId: ind.id,
+            bundleId: bnd.id,
+            fullSlug,
+            h1Title: `${bnd.title} для ниши «${ind.name}»`,
+            directAnswerBox: `${bnd.title} под ключ для сферы «${ind.name}»: срок ${bnd.slaDays} рабочих дней, стоимость от ${bnd.basePriceRub.toLocaleString("ru-RU")} ₽. Пакет включает планирование, запуск и передачу понятных отчётов по заявкам и маркетинговым результатам.`,
+            faqJson: [
+              {
+                q: `Сколько стоит внедрение для ниши ${ind.name}?`,
+                a: `Базовая стоимость пакета от ${bnd.basePriceRub.toLocaleString("ru-RU")} ₽.`,
+              },
+              {
+                q: `За какой срок запускается решение?`,
+                a: `Стартовый срок запуска составляет ${bnd.slaDays} рабочих дней с учётом согласованных исходных данных.`,
+              },
+              {
+                q: `Что включено в передачу проекта?`,
+                a: `Передаются настройки, инструкции и план дальнейшего развития: контент, лидогенерация, аналитика и интеграции из состава пакета.`,
+              },
+            ],
+            rolloutBatch,
+            dripStatus: isSensitive
+              ? DripRolloutStatus.GUARDRAIL_HOLD
+              : DripRolloutStatus.QUEUED,
+            guardrailReason: isSensitive ? "SENSITIVE_SECTOR_REVIEW" : null,
+          },
+        });
+      }
+    }
+
+    for (const st of sysInit.settings) {
+      await tx.systemSetting.upsert({
+        where: { key: st.key },
+        update: {},
+        create: {
+          key: st.key,
+          valueJson: st.valueJson,
+          description: st.description,
+        },
+      });
+    }
+
+    for (const pr of sysInit.prompts) {
+      await tx.promptVersion.upsert({
+        where: {
+          promptKey_version: { promptKey: pr.promptKey, version: pr.version },
+        },
+        update: {},
+        create: {
+          promptKey: pr.promptKey,
+          version: pr.version,
+          systemPrompt: pr.systemPrompt,
+          stopWordsArray: pr.stopWordsArray,
+          isActive: true,
+        },
+      });
+    }
+
+    for (const doc of legalDocs) {
+      await tx.legalDocVersion.updateMany({
+        where: {
+          docType: doc.docType,
+          isActive: true,
+          versionCode: { not: doc.versionCode },
+        },
+        data: { isActive: false },
+      });
+
+      await tx.legalDocVersion.upsert({
+        where: {
+          docType_versionCode: {
+            docType: doc.docType,
+            versionCode: doc.versionCode,
+          },
+        },
+        update: { contentMd: doc.contentMd, isActive: true },
+        create: {
+          docType: doc.docType,
+          versionCode: doc.versionCode,
+          contentMd: doc.contentMd,
+          isActive: true,
+        },
+      });
+    }
+
+    for (const year of [2026, 2027]) {
+      await tx.taxPeriodLedger.upsert({
+        where: { year_taxRegime: { year, taxRegime: TaxRegimeMode.NPD } },
+        update: {},
+        create: {
+          year,
+          taxRegime: TaxRegimeMode.NPD,
+          totalIncomeRub: 0,
+          limitAlertSent: false,
+        },
+      });
+    }
+  });
+
+  console.log("Seed completed successfully");
 }
 
 main()
   .catch((e) => {
-    console.error(e);
+    console.error("Seed failed:", e);
     process.exit(1);
   })
   .finally(async () => {

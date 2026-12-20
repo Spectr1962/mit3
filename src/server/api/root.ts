@@ -1,21 +1,13 @@
-import {
-  createCallerFactory,
-  createTRPCRouter,
-  publicProcedure,
-} from "~/server/api/trpc";
-import { bundlesRouter } from "~/server/api/routers/bundles";
-import { industriesRouter } from "~/server/api/routers/industries";
-import { ordersRouter } from "~/server/api/routers/orders";
-import { taxonomyRouter } from "~/server/api/routers/taxonomy";
+import { createCallerFactory, createTRPCRouter } from "./trpc";
+import { publicRouter } from "./routers/public";
+import { workspaceRouter } from "./routers/workspace";
+import { controlPlaneRouter } from "./routers/controlPlane";
 
 export const appRouter = createTRPCRouter({
-  health: publicProcedure.query(() => ({ status: "ok" })),
-  bundles: bundlesRouter,
-  industries: industriesRouter,
-  orders: ordersRouter,
-  taxonomy: taxonomyRouter,
+  public: publicRouter,
+  workspace: workspaceRouter,
+  cp: controlPlaneRouter,
 });
 
 export type AppRouter = typeof appRouter;
-
 export const createCaller = createCallerFactory(appRouter);

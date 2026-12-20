@@ -1,54 +1,36 @@
 import { NextResponse } from "next/server";
 import { db } from "~/server/db";
+import { renderLlmsTxtManifest } from "~/server/domain/seo-geo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export async function GET() {
-  const [bundles, industries] = await Promise.all([
-    db.bundle.findMany({
-      where: { lifecycleStage: { in: ["active", "beta"] } },
+  const [bundles, services, industries] = await Promise.all([
+    db.serviceBundle.findMany({
+      where: { status: "ACTIVE" },
       orderBy: { uid: "asc" },
     }),
+    db.serviceItem.findMany({
+      where: { status: "ACTIVE" },
+      orderBy: [{ level: "asc" }, { uid: "asc" }],
+    }),
     db.industryNode.findMany({
-      where: { level: 1 },
-      orderBy: { uid: "asc" },
+      where: { status: "ACTIVE" },
+      orderBy: { name: "asc" },
     }),
   ]);
 
-  const sections = [
-    "# MIT3 Digital & MarTech — Полная спецификация услуг и цен (РФ, 2026)",
-    "",
-    "По стандарту внедрения MIT3 все пакетные решения имеют фиксированный базовый порог (Floor Price >= 25 000 ₽), измеримый итоговый Artifact и прозрачный KPI.",
-    "",
-    "## Пакетные решения (Bundles v4.0)",
-    ...bundles.map((b) => {
-      const price = Math.max(25000, b.passThroughCost + b.aiValueBase);
-      return [
-        `### ${b.title} (${b.uid})`,
-        `- URL: https://mit3.ru${b.slug}`,
-        `- Стартовая стоимость: от ${price} ₽ (модель: ${b.pricingModel})`,
-        `- Описание: ${b.semanticSummary}`,
-        `- Итоговый артефакт: ${b.artifact}`,
-        `- Целевой KPI: ${b.kpi}`,
-        `- Условие старта: ${b.clientPrecondition}`,
-        b.requiredPrerequisiteUid
-          ? `- Обязательный фундамент при I0_Zero: ${b.requiredPrerequisiteUid}`
-          : null,
-        "",
-      ]
-        .filter(Boolean)
-        .join("\n");
-    }),
-    "## Профильные отрасли (Industry Taxonomy v3.0)",
-    ...industries.map(
-      (ind) =>
-        `- **${ind.title}** (${ind.uid}): чек ниши ${ind.checkRange ?? "по запросу"}, коэф. сложности ${ind.complexityMultiplier}x. Комплаенс РФ: ${ind.complianceRules}`,
-    ),
-  ];
+  const baseManifest = renderLlmsTxtManifest({ bundles, industries });
+  const serviceLines = services.map(
+    (s) => `- ${s.title}: ${s.shortSummary}. От ${s.basePriceRub.toLocaleString("ru-RU")} руб. (${s.slaDays} дн.)`,
+  );
 
-  return new NextResponse(sections.join("\n"), {
+  const fullText = [baseManifest, "", "## Полный каталог отдельных модулей и услуг", ...serviceLines].join("\n");
+
+  return new NextResponse(fullText, {
+    status: 200,
     headers: {
-      "Content-Type": "text/markdown; charset=utf-8",
+      "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
     },
   });

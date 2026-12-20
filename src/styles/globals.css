@@ -1,3 +1,4 @@
+@import "./design-tokens.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -91,4 +92,27 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes mit3-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mit3-page-transition {
+  animation: mit3-page-enter var(--motion-duration-base) var(--motion-spring-snappy) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mit3-page-transition,
+  .mit3-motion-layer {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
 }

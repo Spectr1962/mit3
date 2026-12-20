@@ -1,0 +1,177 @@
+@theme inline {
+  --color-surface-base: var(--ds-surface-base);
+  --color-nav-l1: var(--ds-nav-l1);
+  --color-nav-l2: var(--ds-nav-l2);
+  --color-nav-l3: var(--ds-nav-l3);
+  --color-nav-elevated: var(--ds-nav-elevated);
+  --color-nav-text-primary: var(--ds-nav-text-primary);
+  --color-nav-text-secondary: var(--ds-nav-text-secondary);
+  --color-nav-text-muted: var(--ds-nav-text-muted);
+  --color-nav-border: var(--ds-nav-border);
+
+  --color-surface-card: var(--ds-surface-card);
+  --color-surface-elevated: var(--ds-surface-elevated);
+  --color-surface-overlay: var(--ds-surface-overlay);
+  --color-surface-glass: var(--ds-surface-glass);
+  --color-surface-glass-solid: var(--ds-surface-glass-solid);
+  --color-glass-specular: var(--ds-glass-specular);
+
+  --color-text-primary: var(--ds-text-primary);
+  --color-text-secondary: var(--ds-text-secondary);
+  --color-text-muted: var(--ds-text-muted);
+  --color-text-inverse: var(--ds-text-inverse);
+
+  --color-accent-primary: var(--ds-accent-primary);
+  --color-accent-hover: var(--ds-accent-hover);
+  --color-accent-soft: var(--ds-accent-soft);
+  --color-accent-glow: var(--ds-accent-glow);
+
+  --color-status-success: var(--ds-status-success);
+  --color-status-success-soft: var(--ds-status-success-soft);
+  --color-status-warning: var(--ds-status-warning);
+  --color-status-warning-soft: var(--ds-status-warning-soft);
+  --color-status-error: var(--ds-status-error);
+  --color-status-error-soft: var(--ds-status-error-soft);
+  --color-status-info: var(--ds-status-info);
+  --color-status-info-soft: var(--ds-status-info-soft);
+
+  --color-border-hairline: var(--ds-border-hairline);
+  --color-border-strong: var(--ds-border-strong);
+  --color-border-focus: var(--ds-border-focus);
+}
+
+:root,
+[data-theme="mix"] {
+  color-scheme: light;
+  --ds-surface-base: #ffffff;
+  --ds-surface-card: #f6f8fc;
+  --ds-surface-elevated: #ebeef5;
+  --ds-surface-overlay: #ffffff;
+  --ds-surface-glass: rgba(11, 16, 29, 0.88);
+  --ds-surface-glass-solid: #0b101d;
+  --ds-glass-specular: rgba(255, 255, 255, 0.14);
+
+  --ds-nav-l1: #060911;
+  --ds-nav-l2: #0b101d;
+  --ds-nav-l3: #11182b;
+  --ds-nav-elevated: #252f45;
+  --ds-nav-text-primary: #f3f5f9;
+  --ds-nav-text-secondary: #9ba7bf;
+  --ds-nav-text-muted: #7c89a3;
+  --ds-nav-border: rgba(255, 255, 255, 0.08);
+
+  --ds-text-primary: #111622;
+  --ds-text-secondary: #252f45;
+  --ds-text-muted: #4a5773;
+  --ds-text-inverse: #ffffff;
+  --ds-accent-primary: #6366f1;
+  --ds-accent-hover: #4f46e5;
+  --ds-accent-soft: rgba(99, 102, 241, 0.12);
+  --ds-accent-glow: rgba(99, 102, 241, 0.25);
+  --ds-status-success: #16a34a;
+  --ds-status-success-soft: rgba(22, 163, 74, 0.12);
+  --ds-status-warning: #d97706;
+  --ds-status-warning-soft: rgba(217, 119, 6, 0.12);
+  --ds-status-error: #dc2626;
+  --ds-status-error-soft: rgba(220, 38, 38, 0.12);
+  --ds-status-info: #0284c7;
+  --ds-status-info-soft: rgba(2, 132, 199, 0.12);
+  --ds-border-hairline: rgba(17, 22, 34, 0.08);
+  --ds-border-strong: #cbd5e1;
+  --ds-border-focus: #6366f1;
+  --radius-card: 1.25rem;
+  --radius-elevated: 0.875rem;
+  --radius-control: 0.75rem;
+  --radius-badge: 0.5rem;
+  --radius-sheet: 1.75rem;
+  --z-sticky: 20;
+  --z-navigation: 30;
+  --ds-tab-bar-h: 4.5rem;
+  --shadow-card-light: 0 4px 20px rgba(0, 0, 0, 0.04);
+  --shadow-cta-glow: 0 4px 16px var(--ds-accent-glow);
+  --motion-spring-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-duration-fast: 180ms;
+  --motion-duration-base: 300ms;
+  --motion-duration-slow: 380ms;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ds-surface-base: #eaeef5;
+  --ds-surface-card: #ffffff;
+  --ds-surface-elevated: #eef1f6;
+  --ds-surface-overlay: #ffffff;
+  --ds-surface-glass: rgba(255, 255, 255, 0.82);
+  --ds-surface-glass-solid: #ffffff;
+  --ds-glass-specular: rgba(255, 255, 255, 0.9);
+
+  --ds-nav-l1: #dce3ef;
+  --ds-nav-l2: #e8edf6;
+  --ds-nav-l3: #f5f7fc;
+  --ds-nav-elevated: #ffffff;
+  --ds-nav-text-primary: #111622;
+  --ds-nav-text-secondary: #252f45;
+  --ds-nav-text-muted: #4a5773;
+  --ds-nav-border: rgba(17, 22, 34, 0.08);
+
+  --ds-text-primary: #111622;
+  --ds-text-secondary: #252f45;
+  --ds-text-muted: #4a5773;
+  --ds-text-inverse: #ffffff;
+  --ds-accent-primary: #6366f1;
+  --ds-accent-hover: #4f46e5;
+  --ds-accent-soft: rgba(99, 102, 241, 0.12);
+  --ds-accent-glow: rgba(99, 102, 241, 0.25);
+  --ds-status-success: #16a34a;
+  --ds-status-success-soft: rgba(22, 163, 74, 0.12);
+  --ds-status-warning: #d97706;
+  --ds-status-warning-soft: rgba(217, 119, 6, 0.12);
+  --ds-status-error: #dc2626;
+  --ds-status-error-soft: rgba(220, 38, 38, 0.12);
+  --ds-status-info: #0284c7;
+  --ds-status-info-soft: rgba(2, 132, 199, 0.12);
+  --ds-border-hairline: rgba(17, 22, 34, 0.08);
+  --ds-border-strong: #cbd5e1;
+  --ds-border-focus: #6366f1;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ds-surface-base: #1d263b;
+  --ds-surface-card: #131a2b;
+  --ds-surface-elevated: #252f45;
+  --ds-surface-overlay: #1c2538;
+  --ds-surface-glass: rgba(16, 21, 34, 0.84);
+  --ds-surface-glass-solid: #151c2c;
+  --ds-glass-specular: rgba(255, 255, 255, 0.14);
+
+  --ds-nav-l1: #060911;
+  --ds-nav-l2: #0b101d;
+  --ds-nav-l3: #11182b;
+  --ds-nav-elevated: #252f45;
+  --ds-nav-text-primary: #f3f5f9;
+  --ds-nav-text-secondary: #9ba7bf;
+  --ds-nav-text-muted: #7c89a3;
+  --ds-nav-border: rgba(255, 255, 255, 0.08);
+
+  --ds-text-primary: #f3f5f9;
+  --ds-text-secondary: #9ba7bf;
+  --ds-text-muted: #7c89a3;
+  --ds-text-inverse: #ffffff;
+  --ds-accent-primary: #6366f1;
+  --ds-accent-hover: #7679f8;
+  --ds-accent-soft: rgba(99, 102, 241, 0.18);
+  --ds-accent-glow: rgba(99, 102, 241, 0.35);
+  --ds-status-success: #30d158;
+  --ds-status-success-soft: rgba(48, 209, 88, 0.14);
+  --ds-status-warning: #ff9f0a;
+  --ds-status-warning-soft: rgba(255, 159, 10, 0.15);
+  --ds-status-error: #ff6b61;
+  --ds-status-error-soft: rgba(255, 107, 97, 0.14);
+  --ds-status-info: #64d2ff;
+  --ds-status-info-soft: rgba(100, 210, 255, 0.14);
+  --ds-border-hairline: rgba(255, 255, 255, 0.08);
+  --ds-border-strong: #4a5773;
+  --ds-border-focus: #6366f1;
+}

@@ -4,29 +4,30 @@ import { db } from "~/server/db";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const startedAt = performance.now();
+  const startedAt = Date.now();
   try {
     await db.$queryRaw`SELECT 1`;
-    const latencyMs = Math.round(performance.now() - startedAt);
-    const status = latencyMs > 200 ? "degraded" : "ok";
+    const openUrgentTickets = await db.actionQueueItem.count({
+      where: { status: "OPEN", priority: 1 },
+    });
 
     return NextResponse.json(
       {
-        status,
-        database: "up",
-        latencyMs,
+        status: "healthy",
+        dbLatencyMs: Date.now() - startedAt,
+        openUrgentTickets,
         timestamp: new Date().toISOString(),
       },
-      { status: 200 },
+      { status: 200 }
     );
-  } catch {
+  } catch (err) {
     return NextResponse.json(
       {
-        status: "down",
-        database: "down",
+        status: "unhealthy",
+        error: err instanceof Error ? err.message : "Database unreachable",
         timestamp: new Date().toISOString(),
       },
-      { status: 503 },
+      { status: 503 }
     );
   }
 }
