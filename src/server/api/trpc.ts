@@ -1,49 +1,71 @@
-/**
- * YOU PROBABLY DON'T NEED TO EDIT THIS FILE, UNLESS:
- * 1. You want to modify request context (see Part 1).
- * 2. You want to create a new middleware or type of procedure (see Part 3).
- *
- * TL;DR - This is where all the tRPC server stuff is created and plugged in. The pieces you will
- * need to use are documented accordingly near the end.
- */
-
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import { ZodError } from "zod";
+import { db } from "../db";
+import {
+  checkZeroBurnKnowledgeAccess,
+  CP_SESSION_COOKIE_NAME,
+  extractIpSubnet,
+  hashUserAgent,
+  hasWorkspacePermission,
+  verifyControlPlaneCookieValue,
+  type GlobalRoleKey,
+  type WorkspacePermission,
+  type WorkspaceRoleKey,
+} from "../domain/security";
 
-import { auth } from "~/server/auth";
-import { db } from "~/server/db";
+export interface SessionUser {
+  id: string;
+  email: string | null;
+  telegramChatId: string | null;
+  role: GlobalRoleKey;
+}
 
-/**
- * 1. CONTEXT
- *
- * This section defines the "contexts" that are available in the backend API.
- *
- * These allow you to access things when processing a request, like the database, the session, etc.
- *
- * This helper generates the "internals" for a tRPC context. The API handler and RSC clients each
- * wrap this and provides the required context.
- *
- * @see https://trpc.io/docs/server/context
- */
 export const createTRPCContext = async (opts: { headers: Headers }) => {
-  const session = await auth();
+  const cookieHeader = opts.headers.get("cookie") ?? "";
+  const cookiesMap = Object.fromEntries(
+    cookieHeader.split(";").map((part) => {
+      const idx = part.indexOf("=");
+      if (idx === -1) return ["", ""];
+      return [
+        part.slice(0, idx).trim(),
+        decodeURIComponent(part.slice(idx + 1).trim()),
+      ];
+    }),
+  );
+
+  const cpCookieVal = cookiesMap[CP_SESSION_COOKIE_NAME];
+  const impWsId = cookiesMap["mit3_impersonate_ws"] ?? null;
+  const sessUserId = cookiesMap["mit3_session"];
+
+  let resolvedUser: SessionUser | null = null;
+  if (sessUserId) {
+    const dbUser = await db.user.findUnique({
+      where: { id: sessUserId },
+      select: { id: true, email: true, telegramChatId: true, role: true },
+    });
+    if (dbUser) {
+      resolvedUser = {
+        id: dbUser.id,
+        email: dbUser.email,
+        telegramChatId: dbUser.telegramChatId,
+        role: dbUser.role as GlobalRoleKey,
+      };
+    }
+  }
 
   return {
     db,
-    session,
-    ...opts,
+    user: resolvedUser,
+    headers: opts.headers,
+    cpCookieValue: cpCookieVal,
+    impersonatedWorkspaceId: impWsId,
   };
 };
 
-/**
- * 2. INITIALIZATION
- *
- * This is where the tRPC API is initialized, connecting the context and transformer. We also parse
- * ZodErrors so that you get typesafety on the frontend if your procedure fails due to validation
- * errors on the backend.
- */
-const t = initTRPC.context<typeof createTRPCContext>().create({
+export type TRPCContext = Awaited<ReturnType<typeof createTRPCContext>>;
+
+const t = initTRPC.context<TRPCContext>().create({
   transformer: superjson,
   errorFormatter({ shape, error }) {
     return {
@@ -57,77 +79,158 @@ const t = initTRPC.context<typeof createTRPCContext>().create({
   },
 });
 
-/**
- * Create a server-side caller.
- *
- * @see https://trpc.io/docs/server/server-side-calls
- */
 export const createCallerFactory = t.createCallerFactory;
-
-/**
- * 3. ROUTER & PROCEDURE (THE IMPORTANT BIT)
- *
- * These are the pieces you use to build your tRPC API. You should import these a lot in the
- * "/src/server/api/routers" directory.
- */
-
-/**
- * This is how you create new routers and sub-routers in your tRPC API.
- *
- * @see https://trpc.io/docs/router
- */
 export const createTRPCRouter = t.router;
+export const publicProcedure = t.procedure;
 
-/**
- * Middleware for timing procedure execution and adding an artificial delay in development.
- *
- * You can remove this if you don't like it, but it can help catch unwanted waterfalls by simulating
- * network latency that would occur in production but not in local development.
- */
-const timingMiddleware = t.middleware(async ({ next, path }) => {
-  const start = Date.now();
-
-  if (t._config.isDev) {
-    // artificial delay in dev
-    const waitMs = Math.floor(Math.random() * 400) + 100;
-    await new Promise((resolve) => setTimeout(resolve, waitMs));
+const enforceUserIsAuthed = t.middleware(({ ctx, next }) => {
+  if (!ctx.user) {
+    throw new TRPCError({
+      code: "UNAUTHORIZED",
+      message: "Требуется вход в систему",
+    });
   }
-
-  const result = await next();
-
-  const end = Date.now();
-  console.log(`[TRPC] ${path} took ${end - start}ms to execute`);
-
-  return result;
+  return next({ ctx: { ...ctx, user: ctx.user } });
 });
 
-/**
- * Public (unauthenticated) procedure
- *
- * This is the base piece you use to build new queries and mutations on your tRPC API. It does not
- * guarantee that a user querying is authorized, but you can still access user session data if they
- * are logged in.
- */
-export const publicProcedure = t.procedure.use(timingMiddleware);
+export const protectedProcedure = t.procedure.use(enforceUserIsAuthed);
 
-/**
- * Protected (authenticated) procedure
- *
- * If you want a query or mutation to ONLY be accessible to logged in users, use this. It verifies
- * the session is valid and guarantees `ctx.session.user` is not null.
- *
- * @see https://trpc.io/docs/procedures
- */
-export const protectedProcedure = t.procedure
-  .use(timingMiddleware)
-  .use(({ ctx, next }) => {
-    if (!ctx.session?.user) {
-      throw new TRPCError({ code: "UNAUTHORIZED" });
+export function createWorkspaceProcedure(
+  requiredPermission?: WorkspacePermission,
+) {
+  return protectedProcedure.use(async ({ ctx, type, getRawInput, next }) => {
+    const rawInput = (await getRawInput()) as
+      { workspaceId?: string } | undefined;
+    const workspaceId = rawInput?.workspaceId;
+
+    if (!workspaceId || typeof workspaceId !== "string") {
+      throw new TRPCError({
+        code: "BAD_REQUEST",
+        message: "Не передан идентификатор рабочего пространства",
+      });
     }
-    return next({
-      ctx: {
-        // infers the `session` as non-nullable
-        session: { ...ctx.session, user: ctx.session.user },
+
+    const isImpersonating =
+      ctx.user.role === "SUPERADMIN" &&
+      ctx.impersonatedWorkspaceId === workspaceId;
+
+    if (isImpersonating && type === "mutation") {
+      throw new TRPCError({
+        code: "FORBIDDEN",
+        message: "Мутации запрещены в режиме Read-Only Impersonation",
+      });
+    }
+
+    const workspace = await ctx.db.clientWorkspace.findUnique({
+      where: { id: workspaceId },
+      select: {
+        id: true,
+        isPaidActive: true,
+        scaleTier: true,
+        infraTier: true,
+        upgradeCreditRub: true,
       },
     });
+
+    if (!workspace) {
+      throw new TRPCError({
+        code: "NOT_FOUND",
+        message: "Рабочее пространство не найдено",
+      });
+    }
+
+    let memberRole: WorkspaceRoleKey | null = null;
+    if (isImpersonating) {
+      memberRole = "OWNER";
+    } else {
+      const membership = await ctx.db.workspaceMember.findUnique({
+        where: { workspaceId_userId: { workspaceId, userId: ctx.user.id } },
+        select: { role: true },
+      });
+      memberRole = (membership?.role as WorkspaceRoleKey | undefined) ?? null;
+    }
+
+    if (!memberRole) {
+      throw new TRPCError({
+        code: "FORBIDDEN",
+        message: "Нет доступа к данному кабинету",
+      });
+    }
+
+    if (
+      requiredPermission &&
+      !hasWorkspacePermission(memberRole, requiredPermission)
+    ) {
+      throw new TRPCError({
+        code: "FORBIDDEN",
+        message: "Недостаточно прав для этого действия",
+      });
+    }
+
+    return next({
+      ctx: { ...ctx, workspace, memberRole, isImpersonating },
+    });
   });
+}
+
+export const paidWorkspaceProcedure = createWorkspaceProcedure(
+  "workspace:manage_knowledge_rag",
+).use(({ ctx, next }) => {
+  const gate = checkZeroBurnKnowledgeAccess({
+    role: ctx.memberRole,
+    isPaidActive: ctx.workspace.isPaidActive,
+  });
+  if (!gate.allowed) {
+    throw new TRPCError({
+      code: "FORBIDDEN",
+      message:
+        "Загрузка базы знаний RAG доступна после оплаты стартового пакета",
+    });
+  }
+  return next({ ctx });
+});
+
+export const controlPlaneProcedure = protectedProcedure.use(
+  async ({ ctx, next, type }) => {
+    if (ctx.user.role !== "SUPERADMIN") {
+      throw new TRPCError({ code: "NOT_FOUND" });
+    }
+
+    if (type === "mutation" && ctx.impersonatedWorkspaceId) {
+      throw new TRPCError({
+        code: "FORBIDDEN",
+        message: "Мутации запрещены в режиме Read-Only Impersonation",
+      });
+    }
+
+    const secret = process.env.CP_SESSION_SECRET;
+    const ownerTgId = process.env.OWNER_TELEGRAM_ID;
+    if (!secret || !ownerTgId) {
+      throw new TRPCError({ code: "NOT_FOUND" });
+    }
+    const ipSubnet = extractIpSubnet(
+      ctx.headers.get("x-forwarded-for") ?? ctx.headers.get("x-real-ip"),
+    );
+    const uaHash = await hashUserAgent(ctx.headers.get("user-agent"));
+
+    const check = await verifyControlPlaneCookieValue({
+      cookieValue: ctx.cpCookieValue,
+      secret,
+      expectedOwnerTelegramId: ownerTgId,
+      currentIpSubnet: ipSubnet,
+      currentUaHash: uaHash,
+    });
+
+    if (!check.valid) {
+      throw new TRPCError({ code: "NOT_FOUND" });
+    }
+
+    return next({
+      ctx: {
+        ...ctx,
+        cpSession: check.payload!,
+        cpCookieName: CP_SESSION_COOKIE_NAME,
+      },
+    });
+  },
+);

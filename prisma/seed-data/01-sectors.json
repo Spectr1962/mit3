@@ -1,0 +1,8 @@
+[
+  { "uid": "sec_build", "name": "Стройка и ремонт", "sortOrder": 1 },
+  { "uid": "sec_med", "name": "Частная медицина", "sortOrder": 2 },
+  { "uid": "sec_prod", "name": "B2B-производство", "sortOrder": 3 },
+  { "uid": "sec_legal", "name": "Юристы и финансы", "sortOrder": 4 },
+  { "uid": "sec_it", "name": "IT и онлайн-школы", "sortOrder": 5 },
+  { "uid": "sec_auto", "name": "Авто и детейлинг", "sortOrder": 6 }
+]

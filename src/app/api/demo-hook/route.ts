@@ -1,68 +1,48 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { db } from "~/server/db";
+import { sanitizeTextFromPdn } from "~/server/domain/security";
 
-const ipHits = new Map<string, { count: number; resetAt: number }>();
-
-const DemoInputSchema = z.object({
-  industryUid: z.string().min(1),
-  userInput: z
-    .string()
-    .trim()
-    .min(3, "Слишком короткий запрос (минимум 3 символа)")
-    .max(300, "Максимум 300 символов для демо-режима"),
+const DemoHookSchema = z.object({
+  industrySlug: z.string().min(1),
+  userMessage: z.string().min(1).max(600),
 });
 
-export async function POST(req: Request) {
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  const now = Date.now();
-  const record = ipHits.get(ip);
-
-  if (record && record.resetAt > now) {
-    if (record.count >= 5) {
-      return NextResponse.json(
-        {
-          error:
-            "Превышен лимит демо-запросов (5 в час). Оставьте заявку для полного теста.",
-        },
-        { status: 429 },
-      );
-    }
-    record.count += 1;
-  } else {
-    ipHits.set(ip, { count: 1, resetAt: now + 3600_000 });
+export async function POST(request: NextRequest) {
+  const killSwitch = await db.systemSetting.findUnique({ where: { key: "enable_niche_ai_demos" } });
+  const enabled = (killSwitch?.valueJson as { enabled?: boolean } | undefined)?.enabled !== false;
+  if (!enabled) {
+    return NextResponse.json({ error: "Демо-режим временно приостановлен" }, { status: 503 });
   }
 
-  const body: unknown = await req.json().catch(() => null);
-  const parsed = DemoInputSchema.safeParse(body);
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+
+  const parsed = DemoHookSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? "Некорректный запрос" },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: "Invalid input" }, { status: 400 });
   }
 
   const industry = await db.industryNode.findUnique({
-    where: { uid: parsed.data.industryUid },
+    where: { slug: parsed.data.industrySlug },
+    include: { macroSector: true },
   });
 
   if (!industry) {
     return NextResponse.json({ error: "Отрасль не найдена" }, { status: 404 });
   }
 
-  const sanitizedInput = parsed.data.userInput.replace(/[<>]/g, "");
-
+  const sanitizedInput = sanitizeTextFromPdn(parsed.data.userMessage);
   const reply = [
-    `Предварительный AI-разбор для направления «${industry.title}» по вашему запросу («${sanitizedInput}»):`,
+    `Предварительный AI-разбор для направления «${industry.name}» по вашему запросу («${sanitizedInput}»):`,
     `• Сценарий: ${industry.aiHookTitle ?? "Автоматическая квалификация и расчёт сметы за 15 секунд"}.`,
-    `• Требования комплаенса РФ (2026): ${industry.complianceRules}.`,
-    `• Рекомендуемый трек старта: пакеты ${industry.entryBundles.join(", ").toUpperCase()} с интеграцией в CRM и передачей заявки менеджеру.`,
-  ].join("\n\n");
+    `• Сектор экономики: ${industry.macroSector.name} (средний чек ниши: ${industry.avgCheckLabel ?? "от 100 тыс. ₽"}).`,
+    `• Рекомендуемый старт: экспресс-диагностика или запуск PWA-витрины с интеграцией в CRM и Telegram.`,
+  ].join("\n");
 
-  return NextResponse.json({
-    ok: true,
-    reply,
-    recommendedBundleUid: industry.entryBundles[0] ?? "bnd_005",
-  });
+  return NextResponse.json({ ok: true, reply }, { status: 200 });
 }

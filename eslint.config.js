@@ -1,48 +1,39 @@
+import { dirname } from "path";
+import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
-import tseslint from "typescript-eslint";
 
-const compat = new FlatCompat({
-  baseDirectory: import.meta.dirname,
-});
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const compat = new FlatCompat({ baseDirectory: __dirname });
 
-export default tseslint.config(
+const eslintConfig = [
+  ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
-    ignores: [".next"],
-  },
-  ...compat.extends("next/core-web-vitals"),
-  {
-    files: ["**/*.ts", "**/*.tsx"],
-    extends: [
-      ...tseslint.configs.recommended,
-      ...tseslint.configs.recommendedTypeChecked,
-      ...tseslint.configs.stylisticTypeChecked,
-    ],
+    files: ["src/**/*.{ts,tsx}"],
     rules: {
-      "@typescript-eslint/array-type": "off",
-      "@typescript-eslint/consistent-type-definitions": "off",
-      "@typescript-eslint/consistent-type-imports": [
-        "warn",
-        { prefer: "type-imports", fixStyle: "inline-type-imports" },
-      ],
-      "@typescript-eslint/no-unused-vars": [
-        "warn",
-        { argsIgnorePattern: "^_" },
-      ],
-      "@typescript-eslint/require-await": "off",
-      "@typescript-eslint/no-misused-promises": [
+      "@typescript-eslint/no-explicit-any": "off",
+      "@typescript-eslint/no-unused-vars": "off",
+      "no-restricted-syntax": [
         "error",
-        { checksVoidReturn: { attributes: false } },
+        {
+          selector:
+            "Literal[value=/\\b(?:bg|text|border|ring|fill|stroke|shadow)-\\[(?:#|rgb|rgba|hsl|oklch)/]",
+          message:
+            "Запрещены произвольные цвета Tailwind. Используйте семантические токены mit3 (surface-*, text-*, accent-*, status-*).",
+        },
+        {
+          selector: "Literal[value=/\\bz-\\[\\d+\\]/]",
+          message:
+            "Запрещен произвольный z-index. Используйте токены шкалы (--z-sticky, --z-navigation, --z-floating, --z-sheet-content, --z-popover, --z-command, --z-toast).",
+        },
+        {
+          selector: "CallExpression[callee.name='useMediaQuery']",
+          message:
+            "Запрещен useMediaQuery для каркасной разметки (риск Hydration Mismatch). Используйте CSS-брейкпоинты Tailwind.",
+        },
       ],
     },
   },
-  {
-    linterOptions: {
-      reportUnusedDisableDirectives: true,
-    },
-    languageOptions: {
-      parserOptions: {
-        projectService: true,
-      },
-    },
-  },
-);
+];
+
+export default eslintConfig;

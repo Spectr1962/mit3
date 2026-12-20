@@ -1,0 +1,8 @@
+[
+  { "uid": "srv_001", "slug": "market-audit", "level": 1, "parentUid": null, "title": "Аудит спроса и ниши", "shortSummary": "Оценка спроса и конкурентов", "basePriceRub": 25000, "slaDays": 5, "deliverableText": "Отчёт с финмоделью" },
+  { "uid": "srv_002", "slug": "landing-pwa", "level": 1, "parentUid": null, "title": "Лендинг и PWA-модуль", "shortSummary": "Продающий сайт с установкой", "basePriceRub": 45000, "slaDays": 7, "deliverableText": "Сайт с аналитикой" },
+  { "uid": "srv_003", "slug": "yandex-direct-setup", "level": 2, "parentUid": "srv_002", "title": "Запуск Яндекс Директ", "shortSummary": "Поиск и ретаргетинг под ключ", "basePriceRub": 35000, "slaDays": 5, "deliverableText": "Рекламные кампании" },
+  { "uid": "srv_004", "slug": "rag-ai-bot", "level": 1, "parentUid": null, "title": "AI-консультант RAG", "shortSummary": "Бот по прайсам и регламентам", "basePriceRub": 40000, "slaDays": 7, "deliverableText": "Виджет и Telegram-бот" },
+  { "uid": "srv_005", "slug": "geo-seo-pack", "level": 1, "parentUid": null, "title": "GEO и AEO оптимизация", "shortSummary": "Видимость в Алисе и нейросетях", "basePriceRub": 30000, "slaDays": 10, "deliverableText": "Микроразметка и llms.txt" },
+  { "uid": "srv_006", "slug": "tg-vk-ads", "level": 2, "parentUid": "srv_002", "title": "Трафик TG и VK Ads", "shortSummary": "Офферы, креативы и запуск", "basePriceRub": 40000, "slaDays": 6, "deliverableText": "Кампании в соцсетях" }
+]

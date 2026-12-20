@@ -45,23 +45,23 @@ export function AccountClient() {
         Кабинет
       </h1>
 
-      <div className="flex items-center gap-4 rounded-2xl bg-card p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:border dark:border-white/[0.08] dark:shadow-none">
+      <div className="flex items-center gap-4 rounded-2xl bg-surface-card p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:border dark:border-white/[0.08] dark:shadow-none">
         <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xl font-bold text-primary">
           M3
         </div>
         <div>
           <p className="text-[17px] font-bold">Профиль клиента MIT3</p>
-          <p className="mt-0.5 text-[13px] text-muted-foreground">
+          <p className="mt-0.5 text-[13px] text-text-secondary">
             Текущий масштаб: <span className="font-semibold text-foreground">{scaleTier}</span>
           </p>
         </div>
       </div>
 
       <section>
-        <h2 className="mb-2 px-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+        <h2 className="mb-2 px-1 text-xs font-semibold tracking-wide text-text-secondary uppercase">
           Мои проекты и сметы
         </h2>
-        <div className="divide-y divide-border/50 overflow-hidden rounded-2xl bg-card shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:border dark:border-white/[0.08] dark:shadow-none">
+        <div className="divide-y divide-border/50 overflow-hidden rounded-2xl bg-surface-card shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:border dark:border-white/[0.08] dark:shadow-none">
           <Link
             href="/builder"
             className="flex min-h-[56px] items-center justify-between px-4 py-3 hover:bg-secondary/40"
@@ -70,14 +70,14 @@ export function AccountClient() {
               <SlidersHorizontal className="h-5 w-5 text-primary" />
               <div>
                 <p className="text-[15px] font-medium">Сохранённая сборка в Конструкторе</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-text-secondary">
                   {selectedCount > 0
                     ? `Выбрано модулей: ${selectedCount}`
                     : "Пока пусто — выберите услуги"}
                 </p>
               </div>
             </div>
-            <ChevronRight className="h-5 w-5 text-muted-foreground/70" />
+            <ChevronRight className="h-5 w-5 text-text-secondary/70" />
           </Link>
 
           <div className="px-4 py-3">
@@ -98,7 +98,7 @@ export function AccountClient() {
                 ))}
               </div>
             ) : (
-              <p className="mt-1 pl-8 text-xs text-muted-foreground">
+              <p className="mt-1 pl-8 text-xs text-text-secondary">
                 Вы ещё не открывали карточки пакетных решений.
               </p>
             )}
@@ -106,10 +106,10 @@ export function AccountClient() {
         </div>
       </section>
       <section>
-        <h2 className="mb-2 px-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+        <h2 className="mb-2 px-1 text-xs font-semibold tracking-wide text-text-secondary uppercase">
           Приложение и внешний вид
         </h2>
-        <div className="divide-y divide-border/50 overflow-hidden rounded-2xl bg-card shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:border dark:border-white/[0.08] dark:shadow-none">
+        <div className="divide-y divide-border/50 overflow-hidden rounded-2xl bg-surface-card shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:border dark:border-white/[0.08] dark:shadow-none">
           <div className="p-4">
             <p className="mb-2.5 text-[15px] font-medium">Тема оформления</p>
             {mounted && (
@@ -133,8 +133,8 @@ export function AccountClient() {
                       }}
                       className={`inline-flex items-center justify-center gap-1.5 rounded-[8px] text-[13px] transition-all ${
                         active
-                          ? "bg-card font-semibold text-foreground shadow-xs dark:bg-muted"
-                          : "font-medium text-muted-foreground"
+                          ? "bg-surface-card font-semibold text-foreground shadow-xs dark:bg-surface-elevated"
+                          : "font-medium text-text-secondary"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" />
@@ -159,21 +159,21 @@ export function AccountClient() {
                 <Smartphone className="h-5 w-5 text-primary" />
                 <div>
                   <p className="text-[15px] font-medium">Установить на экран «Домой»</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-text-secondary">
                     Быстрый доступ без браузерной строки и офлайн-режим
                   </p>
                 </div>
               </div>
-              <ChevronRight className="h-5 w-5 text-muted-foreground/70" />
+              <ChevronRight className="h-5 w-5 text-text-secondary/70" />
             </button>
           )}
         </div>
       </section>
       <section>
-        <h2 className="mb-2 px-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+        <h2 className="mb-2 px-1 text-xs font-semibold tracking-wide text-text-secondary uppercase">
           Поддержка и связь
         </h2>
-        <div className="overflow-hidden rounded-2xl bg-card shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:border dark:border-white/[0.08] dark:shadow-none">
+        <div className="overflow-hidden rounded-2xl bg-surface-card shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:border dark:border-white/[0.08] dark:shadow-none">
           <a
             href="https://t.me"
             target="_blank"
@@ -182,7 +182,7 @@ export function AccountClient() {
           >
             <div>
               <p className="text-[15px] font-medium">Написать менеджеру в Telegram</p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-text-secondary">
                 Оперативный разбор задачи и консультация по запуску
               </p>
             </div>
@@ -204,7 +204,7 @@ export function AccountClient() {
             </span>
             <div>
               <p className="font-semibold">Нажмите кнопку «Поделиться» (Share)</p>
-              <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+              <p className="mt-0.5 flex items-center gap-1 text-xs text-text-secondary">
                 Иконка <Share className="inline h-3.5 w-3.5 text-primary" /> в нижней панели
                 Safari или меню браузера.
               </p>
@@ -216,7 +216,7 @@ export function AccountClient() {
             </span>
             <div>
               <p className="font-semibold">Выберите «На экран «Домой»»</p>
-              <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+              <p className="mt-0.5 flex items-center gap-1 text-xs text-text-secondary">
                 Пункт со значком <PlusSquare className="inline h-3.5 w-3.5 text-primary" /> в
                 списке действий.
               </p>
@@ -228,7 +228,7 @@ export function AccountClient() {
             </span>
             <div>
               <p className="font-semibold">Нажмите «Добавить» в правом верхнем углу</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
+              <p className="mt-0.5 text-xs text-text-secondary">
                 Иконка mit3 появится на рабочем столе как нативное приложение.
               </p>
             </div>

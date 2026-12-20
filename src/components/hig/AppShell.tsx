@@ -60,7 +60,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Desktop Left Sidebar (>= 768px) */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-border/60 bg-card/70 px-4 py-6 backdrop-blur-xl md:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-border/60 bg-surface-card/70 px-4 py-6 backdrop-blur-xl md:flex">
         <Link
           href="/"
           className="mb-8 flex items-center gap-2.5 px-2 text-xl font-bold tracking-tight"
@@ -82,7 +82,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 className={`flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-[15px] font-medium transition-colors ${
                   active
                     ? "bg-primary/15 font-semibold text-primary"
-                    : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+                    : "text-text-secondary hover:bg-secondary/70 hover:text-foreground"
                 }`}
               >
                 <Icon className="h-5 w-5 shrink-0" />
@@ -92,7 +92,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="rounded-2xl bg-secondary/70 p-3.5 text-xs text-muted-foreground">
+        <div className="rounded-2xl bg-secondary/70 p-3.5 text-xs text-text-secondary">
           <p className="font-semibold text-foreground">MIT3 Digital & MarTech</p>
           <p className="mt-1">Системный маркетинг, PWA и AI-агенты под ключ.</p>
         </div>
@@ -119,7 +119,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               href={item.href}
               onClick={() => haptic("selection")}
               className={`flex flex-col items-center justify-center gap-0.5 transition-transform active:scale-95 ${
-                active ? "text-primary" : "text-muted-foreground"
+                active ? "text-primary" : "text-text-secondary"
               }`}
             >
               <Icon className="h-6 w-6" strokeWidth={active ? 2.25 : 1.75} />

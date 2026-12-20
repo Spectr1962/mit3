@@ -1,0 +1,8 @@
+[
+  { "uid": "ind_build_01", "slug": "stroitelstvo-domov", "macroSectorUid": "sec_build", "name": "Строительство домов", "avgCheckLabel": "от 300 тыс. ₽", "aiHookTitle": "AI-сметчик ремонта" },
+  { "uid": "ind_med_01", "slug": "stomatologiya", "macroSectorUid": "sec_med", "name": "Стоматология", "avgCheckLabel": "100 – 800 тыс. ₽", "aiHookTitle": "AI-администратор 24/7" },
+  { "uid": "ind_prod_01", "slug": "prom-oborudovanie", "macroSectorUid": "sec_prod", "name": "Промышленное оборудование", "avgCheckLabel": "от 300 тыс. ₽", "aiHookTitle": "AI-инженер подбора КП" },
+  { "uid": "ind_legal_01", "slug": "yuridicheskie-uslugi", "macroSectorUid": "sec_legal", "name": "Юридические услуги", "avgCheckLabel": "120 – 600 тыс. ₽", "aiHookTitle": "AI-фильтр обращений" },
+  { "uid": "ind_it_01", "slug": "saas-edtech", "macroSectorUid": "sec_it", "name": "SaaS и EdTech", "avgCheckLabel": "100 тыс. – 3 млн ₽", "aiHookTitle": "AI-онбординг клиентов" },
+  { "uid": "ind_auto_01", "slug": "detejling-avto", "macroSectorUid": "sec_auto", "name": "Детейлинг и автосервис", "avgCheckLabel": "90 тыс. – 5 млн ₽", "aiHookTitle": "AI-расчёт по VIN" }
+]

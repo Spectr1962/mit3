@@ -1,13 +1,28 @@
+import React from "react";
+
 interface JsonLdBundleProps {
-  slug: string;
+  canonicalUrl: string;
   title: string;
-  semanticSummary: string;
-  startPriceRub: number;
-  updatedAt: Date;
+  description: string;
+  startPriceRub?: number;
+  updatedAt?: Date;
+  faqs: readonly {
+    question: string;
+    answer: string;
+  }[];
 }
 
 export function JsonLdGraph({ bundle }: { bundle: JsonLdBundleProps }) {
-  const canonicalUrl = `https://mit3.ru{bundle.slug}`;
+  const canonicalUrl = bundle.canonicalUrl;
+  const offer = bundle.startPriceRub
+    ? {
+        "@type": "Offer",
+        priceCurrency: "RUB",
+        price: bundle.startPriceRub,
+        url: canonicalUrl,
+      }
+    : undefined;
+  const dateModified = bundle.updatedAt?.toISOString();
 
   const graph = {
     "@context": "https://schema.org",
@@ -21,26 +36,32 @@ export function JsonLdGraph({ bundle }: { bundle: JsonLdBundleProps }) {
           "@type": "SpeakableSpecification",
           cssSelector: ["#direct-answer-box", "h1"],
         },
-        dateModified: bundle.updatedAt.toISOString(),
+        ...(dateModified ? { dateModified } : {}),
       },
       {
         "@type": "Service",
         "@id": `${canonicalUrl}#service`,
         name: bundle.title,
-        description: bundle.semanticSummary,
+        description: bundle.description,
         provider: {
           "@type": "Organization",
           name: "MIT3 Digital & MarTech",
           url: "https://mit3.ru",
-          taxID: process.env.NEXT_PUBLIC_COMPANY_INN ?? "",
         },
         areaServed: { "@type": "Country", name: "Russia" },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "RUB",
-          price: bundle.startPriceRub,
-          availability: "https://schema.org",
-        },
+        ...(offer ? { offers: offer } : {}),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        mainEntity: bundle.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
       },
     ],
   };
