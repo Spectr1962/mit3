@@ -158,3 +158,22 @@
 | `npm run test:domain` | PASS — 38/38 |
 
 `npm run build` и локальный SSR/HTTP smoke также отмечены как PASS в реализации corrective-итерации; в этом аудите production DB, VPS и реальная отправка IndexNow не запускались. APPROVED относится к локальному коду и тестам, не является разрешением на production deploy.
+
+## Gatekeeper review — CI build-check PostgreSQL, 2026-12-21
+
+**Вердикт: APPROVED.** Проверен failure log GitHub Actions для run `50683189749` / job `156393212103`: статические проверки и тесты прошли, а Next.js prerender завершился ошибкой подключения к `localhost:5432` при чтении `ServiceBundle` и `IndustryNode`.
+
+В `.github/workflows/ci-check.yml` job `build-check` теперь поднимает изолированный `pgvector/pgvector:pg16` service с healthcheck и локальным CI `DATABASE_URL`. Workflow больше не использует `secrets.DATABASE_URL` для миграций/seed, чтобы исключить запись в общую или production БД. После статических ворот последовательно запускаются `prisma migrate deploy`, `prisma db seed` и отдельный `next build`.
+
+### Проверки
+
+| Проверка                                            | Результат                                                      |
+| --------------------------------------------------- | -------------------------------------------------------------- |
+| Локальный `npm run typecheck`                       | PASS                                                           |
+| Локальный `npm test`                                | PASS — 5/5                                                     |
+| Локальный `npm run test:domain`                     | PASS — 38/38                                                   |
+| Локальный `npx prisma validate`                     | PASS                                                           |
+| Prettier и `git diff --check`                       | PASS                                                           |
+| GitHub Actions run `50683653299`, job `build-check` | PASS — static gates, PostgreSQL migration/seed и Next.js build |
+
+Проверка относится к PR CI на ephemeral PostgreSQL; production DB/VPS не затрагивались.

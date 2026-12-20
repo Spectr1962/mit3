@@ -288,3 +288,17 @@ export const SaveConsentDocLinkSchema = z.object({
 - Quality Gate отклоняет FAQ с пустым/whitespace вопросом или ответом после `trim()` и переводит запись в `GUARDRAIL_HOLD`.
 - Проверки: `npm run typecheck` — PASS; `npm run lint` — PASS (предупреждение о deprecation `next lint`); `npm test` — PASS 3/3; `npm run test:domain` — PASS 38/38.
 - Production DB, VPS и live IndexNow submission не проверялись. Вердикт относится к исходникам/локальным тестам и не разрешает production deployment.
+
+## [CI_BUILD_CHECK_STATUS] (AGENT_DEVOPS_SRE)
+
+- CI fix в `.github/workflows/ci-check.yml` committed и pushed в `release/mvp-v1.0`: `4c9cf90`.
+- `build-check` использует ephemeral `pgvector/pgvector:pg16` и фиксированный CI-only `DATABASE_URL`; секрет БД не применяется.
+- До `next build` job выполняет `prisma migrate deploy` и `prisma db seed`, чтобы prerender получал реальные таблицы и seed-данные.
+- Локально: typecheck PASS, `npm test` 5/5, `npm run test:domain` 38/38, Prisma validate и Prettier PASS.
+- GitHub Actions run `50683653299` / job `build-check` — **PASS**, включая миграцию, seed и `next build`.
+
+## [GATEKEEPER_VERDICT: CI_BUILD_CHECK] (AGENT_GATEKEEPER)
+
+- Вердикт: **APPROVED**. Ошибка CI воспроизведена по логу; инфраструктура сборки привязана к отдельной PostgreSQL 16 с pgvector, не к внешнему `DATABASE_URL`.
+- Порядок `migrate deploy` → `db seed` → `next build` подтверждён успешным GitHub Actions job `50683653299`.
+- Ветка `release/mvp-v1.0`, commit `4c9cf90`; production DB/VPS не затрагивались.
