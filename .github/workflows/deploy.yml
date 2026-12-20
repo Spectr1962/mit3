@@ -12,6 +12,20 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
 
     steps:
       - name: Скачивание кода из репозитория
@@ -44,7 +58,7 @@ jobs:
       - name: Проверки перед production deploy
         env:
           SKIP_ENV_VALIDATION: "true"
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci?schema=public
         run: |
           set -eu
           npx prisma generate
@@ -52,7 +66,19 @@ jobs:
           npm run typecheck
           npm run lint
           npm test
-          npm run build
+
+      - name: Подготовка PostgreSQL для prerender
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci?schema=public
+        run: |
+          npx prisma migrate deploy
+          npx prisma db seed
+
+      - name: Сборка для production deploy
+        env:
+          SKIP_ENV_VALIDATION: "true"
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci?schema=public
+        run: npm run build
 
       - name: Сохранение предыдущего релиза и остановка приложения
         id: save_previous
